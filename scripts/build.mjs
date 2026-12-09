@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPage, renderDestination, renderArticle, routes } from '../src/site.js';
+import { renderPage, renderDestination, renderPackage, renderArticle, routes } from '../src/site.js';
 import { locales } from '../src/content.js';
 import { catalog } from '../src/catalog.js';
 const { env } = await import('node:process');
@@ -28,6 +28,10 @@ for (const locale of locales) {
     const folder=path.join(out,locale,routes.destinations,slug); await mkdir(folder,{recursive:true});
     await writeFile(path.join(folder,'index.html'),withBasePath(renderDestination(locale,slug)),'utf8');
   }
+  for (const [slug] of catalog[locale].packages) {
+    const folder=path.join(out,locale,routes.tours,slug); await mkdir(folder,{recursive:true});
+    await writeFile(path.join(folder,'index.html'),withBasePath(renderPackage(locale,slug)),'utf8');
+  }
   for (const [slug] of catalog[locale].articles) {
     const folder=path.join(out,locale,routes.guide,slug); await mkdir(folder,{recursive:true});
     await writeFile(path.join(folder,'index.html'),withBasePath(renderArticle(locale,slug)),'utf8');
@@ -38,7 +42,7 @@ await writeFile(path.join(out, 'index.html'), redirect, 'utf8');
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin||'https://[APPROVED-DOMAIN]'}${basePath}/sitemap.xml\n`);
 {
   const sitemapOrigin=(origin||'https://[APPROVED-DOMAIN]')+basePath;
-  const routesForLocale=locale=>[...Object.values(routes).map(slug=>`${locale}/${slug?slug+'/':''}`),...catalog[locale].destinations.map(([slug])=>`${locale}/${routes.destinations}/${slug}/`),...catalog[locale].articles.map(([slug])=>`${locale}/${routes.guide}/${slug}/`)];
+  const routesForLocale=locale=>[...Object.values(routes).map(slug=>`${locale}/${slug?slug+'/':''}`),...catalog[locale].destinations.map(([slug])=>`${locale}/${routes.destinations}/${slug}/`),...catalog[locale].packages.map(([slug])=>`${locale}/${routes.tours}/${slug}/`),...catalog[locale].articles.map(([slug])=>`${locale}/${routes.guide}/${slug}/`)];
   const ja=routesForLocale('ja'), en=routesForLocale('en');
   const urls=ja.map((url,i)=>`<url><loc>${sitemapOrigin}/${url}</loc><xhtml:link rel="alternate" hreflang="ja" href="${sitemapOrigin}/${url}"/><xhtml:link rel="alternate" hreflang="en" href="${sitemapOrigin}/${en[i]}"/><xhtml:link rel="alternate" hreflang="x-default" href="${sitemapOrigin}/${url}"/></url>`).join('');
   await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`);

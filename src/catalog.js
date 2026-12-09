@@ -19,10 +19,10 @@ export const catalog = {
       ['kerala','Kerala','South India','Coast','Backwaters, greenery and coastal life.']
     ],
     packages: [
-      ['heritage-route','Heritage route','Duration pending','Heritage','North and Central India'],
-      ['living-cultures','Living cultures','Duration pending','Culture & food','South India'],
-      ['buddhist-journey','Buddhist heritage journey','Duration pending','Buddhist heritage','North and East India'],
-      ['northeast-nature','Northeast nature journey','Duration pending','Nature','Northeast India']
+      ['heritage-route','Heritage route','Duration pending','Heritage','North and Central India',['agra','jaipur','bundi']],
+      ['living-cultures','Living cultures','Duration pending','Culture & food','South India',['chettinad','kerala','araku-valley']],
+      ['buddhist-journey','Buddhist heritage journey','Duration pending','Buddhist heritage','North, East and West India',['bodh-gaya','varanasi','ajanta-ellora']],
+      ['northeast-nature','Northeast nature journey','Duration pending','Nature','Northeast India',['meghalaya','ziro-valley','majuli']]
     ],
     articles: [
       ['india-basics','India travel basics','Travel tips','A starting guide to planning a first visit. Editorial review pending.'],
@@ -54,10 +54,10 @@ export const catalog = {
       ['kerala','ケーララ','南インド','海・水辺','水辺の風景、豊かな緑、海辺の暮らし。']
     ],
     packages: [
-      ['heritage-route','歴史と遺産を訪ねる旅','日数確認中','歴史・遺産','北・中央インド'],
-      ['living-cultures','暮らしと文化に触れる旅','日数確認中','文化・食','南インド'],
-      ['buddhist-journey','仏教遺産を訪ねる旅','日数確認中','仏教遺産','北・東インド'],
-      ['northeast-nature','北東インドの自然を巡る旅','日数確認中','自然','北東インド']
+      ['heritage-route','歴史と遺産を訪ねる旅','日数確認中','歴史・遺産','北・中央インド',['agra','jaipur','bundi']],
+      ['living-cultures','暮らしと文化に触れる旅','日数確認中','文化・食','南インド',['chettinad','kerala','araku-valley']],
+      ['buddhist-journey','仏教遺産を訪ねる旅','日数確認中','仏教遺産','北・東・西インド',['bodh-gaya','varanasi','ajanta-ellora']],
+      ['northeast-nature','北東インドの自然を巡る旅','日数確認中','自然','北東インド',['meghalaya','ziro-valley','majuli']]
     ],
     articles: [
       ['india-basics','インド旅行の基本','旅のヒント','初めての旅行計画に役立つ基本情報。内容確認中です。'],

@@ -139,3 +139,68 @@ html[lang=ja] .hero h1{font-size:clamp(36px,5.7vw,68px);max-width:9em;line-heigh
 .destination-detail,.guide-article{max-width:850px;margin-inline:auto;line-height:1.9}.destination-detail .approval,.guide-article .approval{margin-block:18px}
 @media(max-width:700px){.cinema-home{min-height:680px}.cinema-inner{min-height:390px}.cinema-copy,.cinema-inner .cinema-copy{padding:70px 22px 58px}.cinema-copy h1,.cinema-inner .cinema-copy h1{font-size:clamp(41px,11vw,58px);max-width:10ch;line-height:1.12}.cinema-lead{max-width:94%;font-size:17px}.cinema-note{max-width:92%;font-size:12px;line-height:1.75}.scene-land{height:53%;min-height:255px}.scene-sun{width:clamp(125px,37vw,185px);right:11%;top:14%}.vertical-accent{right:13px;top:20px;font-size:16px}.cinema-scroll{right:18px;bottom:18px}.cinema-hero .actions{max-width:calc(100% - 25px)}.cinema-hero .button{padding:11px 14px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.scene-sun i,.scene-cloud,.scene-bird,.scene-petal,.scene-palm path,.cinema-scroll i{animation:none!important}.scene-bird,.scene-petal{display:none}}
+
+/* Editorial travel photography for discovery, itinerary and place pages. */
+.destination-card,.experience-card,.package-card{padding:0;overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.destination-image-link{display:block;overflow:hidden;line-height:0}
+.experience-image-link{display:block;overflow:hidden;line-height:0}
+.package-image-link{display:block;overflow:hidden;line-height:0}
+.destination-image-link:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.experience-image-link:focus-visible,.package-image-link:focus-visible,.destination-title-link:focus-visible,.destination-region-link:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.destination-title-link{color:inherit;text-decoration:none}
+.destination-title-link:hover{color:var(--orange)}
+.destination-region-link{color:var(--muted);text-decoration:none}
+.destination-photo,.experience-photo,.package-photo,.destination-detail-photo{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#ded8cb}
+.destination-card-copy,.experience-card-copy,.package-card-copy{padding:23px 25px 25px;display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.destination-card .destination-number{position:static;margin:0 0 8px;max-width:none}
+.destination-card h2,.experience-card h2{margin:0 0 10px}
+.destination-card p,.experience-card p,.package-card p{margin:0 0 16px}
+.destination-card .text-link,.package-card .text-link{margin-top:auto}
+.experience-card-copy>span{color:var(--orange);font-size:12px;letter-spacing:.14em}
+.experience-card-copy h2{margin-top:13px}
+.package-card-copy .card-mark{margin-bottom:14px}
+.package-photo{aspect-ratio:16/9}
+.destination-card:hover .destination-photo,.experience-card:hover .experience-photo,.package-card:hover .package-photo{transform:scale(1.025)}
+.destination-photo,.experience-photo,.package-photo{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.package-image-link .package-photo{margin:0}
+.package-stops-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.package-stop{display:flex;min-width:0;flex-direction:column;overflow:hidden;background:var(--white);border:1px solid var(--line)}
+.package-stop-image{display:block;overflow:hidden;line-height:0}
+.package-stop-image:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.package-stop-image img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease}
+.package-stop-image:hover img{transform:scale(1.025)}
+.package-stop-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:22px}
+.package-stop-copy>span{font-size:10px;color:var(--orange);letter-spacing:.08em}
+.package-stop-copy h2{margin:8px 0;font-size:24px}
+.package-stop-copy p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.8}
+.package-stop-copy .text-link{margin-top:auto}
+.package-planning-note{margin-top:28px;padding:26px;background:var(--white);border:1px solid var(--line)}
+.package-planning-note h2{margin-top:0}
+.package-planning-note p{color:var(--muted);line-height:1.8}
+.destination-detail{max-width:920px}
+.destination-detail-photo{aspect-ratio:16/9;margin:0}
+.destination-photo-gallery{display:grid;grid-template-columns:1fr;gap:18px;margin:14px 0 38px}
+.destination-photo-gallery:has(.destination-detail-figure:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.destination-photo-gallery:has(.destination-detail-figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.destination-detail-figure{margin:0;min-width:0}
+.destination-detail-figure figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:9px;color:var(--muted);font-size:11px;line-height:1.5}
+.photo-credit{display:block;padding:8px 25px 0;color:var(--muted);font:400 10px/1.5 Inter,'Noto Sans JP',sans-serif;letter-spacing:0}
+.photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.destination-detail-figure .photo-credit{padding:0}
+.destination-detail-heading{margin-bottom:18px}
+.destination-detail-heading h2{font-size:clamp(28px,4vw,40px)}
+.destination-highlights{margin-top:24px}
+.destination-highlights .section-head{margin-bottom:18px}
+.destination-highlights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.destination-highlight{padding:20px;background:var(--white);border:1px solid var(--line)}
+.destination-highlight{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.destination-highlight-photo{display:block;width:100%;height:240px;object-fit:cover;background:var(--sand)}      
+.destination-highlight .photo-credit{padding:8px 16px 0;font-size:9px;line-height:1.5}
+.destination-highlight-copy{padding:16px 20px 20px}
+.destination-highlight h3{margin:10px 0 8px;font-size:21px;line-height:1.4}
+.destination-highlight p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+.destination-detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(max-width:900px){.destination-photo-gallery:has(.destination-detail-figure:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.package-stops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.destination-card-copy,.experience-card-copy,.package-card-copy{padding:20px 21px 22px}.destination-photo,.experience-photo{aspect-ratio:16/9}.destination-photo-gallery:has(.destination-detail-figure:nth-child(2)),.destination-photo-gallery:has(.destination-detail-figure:nth-child(3)){grid-template-columns:1fr}.destination-highlights-grid,.package-stops-grid{grid-template-columns:1fr}.photo-credit{padding-inline:21px}.destination-detail-actions{display:grid;grid-template-columns:1fr}.destination-detail-actions .button{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.destination-card:hover .destination-photo,.experience-card:hover .experience-photo,.package-card:hover .package-photo{transform:none}.destination-photo,.experience-photo,.package-photo{transition:none}}

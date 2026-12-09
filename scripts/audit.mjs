@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { content, locales } from '../src/content.js';
 import { catalog } from '../src/catalog.js';
-import { renderPage, renderDestination, renderArticle, routes } from '../src/site.js';
+import { renderPage, renderDestination, renderPackage, renderArticle, routes } from '../src/site.js';
 
 const expected=new Set();
 const basePath=process.env.SITE_BASE_PATH||'';
 for(const locale of locales){
   for(const slug of Object.values(routes))expected.add(`/${locale}/${slug?slug+'/':''}`);
   for(const [slug] of catalog[locale].destinations)expected.add(`/${locale}/destinations/${slug}/`);
+  for(const [slug] of catalog[locale].packages)expected.add(`/${locale}/${routes.tours}/${slug}/`);
   for(const [slug] of catalog[locale].articles)expected.add(`/${locale}/${routes.guide}/${slug}/`);
 }
 let checked=0;
@@ -33,7 +34,10 @@ for(const locale of locales){
       for(const field of ['name','email','travelDates','travellers','destinations','budget','interests','requirements','preferredLanguage','message','website','formType'])assert.ok(html.includes(`name="${field}"`),`${locale} ${key} form includes ${field}`);
     }
   }
-  for(const [slug] of catalog[locale].destinations){const html=renderDestination(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);}
+  for(const [slug] of catalog[locale].destinations){const html=renderDestination(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);assert.equal(html.split('class="destination-highlight-photo"').length-1,3,`${locale} ${slug} has an image in each of three highlights`);assert.equal(html.split('class="destination-highlight-copy"').length-1,3,`${locale} ${slug} has three readable highlight cards`);}
+  for(const [slug] of catalog[locale].destinations){if(['agra','varanasi'].includes(slug)){const html=renderDestination(locale,slug);assert.equal(html.split('destination-detail-photo').length-1,3,`${locale} ${slug} has three related gallery images`);}}
+  const tours=renderPage(locale,'tours');
+  for(const [slug,, , , , stops] of catalog[locale].packages){const href=`/${locale}/${routes.tours}/${slug}/`,html=renderPackage(locale,slug);inspect(html,locale);assert.equal(stops.length,3,`${locale} ${slug} has three photo stops`);assert.ok(tours.includes(href),`${locale} package card links to its own details`);assert.equal(html.split('class="package-stop"').length-1,3,`${locale} ${slug} displays three stop photos`);for(const id of stops)assert.ok(html.includes(`/${locale}/destinations/${id}/`),`${locale} ${slug} links to ${id}`);}
   for(const [slug] of catalog[locale].articles){const html=renderArticle(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);}
 }
 for(const key of Object.keys(routes)){assert.ok(content.ja.seo[key]&&content.en.seo[key],`localized metadata for ${key}`);}

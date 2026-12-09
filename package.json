@@ -1,0 +1,11 @@
+{
+  "name": "topindiatours-bilingual-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "audit": "node scripts/audit.mjs",
+    "start": "node server/server.mjs"
+  }
+}

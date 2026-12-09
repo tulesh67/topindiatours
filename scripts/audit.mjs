@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { content, locales } from '../src/content.js';
+import { catalog } from '../src/catalog.js';
+import { renderPage, renderDestination, renderArticle, routes } from '../src/site.js';
+
+const expected=new Set();
+const basePath=process.env.SITE_BASE_PATH||'';
+for(const locale of locales){
+  for(const slug of Object.values(routes))expected.add(`/${locale}/${slug?slug+'/':''}`);
+  for(const [slug] of catalog[locale].destinations)expected.add(`/${locale}/destinations/${slug}/`);
+  for(const [slug] of catalog[locale].articles)expected.add(`/${locale}/${routes.guide}/${slug}/`);
+}
+let checked=0;
+function inspect(html,locale){
+  assert.ok(html.includes(`<html lang="${locale}">`),'document language');
+  assert.ok(html.includes('<title>')&&html.includes('name="description"'),'unique SEO metadata');
+  assert.ok(html.includes('hreflang="ja"')&&html.includes('hreflang="en"'),'language alternates');
+  assert.ok(html.includes('property="og:title"')&&html.includes('property="og:description"'),'Open Graph title and description');
+  assert.ok(!html.includes('undefined'),'no missing translation values');
+  for(const match of html.matchAll(/href="(\/[^"#?]*)"/g)){
+    let href=match[1];
+    if(basePath&&href.startsWith(`${basePath}/`))href=href.slice(basePath.length);
+    if(href.startsWith('/assets/'))continue;
+    assert.ok(expected.has(href),`internal link exists: ${href}`);
+  }
+  checked++;
+}
+for(const locale of locales){
+  assert.equal(catalog[locale].destinations.length,16,`${locale} destination count`);
+  for(const key of Object.keys(routes)){
+    const html=renderPage(locale,key);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${key} uses the reference cinematic theme`);
+    if(key==='custom'||key==='contact'||key==='details'){
+      for(const field of ['name','email','travelDates','travellers','destinations','budget','interests','requirements','preferredLanguage','message','website','formType'])assert.ok(html.includes(`name="${field}"`),`${locale} ${key} form includes ${field}`);
+    }
+  }
+  for(const [slug] of catalog[locale].destinations){const html=renderDestination(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);}
+  for(const [slug] of catalog[locale].articles){const html=renderArticle(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);}
+}
+for(const key of Object.keys(routes)){assert.ok(content.ja.seo[key]&&content.en.seo[key],`localized metadata for ${key}`);}
+console.log(`PASS: ${checked} localized page renderings, internal route links, metadata/hreflang/OG tags, 16 destinations per locale and all inquiry fields.`);

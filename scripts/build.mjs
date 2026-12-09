@@ -1,0 +1,47 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderPage, renderDestination, renderArticle, routes } from '../src/site.js';
+import { locales } from '../src/content.js';
+import { catalog } from '../src/catalog.js';
+const { env } = await import('node:process');
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.join(root, 'dist');
+// Keep unrelated existing dist files intact; overwrite only generated site paths.
+await mkdir(out, { recursive: true });
+await mkdir(path.join(out,'assets'),{recursive:true});
+await writeFile(path.join(out,'assets','site.css'),`${await readFile(path.join(root,'assets','site.css'),'utf8')}\n${await readFile(path.join(root,'assets','additions.css'),'utf8')}\n${await readFile(path.join(root,'assets','design-reference.css'),'utf8')}`);
+await writeFile(path.join(out, 'assets', 'site.js'), await readFile(path.join(root, 'src', 'site-client.js')));
+const settings=JSON.parse(await readFile(path.join(root,'config','site-settings.json'),'utf8'));
+const origin=env.SITE_URL?.replace(/\/$/,'');
+const basePath=(env.SITE_BASE_PATH||'').replace(/\/$/,'');
+const withBasePath=html=>basePath?html.replace(origin?new RegExp(`${origin.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?=/(?:ja|en)/)`,'g'):/\b__never_match__\b/g,`${origin||''}${basePath}`).replace(/\b(href|src)="\/(?!\/|topindiatours\/)/g,`$1="${basePath}/`):html;
+for (const locale of locales) {
+  for (const key of Object.keys(routes)) {
+    const folder = path.join(out, locale, routes[key]);
+    await mkdir(folder, { recursive: true });
+    const html=withBasePath(renderPage(locale,key).replace('<!--CURRENCY_CONFIG-->',`<script>window.TOPINDIA_CURRENCY=${JSON.stringify(settings)};</script>`));
+    await writeFile(path.join(folder, 'index.html'), html, 'utf8');
+  }
+  for (const [slug] of catalog[locale].destinations) {
+    const folder=path.join(out,locale,routes.destinations,slug); await mkdir(folder,{recursive:true});
+    await writeFile(path.join(folder,'index.html'),withBasePath(renderDestination(locale,slug)),'utf8');
+  }
+  for (const [slug] of catalog[locale].articles) {
+    const folder=path.join(out,locale,routes.guide,slug); await mkdir(folder,{recursive:true});
+    await writeFile(path.join(folder,'index.html'),withBasePath(renderArticle(locale,slug)),'utf8');
+  }
+}
+const redirect = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${basePath}/ja/"><link rel="canonical" href="${origin||''}${basePath}/ja/"><title>TOPINDIATOURS</title></head><body><a href="${basePath}/ja/">日本語</a> · <a href="${basePath}/en/">English</a></body></html>`;
+await writeFile(path.join(out, 'index.html'), redirect, 'utf8');
+await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin||'https://[APPROVED-DOMAIN]'}${basePath}/sitemap.xml\n`);
+{
+  const sitemapOrigin=(origin||'https://[APPROVED-DOMAIN]')+basePath;
+  const routesForLocale=locale=>[...Object.values(routes).map(slug=>`${locale}/${slug?slug+'/':''}`),...catalog[locale].destinations.map(([slug])=>`${locale}/${routes.destinations}/${slug}/`),...catalog[locale].articles.map(([slug])=>`${locale}/${routes.guide}/${slug}/`)];
+  const ja=routesForLocale('ja'), en=routesForLocale('en');
+  const urls=ja.map((url,i)=>`<url><loc>${sitemapOrigin}/${url}</loc><xhtml:link rel="alternate" hreflang="ja" href="${sitemapOrigin}/${url}"/><xhtml:link rel="alternate" hreflang="en" href="${sitemapOrigin}/${en[i]}"/><xhtml:link rel="alternate" hreflang="x-default" href="${sitemapOrigin}/${url}"/></url>`).join('');
+  await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`);
+}
+console.log(`Generated ${locales.length * Object.keys(routes).length} localized pages in dist/`);
+await writeFile(path.join(out,'.nojekyll'),'');

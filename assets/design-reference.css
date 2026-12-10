@@ -210,3 +210,30 @@ html[lang=ja] .hero h1{font-size:clamp(36px,5.7vw,68px);max-width:9em;line-heigh
 @media(max-width:900px){.package-stops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.destination-card-copy,.experience-card-copy,.package-card-copy{padding:20px 21px 22px}.destination-photo,.experience-photo{aspect-ratio:16/9}.destination-photo-gallery:has(.destination-detail-figure:nth-child(2)),.destination-photo-gallery:has(.destination-detail-figure:nth-child(3)){grid-template-columns:1fr}.destination-highlights-grid,.package-stops-grid{grid-template-columns:1fr}.photo-credit{padding-inline:21px}.destination-detail-actions{display:grid;grid-template-columns:1fr}.destination-detail-actions .button{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.destination-card:hover .destination-photo,.experience-card:hover .experience-photo,.package-card:hover .package-photo{transform:none}.destination-photo,.experience-photo,.package-photo{transition:none}}
+
+/* A tighter, consistent rhythm across all routes. */
+.section{padding-block:clamp(44px,5vw,70px)}
+.page-intro{padding-top:clamp(48px,6vw,78px);padding-bottom:24px}
+.section-head{margin-bottom:22px}
+.card-grid,.destination-grid,.experience-grid{gap:14px}
+.card{padding:24px;min-height:190px}
+.destination-card{min-height:230px;padding:24px}
+.experience-card{padding:26px;min-height:190px}
+.day-row{padding-block:20px}
+.itinerary-title{padding-block:14px}
+.faq-list details{padding-block:17px}
+.feature-strip{padding-block:clamp(32px,4.5vw,58px)}
+.two-col{gap:44px}
+.cinema-inner{min-height:360px}
+.cinema-inner .cinema-copy{padding-block:58px 48px}
+.about-difference .card-grid{margin-top:24px}
+.site-footer .button-outline{color:#fff;border-color:#fff;background:transparent}
+.site-footer .button-outline:hover{color:#fff;border-color:var(--orange);background:var(--orange)}
+@media(max-width:700px){
+  .section{padding-block:42px}
+  .page-intro{padding:44px 22px 22px}
+  .section-head{margin-bottom:18px}
+  .cinema-inner{min-height:330px}
+  .cinema-inner .cinema-copy{padding:50px 22px 42px}
+  .two-col{gap:24px}
+}

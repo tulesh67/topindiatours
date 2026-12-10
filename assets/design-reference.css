@@ -199,6 +199,12 @@ html[lang=ja] .hero h1{font-size:clamp(36px,5.7vw,68px);max-width:9em;line-heigh
 .destination-highlight-copy{padding:16px 20px 20px}
 .destination-highlight h3{margin:10px 0 8px;font-size:21px;line-height:1.4}
 .destination-highlight p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+.about-story-copy>p{max-width:780px;margin:0 0 18px;color:var(--muted);line-height:1.9}
+.about-founder{margin-top:28px;padding:18px 20px;background:var(--white);border-left:2px solid var(--orange)}
+.about-founder .eyebrow{margin-bottom:8px}
+.about-founder p:last-child{margin:0;color:var(--muted);font-size:13px}
+.about-purpose .card,.about-services .card{min-height:200px}
+.about-difference .card-grid{margin-top:36px}
 .destination-detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 @media(max-width:900px){.destination-photo-gallery:has(.destination-detail-figure:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.package-stops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

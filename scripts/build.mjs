@@ -1,13 +1,14 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPage, renderDestination, renderPackage, renderArticle, routes } from '../src/site.js';
+import { renderPage, renderDestination, renderPackage, renderReferencePackage, renderArticle, routes } from '../src/site.js';
 import { locales } from '../src/content.js';
 import { catalog } from '../src/catalog.js';
+import { referencePackageRows } from '../src/reference-packages.js';
 const { env } = await import('node:process');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const out = path.join(root, 'dist');
+const out = path.resolve(root, env.SITE_OUTPUT_DIR || 'dist');
 // Keep unrelated existing dist files intact; overwrite only generated site paths.
 await mkdir(out, { recursive: true });
 await mkdir(path.join(out,'assets'),{recursive:true});
@@ -32,6 +33,10 @@ for (const locale of locales) {
     const folder=path.join(out,locale,routes.tours,slug); await mkdir(folder,{recursive:true});
     await writeFile(path.join(folder,'index.html'),withBasePath(renderPackage(locale,slug)),'utf8');
   }
+  for (const {slug} of referencePackageRows) {
+    const folder=path.join(out,locale,routes.packages,slug); await mkdir(folder,{recursive:true});
+    await writeFile(path.join(folder,'index.html'),withBasePath(renderReferencePackage(locale,slug)),'utf8');
+  }
   for (const [slug] of catalog[locale].articles) {
     const folder=path.join(out,locale,routes.guide,slug); await mkdir(folder,{recursive:true});
     await writeFile(path.join(folder,'index.html'),withBasePath(renderArticle(locale,slug)),'utf8');
@@ -39,13 +44,15 @@ for (const locale of locales) {
 }
 const redirect = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${basePath}/ja/"><link rel="canonical" href="${origin||''}${basePath}/ja/"><title>TOPINDIATOURS</title></head><body><a href="${basePath}/ja/">日本語</a> · <a href="${basePath}/en/">English</a></body></html>`;
 await writeFile(path.join(out, 'index.html'), redirect, 'utf8');
+await mkdir(path.join(out,'packages'),{recursive:true});
+await writeFile(path.join(out,'packages','index.html'),`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${basePath}/ja/packages/"><link rel="canonical" href="${origin||''}${basePath}/ja/packages/"><title>ツアー・サービス一覧 | TOPINDIATOURS</title></head><body><a href="${basePath}/ja/packages/">日本語</a> · <a href="${basePath}/en/packages/">English</a></body></html>`,'utf8');
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin||'https://[APPROVED-DOMAIN]'}${basePath}/sitemap.xml\n`);
 {
   const sitemapOrigin=(origin||'https://[APPROVED-DOMAIN]')+basePath;
-  const routesForLocale=locale=>[...Object.values(routes).map(slug=>`${locale}/${slug?slug+'/':''}`),...catalog[locale].destinations.map(([slug])=>`${locale}/${routes.destinations}/${slug}/`),...catalog[locale].packages.map(([slug])=>`${locale}/${routes.tours}/${slug}/`),...catalog[locale].articles.map(([slug])=>`${locale}/${routes.guide}/${slug}/`)];
+  const routesForLocale=locale=>[...Object.values(routes).map(slug=>`${locale}/${slug?slug+'/':''}`),...catalog[locale].destinations.map(([slug])=>`${locale}/${routes.destinations}/${slug}/`),...catalog[locale].packages.map(([slug])=>`${locale}/${routes.tours}/${slug}/`),...referencePackageRows.map(({slug})=>`${locale}/${routes.packages}/${slug}/`),...catalog[locale].articles.map(([slug])=>`${locale}/${routes.guide}/${slug}/`)];
   const ja=routesForLocale('ja'), en=routesForLocale('en');
   const urls=ja.map((url,i)=>`<url><loc>${sitemapOrigin}/${url}</loc><xhtml:link rel="alternate" hreflang="ja" href="${sitemapOrigin}/${url}"/><xhtml:link rel="alternate" hreflang="en" href="${sitemapOrigin}/${en[i]}"/><xhtml:link rel="alternate" hreflang="x-default" href="${sitemapOrigin}/${url}"/></url>`).join('');
   await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`);
 }
-console.log(`Generated ${locales.length * Object.keys(routes).length} localized pages in dist/`);
+console.log(`Generated ${locales.length * (Object.keys(routes).length+referencePackageRows.length)} localized pages in dist/`);
 await writeFile(path.join(out,'.nojekyll'),'');

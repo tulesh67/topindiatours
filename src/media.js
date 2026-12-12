@@ -7,6 +7,7 @@ const unsplash = (id, alt, altJa) => ({
 
 const licenseLinks = {
   CC0: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'Public domain': 'https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/India',
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
   'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/',
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
@@ -43,6 +44,15 @@ export const destinationPhotos = {
     ]
   },
   jaipur: unsplash('photo-1578999935853-4ec5fa6c1f60', 'Hawa Mahal in Jaipur, Rajasthan', 'ラージャスターン州ジャイプールのハワー・マハル'),
+  delhi: commons('Delhi red fort.jpg', 'Wikimedia Commons contributor', 'Red Fort in Delhi', 'デリーのレッド・フォート'),
+  chandigarh: commons("Chandigarh Rock Garden.jpg", 'Klaus Nahr', 'Rock Garden in Chandigarh', 'チャンディーガルのロック・ガーデン', 'CC BY 2.0'),
+  ahmedabad: commons('Sabarmati Ashram Ahmedabad.jpg', 'Unknown author; scan by Yann Forget', 'Sabarmati Ashram in Ahmedabad', 'アーメダバードのサバルマティー・アーシュラム', 'Public domain'),
+  rishikesh: commons('Rishikesh, Lakshman Jhula.jpg', 'McKay Savage', 'Lakshman Jhula over the Ganga in Rishikesh', 'リシケシュのガンガー川に架かるラクシュマン・ジューラー', 'CC BY 2.0'),
+  ladakh: commons('Pangong Lake. Ladakh.jpg', 'Tara0211', 'Pangong Lake in Ladakh', 'ラダックのパンゴン湖', 'CC BY-SA 3.0'),
+  bangalore: commons('Bangalore skyline (7121517855).jpg', 'Saad Faruque', 'Bengaluru skyline, the gateway to nearby Nandi Hills', '近郊のナンディ・ヒルズへの玄関口、ベンガルールの街並み', 'CC BY-SA 2.0'),
+  chennai: commons('The Kapaleeshwarar Temple in Chennai.jpg', 'Dassap', 'Kapaleeshwarar Temple in Chennai', 'チェンナイのカパーリーシュワラル寺院'),
+  kaziranga: commons('Kaziranga Rhino.jpg', 'Subharnab Majumdar', 'One-horned rhinoceros in Kaziranga National Park', 'カジランガ国立公園のインドサイ', 'CC BY 2.0'),
+  kutch: commons('Kutchi Embroidery.png', 'Michel Cecil', 'Kutchi embroidery from Gujarat', 'グジャラート州カッチ地方の刺しゅう'),
   varanasi: {
     ...unsplash('photo-1561361058-c24cecae35ca', 'Ganga riverfront and ghats in Varanasi, Uttar Pradesh', 'ウッタル・プラデーシュ州バラナシのガンガー川沿いのガート'),
     gallery: [

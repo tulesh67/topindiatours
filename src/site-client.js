@@ -23,6 +23,20 @@ let destinationInterest='all';
 function filterDestinations(){const region=document.querySelector('[data-region-filter]')?.value||'all';document.querySelectorAll('[data-destination-tag]').forEach(card=>{const matchesInterest=destinationInterest==='all'||card.dataset.destinationTag===destinationInterest;const matchesRegion=region==='all'||card.querySelector('.destination-number')?.textContent.includes(region);card.hidden=!(matchesInterest&&matchesRegion);});}
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{destinationInterest=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(item=>item.classList.toggle('active',item===button));filterDestinations();}));
 document.querySelector('[data-region-filter]')?.addEventListener('change',filterDestinations);
+const refDuration=document.querySelector('[data-ref-duration]'),refInterest=document.querySelector('[data-ref-interest]'),refRegion=document.querySelector('[data-ref-region]');
+function filterReferencePackages(){
+  if(!refDuration)return;
+  const duration=refDuration.value,interest=refInterest.value,region=refRegion.value;
+  let count=0;
+  document.querySelectorAll('[data-ref-card]').forEach(card=>{
+    const visible=(duration==='all'||card.dataset.duration===duration)&&(interest==='all'||card.dataset.interest===interest)&&(region==='all'||card.dataset.region===region);
+    card.hidden=!visible;if(visible)count++;
+  });
+  const status=document.querySelector('[data-ref-results]');
+  if(status)status.textContent=`${count} ${document.documentElement.lang==='ja'?'件表示':'packages shown'}`;
+}
+[refDuration,refInterest,refRegion].forEach(select=>select?.addEventListener('change',filterReferencePackages));
+document.querySelector('[data-ref-clear]')?.addEventListener('click',()=>{[refDuration,refInterest,refRegion].forEach(select=>{if(select)select.value='all';});filterReferencePackages();});
 document.querySelectorAll('[data-package-filter]').forEach(button=>button.addEventListener('click',()=>{
   document.querySelectorAll('[data-package-filter]').forEach(item=>item.classList.toggle('active',item===button));
   const filter=button.dataset.packageFilter;
@@ -35,6 +49,13 @@ document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener(
   if(!name.value.trim()){name.setAttribute('aria-invalid','true');name.focus();return show(m.name);}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.setAttribute('aria-invalid','true');email.focus();return show(m.email);}
   if(!message.value.trim()){message.setAttribute('aria-invalid','true');message.focus();return show(m.message);}
+  if(form.hasAttribute('data-whatsapp-inquiry')){
+    const labels=lang==='ja'?{name:'お名前',email:'メール',travelDates:'旅行日程',travellers:'旅行人数',destinations:'希望する旅先',budget:'予算',interests:'興味',requirements:'特別なご希望',preferredLanguage:'希望言語',message:'メッセージ'}:{name:'Name',email:'Email',travelDates:'Travel dates',travellers:'Travellers',destinations:'Preferred destinations',budget:'Budget',interests:'Interests',requirements:'Special requirements',preferredLanguage:'Preferred language',message:'Message'};
+    const values=Object.fromEntries(new FormData(form));
+    const messageText=Object.entries(labels).map(([key,label])=>`${label}: ${values[key]||'—'}`).join('\n');
+    window.location.href=`https://wa.me/919953444582?text=${encodeURIComponent(messageText)}`;
+    return;
+  }
   const status=form.querySelector('.form-status'),button=form.querySelector('button[type=submit]'); status.textContent=m.sending;button.disabled=true;
   try{const response=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(!response.headers.get('content-type')?.includes('application/json')){status.textContent=m.setup;return;}const data=await response.json();if(response.ok&&data.ok){status.textContent=m.success;form.reset();}else status.textContent=data.error==='not_configured'?m.setup:data.error==='rate_limit'?m.rate:m.error;}
   catch{status.textContent=m.error;} finally{button.disabled=false;}

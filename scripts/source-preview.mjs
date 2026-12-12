@@ -2,7 +2,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPage, renderDestination, renderPackage, renderArticle, routes } from '../src/site.js';
+import { renderPage, renderDestination, renderPackage, renderReferencePackage, renderArticle, routes } from '../src/site.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const contentType = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
@@ -19,6 +19,7 @@ http.createServer(async (req, res) => {
     }
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); return res.end(); }
     if (url.pathname === '/') { res.writeHead(302, { Location: '/ja/' }); return res.end(); }
+    if (url.pathname === '/packages' || url.pathname === '/packages/') { res.writeHead(302, { Location: '/ja/packages/' }); return res.end(); }
     let data, type = 'text/html; charset=utf-8';
     if (url.pathname === '/assets/site.css') data = await css;
     else if (url.pathname === '/assets/site.js') data = await readFile(path.join(root, 'src', 'site-client.js'));
@@ -28,6 +29,7 @@ http.createServer(async (req, res) => {
       if (!locals.includes(locale)) { res.writeHead(404); return res.end('Not found'); }
       if (parts[1] === 'destinations' && parts[2]) data = renderDestination(locale, parts[2]);
       else if (parts[1] === routes.tours && parts[2]) data = renderPackage(locale, parts[2]);
+      else if (parts[1] === routes.packages && parts[2]) data = renderReferencePackage(locale, parts[2]);
       else if (parts[1] === routes.guide && parts[2]) data = renderArticle(locale, parts[2]);
       else {
         const route = parts[1] || '';

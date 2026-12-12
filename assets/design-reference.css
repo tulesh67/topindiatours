@@ -237,3 +237,25 @@ html[lang=ja] .hero h1{font-size:clamp(36px,5.7vw,68px);max-width:9em;line-heigh
   .cinema-inner .cinema-copy{padding:50px 22px 42px}
   .two-col{gap:24px}
 }
+/* Footer navigation panel modeled on the supplied reference, using only existing site routes. */
+.site-footer{padding-top:0}
+.site-footer .footer-links-panel{width:min(1160px,100%);margin:0 auto 38px;padding:34px 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;background:#fdfbf7;color:var(--ink);border:1px solid rgba(32,48,43,.08);border-radius:10px;box-shadow:0 12px 34px rgba(14,31,26,.13)}
+.footer-link-column h2{margin:0 0 14px;font:700 10px/1.4 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#53615b}
+.footer-link-column ul{list-style:none;margin:0;padding:0}
+.footer-link-column li{margin:0;padding:3px 0}
+.footer-link-column a{font-size:12px;color:#59645e;transition:color .2s ease}
+.footer-link-column a:hover,.footer-link-column a:focus-visible{color:var(--orange)}
+.footer-contact-social{max-width:1160px;margin:0 auto;padding:20px 0 24px;border-top:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.footer-contact,.site-footer .footer-social{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0;color:#fff}
+.footer-contact>span,.site-footer .footer-social>span{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d4dcd5}
+.footer-contact>a{font-size:14px;font-weight:600;color:#fff}
+.footer-contact>small,.site-footer .footer-social>small{font-size:10px;color:#c0c8c0}
+.site-footer .footer-social>div{display:flex;gap:9px;margin:3px 0}
+.site-footer .social-mark{width:36px;height:36px;border:0;background:#243a32;color:#fff}
+.site-footer .social-mark:nth-child(2){background:#1877f2}
+.site-footer .social-mark:nth-child(3){background:#c13584}
+.site-footer .social-mark:nth-child(4){background:#e62117}
+.site-footer .social-mark:nth-child(5){background:#0a66c2}
+.site-footer .footer-bottom{max-width:1160px;margin-inline:auto}
+@media(max-width:850px){.site-footer .footer-links-panel{grid-template-columns:repeat(2,minmax(0,1fr));padding:30px;gap:24px}.footer-contact-social{gap:24px}}
+@media(max-width:560px){.site-footer .footer-links-panel{grid-template-columns:1fr 1fr;padding:24px 20px;gap:24px 16px;margin-bottom:28px}.footer-link-column h2{font-size:9px}.footer-link-column a{font-size:12px}.footer-contact-social{grid-template-columns:1fr;gap:22px;padding:20px 0}.site-footer .footer-bottom{gap:12px}}

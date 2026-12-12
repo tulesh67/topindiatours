@@ -2,6 +2,10 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderPage, renderDestination, renderPackage, renderReferencePackage, renderArticle, routes } from '../src/site.js';
+import { locales } from '../src/content.js';
+import { catalog } from '../src/catalog.js';
+import { referencePackageRows } from '../src/reference-packages.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
 const MIME = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'};
@@ -42,5 +46,26 @@ http.createServer(async(req,res)=>{
   if(req.method==='POST'&&req.url==='/api/inquiries') return handleInquiry(req,res);
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end();}
   try { const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);let file=path.resolve(root,'.'+pathname);if(!file.startsWith(root+path.sep)&&file!==root)throw new Error('Invalid path');if(!(await stat(file)).isFile())file=path.join(file,'index.html');const body=await readFile(file);res.writeHead(200,{'Content-Type':MIME[path.extname(file)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'});res.end(req.method==='HEAD'?undefined:body); }
-  catch { res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('Not found'); }
+  catch {
+    try {
+      const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+      const source=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+      let body,type='text/html; charset=utf-8';
+      if(pathname==='/assets/site.css')body=[await readFile(path.join(source,'assets/site.css'),'utf8'),await readFile(path.join(source,'assets/additions.css'),'utf8'),await readFile(path.join(source,'assets/design-reference.css'),'utf8')].join('\n'),type='text/css; charset=utf-8';
+      else if(pathname==='/assets/site.js')body=await readFile(path.join(source,'src/site-client.js')),type='text/javascript; charset=utf-8';
+      else {
+        const [,locale,section,slug,...rest]=pathname.split('/');
+        if(!locales.includes(locale))throw new Error('Unknown locale');
+        if(!section)body=renderPage(locale,'home');
+        else if(Object.entries(routes).some(([,route])=>route===section)&&!slug){const key=Object.entries(routes).find(([,route])=>route===section)?.[0];body=renderPage(locale,key);}
+        else if(section===routes.destinations&&slug)body=renderDestination(locale,slug);
+        else if(section===routes.tours&&slug)body=renderPackage(locale,slug);
+        else if(section===routes.packages&&slug)body=renderReferencePackage(locale,slug);
+        else if(section===routes.guide&&slug)body=renderArticle(locale,slug);
+        else throw new Error('Page not found');
+        if(!body)throw new Error('Page not found');
+      }
+      res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'});res.end(req.method==='HEAD'?undefined:body);
+    } catch { res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('Not found'); }
+  }
 }).listen(Number(process.env.PORT)||4173,()=>console.log(`TOPINDIATOURS staging server listening on ${Number(process.env.PORT)||4173}`));

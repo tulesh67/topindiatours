@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { content, locales } from '../src/content.js';
 import { catalog } from '../src/catalog.js';
-import { renderPage, renderDestination, renderPackage, renderArticle, routes } from '../src/site.js';
+import { renderPage, renderDestination, renderPackage, renderReferencePackage, renderArticle, routes } from '../src/site.js';
+import { referencePackageRows } from '../src/reference-packages.js';
 
 const expected=new Set();
 const basePath=process.env.SITE_BASE_PATH||'';
@@ -9,6 +10,7 @@ for(const locale of locales){
   for(const slug of Object.values(routes))expected.add(`/${locale}/${slug?slug+'/':''}`);
   for(const [slug] of catalog[locale].destinations)expected.add(`/${locale}/destinations/${slug}/`);
   for(const [slug] of catalog[locale].packages)expected.add(`/${locale}/${routes.tours}/${slug}/`);
+  for(const {slug} of referencePackageRows)expected.add(`/${locale}/${routes.packages}/${slug}/`);
   for(const [slug] of catalog[locale].articles)expected.add(`/${locale}/${routes.guide}/${slug}/`);
 }
 let checked=0;
@@ -39,6 +41,9 @@ for(const locale of locales){
   const tours=renderPage(locale,'tours');
   for(const [slug,, , , , stops] of catalog[locale].packages){const href=`/${locale}/${routes.tours}/${slug}/`,html=renderPackage(locale,slug);inspect(html,locale);assert.equal(stops.length,3,`${locale} ${slug} has three photo stops`);assert.ok(tours.includes(href),`${locale} package card links to its own details`);assert.equal(html.split('class="package-stop"').length-1,3,`${locale} ${slug} displays three stop photos`);for(const id of stops)assert.ok(html.includes(`/${locale}/destinations/${id}/`),`${locale} ${slug} links to ${id}`);}
   for(const [slug] of catalog[locale].articles){const html=renderArticle(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);}
+  const packageIndex=renderPage(locale,'packages');inspect(packageIndex,locale);assert.ok(packageIndex.includes(`${referencePackageRows.length}`),`${locale} complete package directory`);
+  for(const row of referencePackageRows){const html=renderReferencePackage(locale,row.slug);inspect(html,locale);assert.ok(html.includes(row.sourceUrl),`${locale} ${row.slug} cites its source`);const escapedTitle=row.title[locale].replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#39;');assert.ok(html.includes(escapedTitle),`${locale} ${row.slug} title translated`);}
 }
 for(const key of Object.keys(routes)){assert.ok(content.ja.seo[key]&&content.en.seo[key],`localized metadata for ${key}`);}
-console.log(`PASS: ${checked} localized page renderings, internal route links, metadata/hreflang/OG tags, 16 destinations per locale and all inquiry fields.`);
+assert.equal(referencePackageRows.length,43,'reference catalog contains all 43 source archive listings');
+console.log(`PASS: ${checked} localized page renderings, internal route links, metadata/hreflang/OG tags, 16 destinations per locale, 43 source listings and all inquiry fields.`);

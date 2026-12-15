@@ -30,9 +30,10 @@ jobs:
         env:
           SITE_URL: https://tulesh67.github.io
           SITE_BASE_PATH: /topindiatours
+      - run: cp -R dist _site
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
   deploy:
     environment:
       name: github-pages

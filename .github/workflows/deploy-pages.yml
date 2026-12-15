@@ -48,6 +48,15 @@ jobs:
           PUBLISHED_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           for locale in ja en; do
-            curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 5 --max-time 20 "${PUBLISHED_URL%/}/$locale/" -o /dev/null
-            echo "Verified ${PUBLISHED_URL%/}/$locale/"
+            response_file="$(mktemp)"
+            status="$(curl --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 20 --output "$response_file" --write-out "%{http_code}" "${PUBLISHED_URL%/}/$locale/")"
+            echo "Locale $locale returned HTTP $status"
+            echo "Resolved URL: ${PUBLISHED_URL%/}/$locale/"
+            head -c 500 "$response_file"
+            echo
+            if [ "$status" != "200" ] || grep -Eiq "File not found|Page not found|404" "$response_file"; then
+              echo "The deployed $locale page is not serving the site homepage."
+              exit 1
+            fi
+            rm "$response_file"
           done

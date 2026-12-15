@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Ensure repository Pages is enabled before each deployment.
       - uses: actions/configure-pages@v5
         with:
           enablement: true

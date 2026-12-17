@@ -69,7 +69,35 @@ export const destinationPhotos = {
       commons('Kailasa temple overview, Ellora.jpg', 'Sarah Welch', 'Kailasa Temple at Ellora Caves', 'エローラ石窟群のカイラーサ寺院')
     ]
   },
-  kerala: unsplash('photo-1621713745398-28bb5b45b223', 'Houseboats on Kerala’s backwaters', 'ケーララ州のバックウォーターを進むハウスボート')
+  kerala: unsplash('photo-1621713745398-28bb5b45b223', 'Houseboats on Kerala’s backwaters', 'ケーララ州のバックウォーターを進むハウスボート'),
+  tiger: commons('Bengal tiger (Panthera tigris tigris) female 3.jpg', 'Charles J. Sharp', 'Royal Bengal tiger in Indian wildlife reserve', 'インドの自然保護区に生息するベンガルトラ'),
+  nepal: commons('Boudha Stupa 2018 04.jpg', 'Nabin K. Sapkota', 'Boudhanath Stupa in Kathmandu, Nepal', 'ネパール・カトマンズのボダナート・ストゥーパ'),
+  bhutan: commons('Bhutan-Paro-136-Taktshang-Tigernest-gje.jpg', 'Gerd Eichmann', 'Paro Taktsang (Tiger’s Nest) Monastery in Bhutan', 'ブータンのタクツァン僧院（タイガーズ・ネスト）'),
+  tibet: commons('Courtyard of the Potala Palace in Lhasa, Tibet.jpg', 'Jan Kranendonk', 'Potala Palace in Lhasa, Tibet', 'チベット・ラサのポタラ宮'),
+  'sri-lanka': commons('Sigiriya.jpg', 'Bernard Gagnon', 'Sigiriya Rock Fortress in Sri Lanka', 'スリランカのシーギリヤ・ロック', 'CC BY-SA 3.0'),
+  dubai: commons('Burj Dubai skyline (4220501733).jpg', 'Joi Ito', 'Dubai skyline with Burj Khalifa', 'ブルジュ・ハリファを望むドバイのスカイライン', 'CC BY 2.0'),
+  maldives: commons('Anantara Kihavah - Aerial Hero Shot 2024.jpg', 'Matheenfaiz', 'Turquoise lagoon and water villas in the Maldives', 'モルディブのターコイズブルーのラグーンと水上ヴィラ'),
+  kashmir: commons('Dal Lake, Srinagar, Jammu and Kashmir.jpg', 'Dashrathgoyal85', 'Dal Lake and traditional shikaras in Srinagar, Kashmir', 'カシミール・シュリーナガルのダル湖とシカラ船'),
+  himachal: commons('Deepak Tal Lake, Leh-Manali Highway, Himachal Pradesh, India.jpg', 'Vyacheslav Argenberg', 'Alpine lake along the Leh-Manali route in Himachal Pradesh', 'ヒマーチャル・プラデーシュ州の美しい高山湖とヒマラヤの山並み', 'CC BY 4.0'),
+  amritsar: commons('Golden Temple, Amritsar 01.jpg', 'Bernard Gagnon', 'Harmandir Sahib (Golden Temple) in Amritsar, Punjab', 'パンジャーブ州アムリトサルの黄金寺院（ハリマンディル・サーヒブ）'),
+  mumbai: commons('Taj Mahal Palace Hotel at Colaba, Mumbai.jpg', 'Brihaspati', 'Historic Taj Mahal Palace waterfront in Colaba, Mumbai', 'ムンバイ・コラバの歴史的なタージ・マハル・パレスと海辺の風景', 'CC BY 4.0'),
+  goa: commons('Palolem Beach, South Goa.jpg', 'iMahesh', 'Palm-fringed Palolem Beach in South Goa', '南ゴアのヤシの木が並ぶパロレム・ビーチ'),
+  andaman: commons('Havelock Island, Sandy lagoon, Andaman Islands.jpg', 'Vyacheslav Argenberg', 'Turquoise lagoon on Havelock Island, Andaman Islands', 'アンダマン諸島ハブロック島の澄んだラグーンと砂浜', 'CC BY 4.0'),
+  kolkata: commons('Victoria Memorial, Kolkata at night.jpg', 'Dlinemedia', 'Illuminated Victoria Memorial in Kolkata, West Bengal', '西ベンガル州コルカタのライトアップされたヴィクトリア記念堂'),
+  darjeeling: commons('Darjeeling, India, Darjeeling Himalayan Railway, Mountain railways of India.jpg', 'Vyacheslav Argenberg', 'Darjeeling Himalayan Railway in West Bengal', '西ベンガル州ダージリンのヒマラヤ鉄道（トイ・トレイン）', 'CC BY 4.0'),
+  odisha: commons('Konark Sun Temple Puri district, Odisha, India 1.jpg', 'Joydeep', 'Konark Sun Temple in Odisha', 'オディシャ州のコナーラク太陽寺院'),
+  nagaland: commons('Handloom and Craft Pavilion, Kisama Heritage Village, Nagaland.jpg', 'JyotiPN', 'Kisama Heritage Village in Nagaland', 'ナガランド州キサマ伝統村の風景'),
+  khajuraho: commons('Jagadambi Temple, Khajuraho, Madhya Pradesh, India.jpg', 'Rohit Sharma', 'Carved sandstone temple at Khajuraho, Madhya Pradesh', 'マディヤ・プラデーシュ州カジュラーホーの彫刻が美しい寺院'),
+  udaipur: commons('20191207 City Palace, Mohan Temple and Lake Pichola, Udaipur, 1523 7262.jpg', 'Jakub Hałun', 'City Palace and Lake Pichola in Udaipur, Rajasthan', 'ラージャスターン州ウダイプールのシティ・パレスとピチョーラー湖'),
+  jaisalmer: commons('Corner Battlements Jaisalmer Fort Dec14 DSC 6282.jpg', 'Timothy A. Gonsalves', 'Golden sandstone battlements of Jaisalmer Fort, Rajasthan', 'ラージャスターン州ジャイサルメールの黄金城塞'),
+  madurai: commons('Sri Meenakshi Devasthanam Temple (east-exposure).jpg', 'Jim Evans', 'Meenakshi Amman Temple gopuram in Madurai, Tamil Nadu', 'タミル・ナードゥ州マドゥライのミーナークシ寺院'),
+  mysore: commons('Mysore palace at night 01.jpg', 'Pinakpani', 'Illuminated Mysore Palace in Karnataka', 'カルナータカ州マイソールのライトアップされたマイソール宮殿'),
+  holi: commons('Holi Celebration 01.jpg', 'Bhaiyaji Smile 123', 'Vibrant colors of the Holi festival in India', '色彩に包まれるインドのホーリー祭'),
+  'luxury-train': commons('Palace on Wheels Jaipur.jpg', 'Rainer Haeßner', 'Palace on Wheels luxury train in Rajasthan', 'ラージャスターンを走る豪華列車パレス・オン・ホイールズ', 'CC BY-SA 3.0'),
+  kedarnath: commons('Kedarnath Temple.jpg', 'Shaq774', 'Kedarnath Temple in the Uttarakhand Himalayas', 'ウッタラーカンド州ヒマラヤに佇むケダルナート寺院', 'Public domain'),
+  pushkar: commons('Pushkar, India, Pushkar Lake, Ghats.jpg', 'Vyacheslav Argenberg', 'Ghats along sacred Pushkar Lake in Rajasthan', 'ラージャスターン州プシュカル湖の聖なるガート', 'CC BY 4.0'),
+  gujarat: commons('Rani ki vav - Patan - Gujarat - DSC001.jpg', 'Snehrashmi', 'Rani ki Vav stepwell in Patan, Gujarat', 'グジャラート州パータンの世界遺産ラニ・キ・ヴァヴ階段井戸'),
+  munnar: commons('Tea plantations in Munnar, Kerala.jpg', 'RIDH-1', 'Lush tea plantations in Munnar, Kerala', 'ケーララ州ムンナールの緑豊かな茶畑', 'CC BY 4.0')
 };
 
 // One location-matched image for each of the three highlights on every place page.

@@ -203,7 +203,7 @@ export const destinationCategories = [
       "en": "South India is a paradise of lush landscapes, age-old traditions, and majestic temples. From the tranquil beaches of Kerala to the backwaters of Alleppey, this region offers both a relaxing and spiritual experience. Cities like Chennai and Bangalore blend modernity with a rich cultural legacy. The temples of Tamil Nadu, such as the impressive Meenakshi Temple in Madurai, are magnificent examples of Dravidian architecture. In addition, the south is famous for its aromatic and spicy cuisine, as well as its colorful festivals. Traveling to South India means immersing yourself in the country's natural beauty and vibrant culture.",
       "ja": "南インドは、青々とした豊かな自然、古くからの伝統、そして壮麗な寺院が息づく楽園です。ケーララの穏やかなビーチからアレッピーのバックウォーター（水郷地帯）まで、この地域では心安らぐ癒やしと精神的な体験の両方を味わうことができます。チェンナイやバンガロールといった都市では、近代性と豊かな文化遺産が見事に調和しています。マドゥライの壮観なミーナークシ寺院をはじめとするタミル・ナードゥ州の寺院群は、ドラヴィダ建築の傑作です。さらに、南インドは香り高くスパイシーな料理や色彩豊かな祭りでも有名です。南インドへの旅は、この国の自然美と活気ある文化の奥深さに触れる素晴らしい機会となるでしょう。"
     },
-    "photoKey": "jaipur",
+    "photoKey": "madurai",
     "packages": [
       "mejores-viajes-al-sur-de-la-india",
       "triangulo-dorado-con-isla-andaman",
@@ -229,7 +229,7 @@ export const destinationCategories = [
       "en": "East India is a region with a deeply rooted cultural heritage, lush nature, and remarkable ethnic diversity. Destinations such as Kolkata, the former colonial capital, offer a glimpse into the country's historical splendor, while Bhubaneswar stands out for its ancient temples and refined architecture. The natural beauty of this area shines in the hills of Darjeeling, renowned for its tea plantations, as well as in the forests and pristine beaches of Odisha. Meanwhile, states like Assam and Meghalaya excel for their unique tribal culture and dreamlike landscapes. Traveling to East India means stepping into a fascinating experience that combines history, culture, and nature in perfect harmony.",
       "ja": "東インドは、深く根付いた文化遺産、豊かな自然、そして多様な民族文化が魅力の地域です。かつての植民地時代の首都コルカタでは歴史的な栄華の面影を感じられ、ブバネーシュワルでは古代寺院と洗練された建築美が際立ちます。茶畑で名高いダージリンの丘陵地帯や、オディシャの森と手つかずのビーチでは、この地域ならではの自然の美しさが輝きます。また、アッサムやメーガーラヤなどの州は、独自の部族文化と夢のような絶景で知られています。東インドへの旅は、歴史、文化、自然が見事に調和した魅惑の世界へと足を踏み入れる体験です。"
     },
-    "photoKey": "majuli",
+    "photoKey": "kolkata",
     "packages": [
       "triangulo-dorado-con-khajuraho-y-varanasi",
       "viaje-a-india-en-tren",
@@ -254,7 +254,7 @@ export const destinationCategories = [
       "en": "West India is a vibrant and diverse region, famous for its rich history, golden beaches, and vast deserts. Mumbai, the country's financial capital, is a bustling metropolis where modernity and tradition coexist. Goa, with its idyllic beaches and lively festivals, is an ideal destination for those seeking sun, celebration, and relaxation. Rajasthan, with its majestic palaces, imposing fortresses, and iconic cities such as Jaipur and Udaipur, transports travelers back to the glorious era of the maharajas. Meanwhile, Gujarat stands out for its impressive cultural heritage, ancient temples, and the spectacular Rann of Kutch, an immense salt desert. Exploring West India means immersing yourself in an experience full of contrasts, history, and color.",
       "ja": "西インドは、豊かな歴史、黄金色のビーチ、そして広大な砂漠で知られる、活気と多様性に満ちた地域です。インドの金融の中心地であるムンバイは、近代性と伝統が共存する活気ある大都市です。牧歌的なビーチと賑やかなフェスティバルで知られるゴアは、太陽とお祭り気分、そしてリラックスした時間を求める方に理想的な目的地です。壮麗な宮殿や堂々たる城塞、ジャイプールやウダイプルといった象徴的な都市を擁するラージャスターンは、旅人を栄華極まるマハラジャの時代へと誘います。一方、グジャラートは印象的な文化遺産や古代寺院、そして広大な塩砂漠であるカッチ湿原の絶景で際立っています。西インドを巡る旅は、対比と歴史、色彩にあふれた体験へと皆様を導きます。"
     },
-    "photoKey": "majuli",
+    "photoKey": "udaipur",
     "packages": [
       "mejores-de-rajasthan-con-taj-mahal",
       "viaje-a-rajasthan-con-varanasi",
@@ -278,7 +278,7 @@ export const destinationCategories = [
       "en": "Central India is the vibrant heart of the country, renowned for its rich history, national parks, and tribal culture. Madhya Pradesh, the largest state in the region, is home to architectural gems such as the Khajuraho temples, famous for their erotic sculptures, and the majestic Gwalior Fort. This area is also covered by lush forests and nature reserves like Kanha and Bandhavgarh, where Bengal tigers roam free. Tribal communities keep their ancestral traditions alive, offering a unique perspective on India's cultural diversity. A trip through Central India is an experience that combines untamed nature, historical legacy, and authentic culture.",
       "ja": "中央インドは、豊かな歴史、国立公園、そして部族文化で知られるインドの活気ある中心地です。この地域最大の州であるマディヤ・プラデーシュには、官能的な彫刻で名高いカジュラーホー寺院群や、壮麗なグワーリヤル城などの建築の宝石が点在しています。また、豊かな森林や、ベンガルトラが自由に暮らすカーナやバンダヴガルといった自然保護区も広がっています。先住部族のコミュニティは祖先の伝統を今も守り続けており、インドの文化的多様性に触れる貴重な機会を与えてくれます。手つかずの自然、歴史的遺産、本物の文化が融合した体験ができるのが中央インドの旅です。"
     },
-    "photoKey": "orchha",
+    "photoKey": "khajuraho",
     "packages": [
       "viaje-a-rajasthan-con-varanasi",
       "viaje-cultural-de-la-india-con-tigres",
@@ -300,7 +300,7 @@ export const destinationCategories = [
       "en": "Northeast India is an enigmatic and captivating region, renowned for its stunning natural beauty and rich cultural diversity. Composed of seven states known as the \"Seven Sisters,\" this area offers spectacular landscapes, ranging from the green hills of Meghalaya to the majestic snow-capped mountains of Arunachal Pradesh. Assam stands out for its tea plantations and the mighty Brahmaputra River, while Nagaland and Manipur shine for their deep-rooted tribal traditions. This corner of the country is a true paradise for nature lovers, with numerous national parks and extraordinary biodiversity. Traveling to Northeast India means discovering a less explored, yet deeply authentic and vibrant side of the country.",
       "ja": "北東インドは、息をのむような自然の美しさと豊かな文化的多様性で知られる、神秘的で魅力あふれる地域です。「セブン・シスターズ」と呼ばれる7つの州から成り、メーガーラヤの緑豊かな丘陵からアルナーチャル・プラデーシュの壮麗な雪山まで、変化に富んだ絶景が広がります。アッサムでは広大な茶園と雄大なブラマプトラ川が見どころであり、ナガランドやマニプルは古くから受け継がれる部族の伝統が輝きを放っています。数多くの国立公園と類まれな生物多様性を誇るこの地は、まさに自然愛好家にとっての楽園です。北東インドへの旅は、まだあまり知られていないものの、深く本物で活気に満ちたインドのもう一つの姿に出会う旅となるでしょう。"
     },
-    "photoKey": "majuli",
+    "photoKey": "meghalaya",
     "packages": [
       "viaje-a-los-himalayas-del-noreste-de-la-india",
       "viaje-al-festival-hornbill-en-nagaland"
@@ -354,7 +354,7 @@ export const destinationCategories = [
       "en": "Rajasthan, the \"Land of Kings,\" is a realm of golden deserts, majestic palaces, and imposing fortresses. This state, known for its rich history and vibrant culture, offers a journey back to the era of the maharajas. Jaipur, the \"Pink City,\" dazzles with the Palace of the Winds and Amber Fort. Udaipur, the \"City of Lakes,\" is famous for its romantic Lake Palace. Jodhpur, with its towering Mehrangarh Fort, and Jaisalmer, the \"Golden City,\" set in the middle of the Thar Desert, are other standout destinations. Traveling to Rajasthan is an experience filled with color, history, and royal tradition.",
       "ja": "「王たちの土地」を意味するラージャスターンは、黄金色の砂漠、壮麗な宮殿、そして堂々たる城塞が広がる王国です。豊かな歴史と鮮やかな文化で知られるこの州では、マハラジャの時代へとタイムスリップしたかのような旅を体験できます。「ピンクシティ」と称されるジャイプールは、風の宮殿（ハワー・マハル）やアンベール城の輝きで人々を魅了します。「湖の街」ウダイプルは、ロマンチックなレイク・パレスで有名です。また、そびえ立つメヘラーンガル城塞を擁するジョードプルや、タール砂漠の真ん中に佇む「ゴールデンシティ」ジャイサルメールも見逃せない名所です。ラージャスターンへの旅は、色彩、歴史、そして王室の伝統に満ちた特別な体験となるでしょう。"
     },
-    "photoKey": "bundi",
+    "photoKey": "jaisalmer",
     "packages": [
       "triangulo-dorado-con-varanasi",
       "mejores-de-rajasthan-con-taj-mahal",
@@ -436,7 +436,7 @@ export const destinationCategories = [
       "en": "Uttar Pradesh is a region rich in history, culture, and spirituality in northern India. This state is home to the iconic Taj Mahal in Agra, one of the wonders of the world and a symbol of eternal love. Varanasi, one of the oldest cities in the world, is a center of spirituality and rituals along the Ganges River. Lucknow, with its strong Mughal influence, offers notable monuments such as the Bara Imambara. Additionally, Mathura and Vrindavan are sacred destinations connected to the life of Lord Krishna. Uttar Pradesh offers a deep immersion into India's cultural and religious heritage, standing out for its ancestral traditions and historic monuments.",
       "ja": "ウッタル・プラデーシュは、インド北部に位置し、歴史、文化、精神性が豊かに息づく地域です。この州には、世界の驚異の一つであり永遠の愛の象徴でもある、アーグラの象徴的なタージ・マハルがあります。世界最古の都市の一つであるバラナシは、ガンジス川沿いの精神性と儀式の中心地です。ムガル帝国の強い影響を残すラクナウでは、バラ・イマームバーラーなどの歴史的建造物を見学できます。さらに、マトゥラーとヴリンダーヴァンはクリシュナ神の生涯にゆかりのある聖地です。ウッタル・プラデーシュ州は、古来の伝統と歴史的モニュメントが際立つ、インドの文化・宗教遺産への深い没入体験をもたらしてくれます。"
     },
-    "photoKey": "rishikesh",
+    "photoKey": "varanasi",
     "packages": [
       "triangulo-dorado-con-varanasi",
       "mejores-de-rajasthan-con-taj-mahal",
@@ -474,7 +474,7 @@ export const destinationCategories = [
       "en": "West Bengal is a fascinating region in eastern India, renowned for its rich cultural heritage and diverse landscapes. Kolkata, its capital, is a vibrant cultural epicenter that combines a deep colonial history with prominent museums and imposing architecture. This region offers a beautiful contrast between urban dynamism and natural tranquility, as seen in the Bengal Himalayas, especially in Darjeeling, famous for its tea plantations and spectacular views. It is also home to the Ganges Delta and the Sundarbans, habitat of the majestic Bengal tiger. A trip to West Bengal is a true immersion in the tradition, nature, and cultural dynamism of India.",
       "ja": "西ベンガルは、豊かな文化遺産と多様な景観で知られるインド東部の魅力的な地域です。州都コルカタは、深い植民地時代の歴史と著名な博物館、堂々たる建築が融合する活気あふれる文化の中心地です。この地域では、茶園と壮観な眺望で名高いダージリンを中心とするベンガル・ヒマラヤに見られるように、都市のダイナミズムと自然の静寂との美しい対比を楽しめます。また、ガンジス・デルタや、荘厳なベンガルトラの生息地であるスンダルバンスも擁しています。西ベンガルへの旅は、インドの伝統、自然、そして文化的な活力を存分に味わうことのできる充実した体験です。"
     },
-    "photoKey": "majuli",
+    "photoKey": "kolkata",
     "packages": [
       "triangulo-dorado-con-isla-andaman",
       "viaje-a-nagaland-y-kolkata"
@@ -514,7 +514,7 @@ export const destinationCategories = [
       "en": "Himachal Pradesh is a mountainous paradise located in northern India, famous for its breathtaking landscapes and serene atmosphere. This region is home to various picturesque destinations, such as Shimla, the capital, renowned for its colonial architecture and lively bazaar. Manali, with its charming valleys, is ideal for enjoying outdoor activities such as skiing. Dharamshala and McLeod Ganj are important centers of Tibetan Buddhism, offering a unique spiritual setting along with spectacular views. In addition, the region features the Great Himalayan National Park, which protects rich biodiversity. Traveling to Himachal Pradesh means stepping into the natural beauty and peace of the mountains.",
       "ja": "ヒマーチャル・プラデーシュは、北インドに位置する山岳の楽園であり、息をのむような景観と穏やかな雰囲気で有名です。この地域には絵のように美しい観光地が点在しており、州都シムラは植民地時代の建築と活気あるバザールで知られています。美しい渓谷を抱くマナーリーは、スキーなどのアウトドアアクティビティを楽しむのに最適です。ダラムシャーラーとマクロード・ガンジはチベット仏教の重要な中心地であり、壮大な景色とともに特別な精神的空間を提供しています。さらに、豊かな生物多様性を守るグレート・ヒマラヤン国立公園も擁しています。ヒマーチャル・プラデーシュへの旅は、山々の自然な美しさと静寂に包まれる体験です。"
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "himachal",
     "packages": [
       "viaje-a-leh-y-ladakh",
       "viaje-espiritual-hindu-en-la-india",
@@ -554,7 +554,7 @@ export const destinationCategories = [
       "en": "Jammu and Kashmir is a fascinating region located in northern India, renowned for its stunning natural beauty and dreamlike landscapes. Srinagar, the summer capital, is famous for its enchanting Mughal gardens and tranquil shikara rides on Dal Lake. In the Jammu area, the Vaishno Devi Temple attracts thousands of pilgrims for its deep spirituality and its setting amid majestic mountains. Meanwhile, Leh, in Ladakh, offers awe-inspiring landscapes and a unique experience in the high-altitude mountain desert. The combination of green valleys, crystal-clear lakes, and snow-capped mountains makes Jammu and Kashmir a perfect destination for those seeking peace, nature, and splendor.",
       "ja": "ジャンムー・カシミールは、北インドに位置する魅力的な地域で、圧倒的な自然美と夢のような景観で知られています。夏季の州都シュリーナガルは、魅惑的なムガル庭園とダル湖での優雅なシカーラ（小舟）遊覧で有名です。ジャンムー地域にあるヴァイシュノ・デーヴィー寺院は、深い信仰心と雄大な山々に囲まれた立地から何千人もの巡礼者を惹きつけています。一方、ラダックのレーでは、高地の山岳砂漠ならではの壮観な景色と特別な体験が待っています。緑豊かな渓谷、澄み切った湖、雪を戴く山々が織りなすジャンムー・カシミールは、安らぎと自然、そして荘厳な美をお求めの方にぴったりの目的地です。"
     },
-    "photoKey": "jaipur",
+    "photoKey": "kashmir",
     "packages": [
       "viaje-espiritual-hindu-en-la-india"
     ]
@@ -570,7 +570,7 @@ export const destinationCategories = [
       "en": "The Andaman and Nicobar Islands, located in the Indian Ocean, are a true tropical paradise, famous for their pristine beaches, crystal-clear waters, and rich marine life. Port Blair, the capital of the archipelago, is the ideal gateway to discover these exotic islands. The beaches of Havelock and Neil Island stand out for their white sand and incredible opportunities for diving and snorkeling among colorful coral reefs. In addition to their impressive biodiversity, the islands offer a fascinating blend of tribal cultures and colonial heritage. A trip to Andaman and Nicobar is a perfect getaway for those seeking natural beauty, serenity, and exciting water adventures in an incomparable tropical setting.",
       "ja": "インド洋に浮かぶアンダマン・ニコバル諸島は、手つかずのビーチ、透き通る海、豊かな海洋生態系で知られる真の南国パラダイスです。諸島の中心都市ポートブレアは、これらのエキゾチックな島々を巡る理想的な玄関口となっています。ハヴロック島やニール島のビーチは白砂の美しさで際立っており、色鮮やかなサンゴ礁の中でのダイビングやシュノーケリングを存分に楽しめます。豊かな生物多様性に加え、島々では先住民族の文化と植民地時代の遺産が織りなす魅力的な融合にも触れられます。自然の美しさと静けさ、そして比類なき南国の海でのマリンアクティビティをお求めの方にぴったりの旅です。"
     },
-    "photoKey": "kerala",
+    "photoKey": "andaman",
     "packages": [
       "triangulo-dorado-con-isla-andaman",
       "viaje-a-kerala-y-tamilnadu",
@@ -605,7 +605,7 @@ export const destinationCategories = [
       "en": "Nepal, located in the heart of the Himalayas, is a fascinating destination known for its majestic mountain landscapes and rich cultural heritage. Kathmandu, the capital, is a lively hub filled with ancient temples, such as Swayambhunath (also known as the Monkey Temple) and Durbar Square, which reflect the country's vibrant spiritual and cultural life. Pokhara, with its breathtaking views of the Annapurna massif, is perfect for outdoor activities such as trekking and paragliding. In addition, Lumbini, the birthplace of Buddha, is an important Buddhist pilgrimage center. Traveling to Nepal is an enriching experience that combines adventure, spirituality, and dazzling natural beauty.",
       "ja": "ヒマラヤ山脈の中心に位置するネパールは、雄大な山岳風景と豊かな文化遺産で知られる魅力的な国です。首都カトマンズは、スワヤンブナート（通称モンキーテンプル）やダルバール広場などの古刹が点在する活気あふれる街で、この国の息づく精神性と文化を今に伝えています。アンナプルナ山群の息をのむような絶景を望むポカラは、トレッキングやパラグライダーなどのアウトドアアクティビティに最適です。さらに、仏陀生誕の地であるルンビニは、仏教の重要な巡礼地となっています。ネパールへの旅は、冒険心、精神性、そして圧巻の自然美が見事に調和した、心豊かな体験となるでしょう。"
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "nepal",
     "packages": [
       "paquete-completo-de-viaje-a-nepal",
       "explora-nepal-con-kathmandu-y-nagarkot",
@@ -628,7 +628,7 @@ export const destinationCategories = [
       "en": "Bhutan, known as the \"Kingdom of the Dragon\", is an enchanting country nestled in the heart of the Himalayas, famous for its breathtaking natural beauty and its unique approach to the happiness and well-being of its people. Its capital, Thimphu, seamlessly blends modernity with ancestral traditions, while Paro is home to the iconic Tiger's Nest Monastery, a Buddhist temple perched on a cliff that leaves visitors breathless. This small kingdom is distinguished by its vibrant festivals, such as Tsechu, which celebrate culture and spirituality through traditional dances and religious rituals. With its ancient monasteries, majestic mountain landscapes, and a deep commitment to environmental conservation, traveling to Bhutan means immersing yourself in an experience of peace, spirituality, and a way of life deeply rooted in culture and harmony with nature.\n\nBhutan, known as the \"Kingdom of the Dragon\", is an enchanting country nestled in the heart of the Himalayas, famous for its breathtaking natural beauty and its unique approach to the happiness and well-being of its people. Its capital, Thimphu, seamlessly blends modernity with ancestral traditions, while Paro is home to the iconic Tiger's Nest Monastery, a Buddhist temple perched on a cliff that leaves visitors breathless.\n\nThis small kingdom is distinguished by its vibrant festivals, such as Tsechu, which celebrate culture and spirituality through traditional dances and religious rituals. With its ancient monasteries, majestic mountain landscapes, and a deep commitment to environmental conservation, traveling to Bhutan means immersing yourself in an experience of peace, spirituality, and a way of life deeply rooted in culture and harmony with nature.",
       "ja": "「雷龍の国」として知られるブータンは、ヒマラヤの懐に抱かれた魅惑的な国であり、息をのむような自然美と、国民の幸福と豊かさを大切にする独自の価値観で知られています。首都ティンプーでは現代性と古来の伝統が美しく調和し、パロには断崖絶壁に佇む象徴的な仏教寺院タクツァン僧院（タイガーズ・ネスト）があり、訪れる人々を圧倒します。\n\nこの小さな王国は、伝統舞踊や宗教儀式を通じて文化と精神性を祝う「ツェチュ祭」などの色鮮やかな祭典でも際立っています。古刹や雄大な山岳風景、そして環境保全への深い取り組みに触れるブータンの旅は、平和と精神性、そして文化と自然の調和に深く根ざした暮らしを体験する旅となるでしょう。"
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "bhutan",
     "packages": [
       "viaje-cultural-y-natural-de-butan",
       "gira-offbeat-en-butan",
@@ -647,7 +647,7 @@ export const destinationCategories = [
       "en": "Tibet, known as the Roof of the World, is a mystical and spiritual destination nestled in the heart of the Himalayas. Its capital, Lhasa, houses architectural treasures such as the imposing Potala Palace and the sacred Jokhang Temple, epicenters of Tibetan culture and faith. This region captivates with its awe-inspiring landscapes: majestic mountains, vast monasteries set in remote locations, and natural wonders like turquoise-watered Yamdrok Lake or Mount Everest, which marks the border with Nepal. Traveling to Tibet means delving into the spirituality of Buddhism, discovering an ancient cultural heritage, and marveling at the incomparable natural beauty of a truly unique place.",
       "ja": "「世界の屋根」として知られるチベットは、ヒマラヤの中心に抱かれた神秘的で精神性あふれる地です。首都ラサには、チベット文化と信仰の中心地である壮大なポタラ宮や神聖なジョカン寺（大昭寺）といった建築の至宝が佇んでいます。雄大な山々、人里離れた地に建つ広大な僧院、そしてトルコ石色の水を湛えるヤムドク湖やネパールとの国境にそびえるエベレスト山などの自然の驚異が、訪れる人々の心を奪います。チベットへの旅は、仏教の精神性に深く触れ、古代の文化遺産を発見し、真に唯一無二の場所で比類なき自然美に感動する旅となるでしょう。"
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "tibet",
     "packages": []
   },
   {
@@ -661,7 +661,7 @@ export const destinationCategories = [
       "en": "Sri Lanka is a fascinating island located in the Indian Ocean, renowned for its rich history, vibrant culture, and diverse landscapes. Colombo, its capital, is a dynamic city with lively markets and colonial-style architecture. Kandy, home to the famous Temple of the Tooth, is a prominent Buddhist pilgrimage site. The beaches of Mirissa and Unawatuna captivate visitors with their golden sand and crystal-clear waters, ideal for relaxing or practicing water sports. National parks such as Yala and Udawalawe offer exciting safaris and the chance to observe a wide variety of wildlife. Traveling to Sri Lanka is a unique experience that combines adventure, spirituality, and natural beauty in an exotic and hospitable setting.",
       "ja": "スリランカはインド洋に浮かぶ魅力的な島国で、豊かな歴史、活気ある文化、そして多彩な自然景観で知られています。首都コロンボは、活気あふれる市場やコロニアル様式の建築が並ぶダイナミックな都市です。有名な仏歯寺があるキャンディは、仏教徒にとって重要な巡礼地となっています。ミリッサやウナワトゥナのビーチは、黄金色の砂と透き通った海が訪れる人々を魅了し、のんびり過ごすのにもウォータースポーツを楽しむのにも最適です。また、ヤーラやウダワラウェなどの国立公園では、スリリングなサファリを通じて多様な野生動物を観察することができます。スリランカへの旅は、エキゾチックで温かいおもてなしに満ちた環境の中で、冒険、精神性、自然の美しさが融合する唯一無二の体験です。"
     },
-    "photoKey": "kerala",
+    "photoKey": "sri-lanka",
     "packages": []
   },
   {
@@ -675,7 +675,7 @@ export const destinationCategories = [
       "en": "Dubai, located in the United Arab Emirates, is a fascinating destination known for its luxury and modernity. The city is famous for its iconic architecture, such as the Burj Khalifa, the tallest building in the world, and the Burj Al Arab, a sail-shaped seven-star hotel. The exclusive Dubai Mall offers an unmatched shopping experience, while the historic Al Fahidi neighborhood lets you discover the city's traditional past. The beaches of Jumeirah and its modern resorts offer moments of relaxation and rest. In addition, desert safaris provide an unforgettable adventure. Dubai represents a perfect blend of luxury, culture, and vibrant energy.",
       "ja": "アラブ首長国連邦に位置するドバイは、贅沢さと最先端の近代性で知られる魅力的なデスティネーションです。世界一の高さを誇るブルジュ・ハリファや、ヨットの帆の形をした7つ星ホテル「ブルジュ・アル・アラブ」といった象徴的な建築で世界的に有名です。高級感あふれるドバイ・モールでは比類なきショッピング体験が楽しめ、歴史あるアル・ファヒディ地区では古き良き伝統の街並みに触れることができます。ジュメイラのビーチや洗練されたリゾートではゆったりとした寛ぎの時間を過ごせるほか、デザートサファリでは忘れられない冒険が待っています。ドバイは、ラグジュアリー、文化、そして躍動的なエネルギーが見事に融合した都市です。"
     },
-    "photoKey": "kerala",
+    "photoKey": "dubai",
     "packages": []
   },
   {
@@ -689,7 +689,7 @@ export const destinationCategories = [
       "en": "The Maldives, located in the Indian Ocean, are a true tropical paradise formed by coral atolls and crystal-clear waters. Famous for their white-sand beaches and luxury overwater resorts, they are the ideal destination for those seeking relaxation and natural beauty. Malé, the capital, offers a lively urban life with traditional markets and historic mosques, although the true allure lies in its private islands. There, visitors can enjoy unforgettable experiences such as snorkeling, diving, and spa treatments overlooking the sea. Spectacular sunsets, colorful coral reefs, and abundant marine life make the Maldives the perfect place for a romantic getaway or an unforgettable vacation.",
       "ja": "インド洋に浮かぶモルディブは、サンゴ礁の環礁と透き通る海から成る真の南国パラダイスです。白砂のビーチと水上ラグジュアリーリゾートで有名で、リラクゼーションと自然美を求める方にとって理想的な旅先となっています。首都マレでは伝統的な市場や歴史あるモスクなど活気あふれる街並みを楽しめますが、真の魅力はプライベートアイランドにあります。そこではシュノーケリングやダイビング、海を望むスパトリートメントなど、忘れられない体験をご堪能いただけます。壮麗な夕日、色鮮やかなサンゴ礁、豊かな海洋生物に彩られたモルディブは、ロマンチックな旅行や一生の思い出となる休暇に最適な場所です。"
     },
-    "photoKey": "kerala",
+    "photoKey": "maldives",
     "packages": []
   },
   {
@@ -703,7 +703,7 @@ export const destinationCategories = [
       "en": "A honeymoon package in India is a unique experience that combines romance, cultural diversity, and breathtaking landscapes. These itineraries typically include stays at luxury hotels and resorts, as well as visits to iconic landmarks such as the majestic Taj Mahal in Agra, the charming city of Udaipur with its palaces and lakes, or the tranquil beaches of Goa. Travelers also commonly enjoy boat rides through the backwaters of Kerala, safaris in the national parks of Rajasthan, or tours of ancient temples and mountains in the north of the country. Designed to offer a perfect blend of relaxation, adventure, and culture, these packages create unforgettable memories for newlyweds.",
       "ja": "インドのハネムーンパッケージは、ロマンス、豊かな文化の多様性、そして息をのむような絶景が融合した特別な体験をお届けします。これらの旅程には通常、ラグジュアリーホテルやリゾートでの滞在に加え、アーグラの壮麗なタージ・マハル、宮殿と湖が美しい魅力的な街ウダイプル、あるいはゴアの穏やかなビーチといった名所の観光が含まれます。また、ケーララのバックウォーターでのボートクルーズや、ラージャスターンの国立公園でのサファリ、北部の古刹や山岳地帯を巡るツアーも人気です。リラクゼーション、冒険、文化体験を絶妙なバランスで組み合わせたパッケージは、新婚のお二人に一生忘れられない思い出をお届けします。"
     },
-    "photoKey": "jaipur",
+    "photoKey": "udaipur",
     "packages": [
       "mejores-viajes-al-sur-de-la-india",
       "triangulo-dorado-con-varanasi",
@@ -756,7 +756,7 @@ export const destinationCategories = [
       "en": "A family and kids travel package to India is specially designed to provide an entertaining, educational, and enriching experience for all ages. This type of itinerary includes visits to iconic landmarks such as the Taj Mahal in Agra or Amber Fort in Jaipur, sparking curiosity and wonder in both adults and little ones alike. It also incorporates interactive activities, such as safaris in national parks like Ranthambore or excursions to wildlife conservation centers, ideal for learning in close contact with nature. In addition, fun cultural experiences are arranged, such as traditional art workshops or Indian cooking classes. Accommodations are carefully selected to offer comfort for families, with child-friendly amenities. In short, it is a trip full of adventure, learning, and unforgettable moments to share as a family.",
       "ja": "ご家族とお子様向けのインド旅行パッケージは、あらゆる年齢層の方に楽しく、学びがあり、実り豊かな体験をお届けできるよう特別に設計されています。このプランには、アーグラのタージ・マハルやジャイプールのアンベール城といった象徴的な名所への訪問が含まれており、大人だけでなくお子様の好奇心と感動を呼び起こします。また、ランタンボールなどの国立公園でのサファリや野生動物保護センターへの小旅行といった体験型アクティビティも組み込まれており、自然を間近に感じながら学ぶのに最適です。さらに、伝統工芸のワークショップやインド料理教室などの楽しい文化体験もご用意しています。宿泊施設も、お子様向けの設備が整いご家族で快適にお過ごしいただけるよう厳選されています。つまり、冒険と学び、そしてご家族で分かち合う忘れられない瞬間に満ちた旅なのです。"
     },
-    "photoKey": "agra",
+    "photoKey": "jaipur",
     "packages": [
       "mejores-viajes-al-sur-de-la-india",
       "triangulo-dorado-con-varanasi",
@@ -822,7 +822,7 @@ export const destinationCategories = [
       "en": "A tiger safari in India is a fascinating experience that immerses you in the country's natural richness. Itineraries typically include visits to iconic reserves such as Ranthambore, Kanha, and Bandhavgarh, famous for being home to a notable population of Bengal tigers. Aboard jeeps or specialized vehicles, travelers explore the parks accompanied by expert guides, increasing the chances of spotting not only tigers, but also leopards, deer, exotic birds, and many other species. This type of trip offers not only the thrill of encountering wildlife, but also the opportunity to enjoy spectacular landscapes and a unique connection with nature.",
       "ja": "インドでのトラ観察サファリは、この国の豊かな自然を肌で感じられる魅力的な体験です。旅程には通常、ベンガルトラが多く生息することで有名なランタンボール、カーナ、バンダヴガルといった代表的な保護区への訪問が含まれます。ジープや専用車両に乗り、熟練のガイドとともに国立公園を探索することで、トラだけでなくヒョウ、シカ、色とりどりの野鳥など、多彩な野生動物に出会える機会が広がります。野生動物とのスリリングな遭遇はもちろん、壮大な景観と自然との特別な一体感を味わえる旅です。"
     },
-    "photoKey": "kaziranga",
+    "photoKey": "tiger",
     "packages": [
       "triangulo-dorado-con-safari-de-tigres",
       "viaje-a-nepal-con-kathmandu-y-chitwan",
@@ -846,7 +846,7 @@ export const destinationCategories = [
       "en": "An adventure trip through India is a fascinating experience that combines thrilling challenges with unique discoveries across breathtaking landscapes. Itineraries typically include trekking routes through the Himalayas, from trails toward Everest Base Camp to hikes through the mystical Parvati Valley. Travelers can also enjoy safaris in national parks to observe tigers and other wild species in their natural habitat, as well as exciting white-water rafting down the Ganges and Brahmaputra rivers. In Rajasthan, travelers can venture into the desert on camelback, while the beaches of Goa offer a wide variety of water sports. This type of trip is a total immersion in adventure, nature, and the vibrant culture of India.",
       "ja": "インドを巡るアドベンチャー旅行は、心躍る挑戦と息をのむような絶景での特別な発見が融合した魅力的な体験です。旅程には通常、エベレスト・ベースキャンプへと向かうルートや神秘的なパールヴァティー渓谷のハイキングなど、ヒマラヤのトレッキングコースが含まれます。また、国立公園でのサファリで自然生息地のトラや野生動物を観察したり、ガンジス川やブラマプトラ川で迫力満点のホワイトウォーター・ラフティングを楽しんだりすることもできます。ラージャスターンではラクダに乗って砂漠を探検し、ゴアのビーチでは多彩なマリンスポーツを満喫できます。冒険、自然、そしてインドの躍動的な文化に全身で浸る旅です。"
     },
-    "photoKey": "agra",
+    "photoKey": "ladakh",
     "packages": [
       "viaje-a-rajasthan-con-varanasi",
       "triangulo-dorado-con-amritsar",
@@ -887,7 +887,7 @@ export const destinationCategories = [
       "en": "Exploring India's heritage and culture is like taking a journey through time. From majestic palaces and ancient temples to sacred rituals and colorful festivals, every corner of the country offers a unique experience. A trip to India is much more than visiting monuments; it is a journey to the heart of an ancient civilization that remains alive in its streets, cuisine, art, and people. Whether walking through the forts of Rajasthan or taking part in spiritual ceremonies in Varanasi, your trip to India will be an authentic encounter with one of the richest cultures in the world. Ideal for those seeking a transformative, profound journey filled with cultural discoveries.",
       "ja": "インドの遺産と文化を巡る旅は、まるで時代を遡るかのような体験です。壮大な宮殿や古代寺院から神聖な儀式、色鮮やかな祭典に至るまで、国の隅々に特別な体験が待っています。インドへの旅は、単なる遺跡巡りにとどまらず、街並みや料理、芸術、そして人々の暮らしの中に今も息づく古代文明の核心へと触れる旅です。ラージャスターンの城塞を歩いたり、バラナシで精神的な儀式に参加したりすることで、世界で最も豊かな文化のひとつとの本物の出会いを体験していただけます。文化的な発見に満ちた、心に深く刻まれる変革の旅をお求めの方に最適です。"
     },
-    "photoKey": "agra",
+    "photoKey": "hampi",
     "packages": [
       "mejores-viajes-al-sur-de-la-india",
       "triangulo-dorado-con-varanasi",
@@ -941,7 +941,7 @@ export const destinationCategories = [
       "en": "Embark on a luxury trip to India, where elegance meets spirituality at every turn. From majestic palaces converted into hotels to exclusive experiences on luxury trains and wellness resorts, this trip to India is designed for those seeking to travel in style and comfort. Explore royal cities like Jaipur, Udaipur, or Jodhpur, discover the heritage of Delhi and Agra, and immerse yourself in the serenity of Kerala with Ayurvedic treatments. This exclusive trip to India combines culture, history, and five-star service, ideal for those who want to travel without compromising on comfort. Let yourself be enveloped by the exoticism, hospitality, and luxury that only a trip to India can offer!\n\nEmbark on a luxury trip to India, where elegance meets spirituality at every turn. From majestic palaces converted into hotels to exclusive experiences on luxury trains and wellness resorts, this trip to India is designed for those seeking to travel in style and comfort. Explore royal cities like Jaipur, Udaipur, or Jodhpur, discover the heritage of Delhi and Agra, and immerse yourself in the serenity of Kerala with Ayurvedic treatments.\n\nThis exclusive trip to India combines culture, history, and five-star service, ideal for those who want to travel without compromising on comfort. Let yourself be enveloped by the exoticism, hospitality, and luxury that only a trip to India can offer!",
       "ja": "至る所で優雅さと精神性が出会う、ラグジュアリーなインド旅行へ出かけましょう。豪華な宮殿を改装したホテルから、豪華列車での特別な体験やウェルネスリゾートまで、このインド旅行はスタイルと快適さを重視する方のために設計されています。ジャイプール、ウダイプル、ジョードプルといった王家の都市を巡り、デリーとアーグラの歴史遺産を発見し、ケーララではアーユルヴェーダのトリートメントで静寂のひとときをお過ごしください。文化、歴史、そして五つ星のおもてなしが融合したこの特別なインド旅行は、快適さを妥協することなく旅を楽しみたい方に最適です。インドの旅だからこそ味わえるエキゾチシズム、温かいおもてなし、そして極上の贅沢に身を委ねてみませんか。\n\n至る所で優雅さと精神性が出会う、ラグジュアリーなインド旅行へ出かけましょう。豪華な宮殿を改装したホテルから、豪華列車での特別な体験やウェルネスリゾートまで、このインド旅行はスタイルと快適さを重視する方のために設計されています。ジャイプール、ウダイプル、ジョードプルといった王家の都市を巡り、デリーとアーグラの歴史遺産を発見し、ケーララではアーユルヴェーダのトリートメントで静寂のひとときをお過ごしください。\n\n文化、歴史、そして五つ星のおもてなしが融合したこの特別なインド旅行は、快適さを妥協することなく旅を楽しみたい方に最適です。インドの旅だからこそ味わえるエキゾチシズム、温かいおもてなし、そして極上の贅沢に身を委ねてみませんか。"
     },
-    "photoKey": "jaipur",
+    "photoKey": "mysore",
     "packages": [
       "triangulo-dorado-con-varanasi",
       "paquete-completo-de-viaje-a-nepal",
@@ -978,7 +978,7 @@ export const destinationCategories = [
       "en": "Discover the most relaxing and exotic side of your trip to India with an unforgettable beach getaway. From the tranquil shores of Goa to the paradisiacal Andaman Islands or the unspoiled beaches of Kerala, this journey invites you to travel to the heart of nature, where the sea and culture merge. If you are planning a trip to India filled with sun, sand, and serenity, our curated options will show you the best beaches to unwind and enjoy unique experiences.",
       "ja": "忘れられないビーチでの休暇を通じて、インド旅行の最もリラックスしたエキゾチックな魅力を発見してください。穏やかなゴアの海岸から、楽園のようなアンダマン諸島、手つかずの自然が残るケーララのビーチまで、この旅は海と文化が溶け合う自然の懐へと誘います。太陽と砂浜、そして静寂に満ちたインド旅行を計画されているなら、厳選されたプランが心身を解き放ち、特別な体験を楽しむための最高のビーチをご案内いたします。"
     },
-    "photoKey": "kerala",
+    "photoKey": "goa",
     "packages": [
       "mejores-viajes-al-sur-de-la-india",
       "triangulo-dorado",
@@ -1007,7 +1007,7 @@ export const destinationCategories = [
       "en": "Embark on a transformative journey through the most sacred places in India. This trip to India is much more than a sightseeing tour; it is a pilgrimage that connects you with the deepest part of your being. From the mystical ghats of Varanasi to the ancient temples of the south, every step in this sacred land invites you to reflect, travel with purpose, and rediscover your inner peace. If you dream of a spiritual journey, this trip to India will be a unique experience for the soul. Get ready to travel amid rituals, mantras, and the ancestral energy of a country that breathes spirituality.",
       "ja": "インドで最も神聖とされる場所を巡る、魂を揺さぶる旅へ出かけましょう。このインド旅行は単なる観光ツアーにとどまらず、ご自身の最も深い部分とつながる巡礼の旅です。バラナシの神秘的なガートから南インドの古代寺院に至るまで、この聖なる地での一歩一歩が、内省と目的意識ある旅、そして心の平穏の再発見へと導いてくれます。精神的な旅をお望みなら、このインド旅行は魂にとってかけがえのない体験となるでしょう。精神性が息づくこの国の儀式、マントラ、そして古来より受け継がれるエネルギーに包まれる旅をご準備ください。"
     },
-    "photoKey": "jaipur",
+    "photoKey": "kedarnath",
     "packages": [
       "mejores-viajes-al-sur-de-la-india",
       "triangulo-dorado-con-varanasi",
@@ -1085,7 +1085,7 @@ export const destinationCategories = [
       "en": "Discover the ancient power of Ayurvedic medicine during your trip to India. Immerse yourself in a unique experience of natural healing with personalized treatments, therapeutic massages, and meditation practices at the most authentic centers in the south of the country, especially in Kerala. If you are thinking of traveling to renew body, mind, and soul, a trip to India with an Ayurvedic focus is the perfect way to balance your energy and reconnect with yourself. Experience a transformative journey that goes beyond tourism: a true encounter with your inner well-being.",
       "ja": "インドへの旅で、古来より受け継がれるアーユルヴェーダ医学の力を体感してみませんか。南インド、特にケーララの本場施設にて、お一人おひとりに合わせた施術や癒やしのマッサージ、瞑想の実践を通して、自然治癒ならではの特別な体験をご堪能いただけます。心と身体、魂をリフレッシュするための旅をお考えなら、アーユルヴェーダをテーマにしたインド旅行は、エネルギーのバランスを整え、ご自身と向き合う理想的な方法です。単なる観光を超えた、内なる健やかさと出会う心身再生の旅をぜひご体験ください。"
     },
-    "photoKey": "rishikesh",
+    "photoKey": "munnar",
     "packages": [
       "mejores-viajes-al-sur-de-la-india",
       "tesoros-del-sur-de-la-india",
@@ -1106,7 +1106,7 @@ export const destinationCategories = [
       "en": "Discover India on an unforgettable and authentic journey with our small group trips. Perfect for those who want to travel with comfort and personalized attention, our small-group India travel itineraries allow you to explore sacred temples, historic palaces, colorful markets, and breathtaking landscapes—all while connecting with fellow travelers who share your passion for travel. Experience a deep cultural and spiritual journey, away from the crowds, with expert guides and exclusive local experiences. Your next great trip to India begins here!",
       "ja": "少人数制グループツアーで、忘れられない本物のインドの旅をお楽しみください。快適さときめ細やかなサポートを受けながら旅をしたい方に最適な当社の少人数制インド旅行プランでは、旅への情熱を共有する仲間と交流しながら、神聖な寺院、歴史ある宮殿、色鮮やかな市場、そして息をのむような絶景を巡ることができます。人混みを離れ、熟練ガイドと特別な現地体験を通じて、奥深い文化と精神性に触れる旅をご体感ください。あなたの次の素晴らしいインドの旅は、ここから始まります。"
     },
-    "photoKey": "agra",
+    "photoKey": "pushkar",
     "packages": [
       "mejores-viajes-al-sur-de-la-india",
       "triangulo-dorado-con-varanasi",
@@ -1147,7 +1147,7 @@ export const destinationCategories = [
       "en": "Discover the ultimate adventure with a trekking trip in India. From the majestic Himalayan mountains to the green valleys of the south, our selection of routes will take you through unique landscapes and unforgettable experiences. If you dream of traveling and connecting with nature, this trip to India is for you. Traveling to India has never been more exciting: hiking in Ladakh, spiritual treks in Uttarakhand, or scenic trails in Sikkim and Kerala. Whether you are looking for high-mountain challenges or gentle walks through traditional villages, we have the perfect trip for trekking and adventure lovers.",
       "ja": "インドでのトレッキング旅行で、究極の冒険を体験しましょう。壮大なヒマラヤの山々から南部の緑豊かな渓谷まで、厳選されたルートが皆様を唯一無二の風景と忘れられない体験へと導きます。自然とのつながりを感じる旅を夢見ているなら、このインド旅行はまさにうってつけです。ラダックでのハイキング、ウッタラーカンドでの精神的なトレッキング、あるいはシッキムやケーララの風光明媚なトレイルなど、インドの旅はかつてないほど刺激的です。本格的な高山への挑戦から伝統的な村々を巡る穏やかなウォーキングまで、トレッキングと冒険を愛するすべての皆様に最適な旅をご用意しています。"
     },
-    "photoKey": "agra",
+    "photoKey": "himachal",
     "packages": [
       "viaje-cultural-y-natural-de-butan",
       "viaje-a-leh-y-ladakh",
@@ -1237,7 +1237,7 @@ export const destinationCategories = [
       "en": "Discover Mumbai, India's vibrant financial capital, where tradition and modernity merge at every corner. On this trip to India, explore the iconic Gateway of India, bustling markets, colonial architecture, and the unique flavors of local cuisine. Perfect for those looking to travel and enjoy an authentic experience, our itinerary blends culture, history, and modernity in a city that never sleeps. Get ready for an unforgettable trip to Mumbai with Viaje Special, your specialist in trips to India!",
       "ja": "街の隅々で伝統と近代性が融合するインドの活気ある金融都市、ムンバイをご堪能ください。このインド旅行では、象徴的なインド門をはじめ、賑やかな市場、植民地時代の建築、そして地元ならではの多彩なグルメをご体験いただけます。眠らない街を舞台に文化・歴史・現代が織りなす私たちの旅程は、本物の体験を楽しみたい方に最適です。インド旅行のスペシャリストであるTOPINDIATOURSとともに、忘れられないムンバイの旅へ出かけましょう。"
     },
-    "photoKey": "ajanta-ellora",
+    "photoKey": "mumbai",
     "packages": []
   },
   {
@@ -1270,7 +1270,7 @@ export const destinationCategories = [
       "en": "Discover Goa, India's coastal paradise, with our exclusive trip to Goa. Ideal for those who want to travel and relax among golden beaches, coconut palms, Portuguese culture, and centuries-old churches. This trip to India combines leisure, history, and spirituality in a single destination. Whether as a couple, with friends, or solo, you will enjoy an unforgettable experience. Start your trip to India with the tropical flavor of Goa!",
       "ja": "インドの海辺の楽園ゴアの魅力を、専用のゴア旅行プランでご堪能ください。黄金色のビーチやヤシの木々、ポルトガル文化の名残、そして数世紀の歴史を持つ教会に囲まれてゆったり過ごしたい方に最適です。このインドの旅は、リゾートでの寛ぎ、歴史、精神性をひとつの目的地で味わえる贅沢なプランです。カップルでも、ご友人同士でも、おひとり旅でも、忘れられないひとときをお過ごしいただけます。南国の魅力あふれるゴアから、素敵なインドの旅を始めましょう。"
     },
-    "photoKey": "kerala",
+    "photoKey": "goa",
     "packages": []
   },
   {
@@ -1303,7 +1303,7 @@ export const destinationCategories = [
       "en": "Embark on a spiritual journey to Vrindavan and Mathura, two of the most sacred cities in India, where history and devotion intertwine at every corner. Mathura, the birthplace of Lord Krishna, and Vrindavan, where he spent his childhood, offer a unique experience for those wishing to travel to India in search of spiritual connection, living culture, and age-old tradition. With our customized itineraries, discover ancient temples, attend Aarti ceremonies by the Yamuna River, and immerse yourself in the magical atmosphere that surrounds these cities. Whether you are planning a cultural trip, a spiritual journey, or a different kind of getaway, traveling to India with us will be a transformative experience. Explore Vrindavan and Mathura in an authentic and comfortable way with Viaje Special, your India travel expert.\n\nEmbark on a spiritual journey to Vrindavan and Mathura, two of the most sacred cities in India, where history and devotion intertwine at every corner. Mathura, the birthplace of Lord Krishna, and Vrindavan, where he spent his childhood, offer a unique experience for those wishing to travel to India in search of spiritual connection, living culture, and age-old tradition.\n\nWith our customized itineraries, discover ancient temples, attend Aarti ceremonies by the Yamuna River, and immerse yourself in the magical atmosphere that surrounds these cities. Whether you are planning a cultural trip, a spiritual journey, or a different kind of getaway, traveling to India with us will be a transformative experience.\n\nExplore Vrindavan and Mathura in an authentic and comfortable way with Viaje Special, your India travel expert.",
       "ja": "あらゆる街角で歴史と信仰が織りなす、インドで最も神聖な2つの都市、ヴリンダーヴァンとマトゥラーへのスピリチュアルな旅に出かけましょう。クリシュナ神の生誕地であるマトゥラーと、その幼少期を過ごしたヴリンダーヴァンは、精神的なつながりや生きた文化、古来の伝統を求めてインドを旅したい方にとって、かけがえのない体験をもたらします。オーダーメイドの日程で、古代寺院を巡り、ヤムナー川沿いのアールティの儀式に参列し、これらの街を包む神秘的な雰囲気に浸りましょう。文化の旅、精神的な旅、あるいは一味違った休暇をご計画中であっても、当社と巡るインド旅行は心揺さぶる体験となるはずです。インド旅行のスペシャリストであるTOPINDIATOURSとともに、本物で快適なヴリンダーヴァンとマトゥラーの旅をお楽しみください。\n\nあらゆる街角で歴史と信仰が織りなす、インドで最も神聖な2つの都市、ヴリンダーヴァンとマトゥラーへのスピリチュアルな旅に出かけましょう。クリシュナ神の生誕地であるマトゥラーと、その幼少期を過ごしたヴリンダーヴァンは、精神的なつながりや生きた文化、古来の伝統を求めてインドを旅したい方にとって、かけがえのない体験をもたらします。\n\nオーダーメイドの日程で、古代寺院を巡り、ヤムナー川沿いのアールティの儀式に参列し、これらの街を包む神秘的な雰囲気に浸りましょう。文化の旅、精神的な旅、あるいは一味違った休暇をご計画中であっても、当社と巡るインド旅行は心揺さぶる体験となるはずです。\n\nインド旅行のスペシャリストであるTOPINDIATOURSとともに、本物で快適なヴリンダーヴァンとマトゥラーの旅をお楽しみください。"
     },
-    "photoKey": "rishikesh",
+    "photoKey": "holi",
     "packages": [
       "triangulo-dorado-con-festival-holi",
       "triangulo-dorado-con-festival-holi-y-rishikesh"
@@ -1320,7 +1320,7 @@ export const destinationCategories = [
       "en": "Discover luxury on rails with Palace on Wheels, an unforgettable journey through northern India. If you are thinking about traveling to India, this iconic train lets you explore palaces, fortresses, and historic cities while enjoying royal service. Ideal for those who want a trip to India full of culture, comfort, and adventure. Traveling to India has never been so exclusive!",
       "ja": "北インドを巡る忘れられない旅「パレス・オン・ホイールズ」で、鉄道の上のラグジュアリーを発見してください。インド旅行をご検討中なら、この象徴的な豪華列車で王室さながらのサービスを受けながら、宮殿や城塞、歴史ある都市を巡ることができます。文化と快適さ、そして冒険に満ちたインド旅行を望む方に最適です。これほどまでに特別で贅沢なインドの旅は他にはありません。"
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "packages": [
       "palace-on-wheels"
     ]
@@ -1336,7 +1336,7 @@ export const destinationCategories = [
       "en": "Embark on an unmatched luxury journey aboard the Maharaja Express, India's most prestigious train. Live the royal experience of traveling to India in complete comfort, exploring palaces, temples, and cultural wonders. Ideal for those seeking an exclusive journey through authentic India, combining elegance, history, and adventure. Discover what it is like to travel like a true maharaja!",
       "ja": "インドで最も格式高い列車「マハラジャ・エクスプレス」に乗車し、比類なきラグジュアリーの旅へ出かけましょう。完全な快適さに包まれながら、宮殿や寺院、文化の驚異を巡る王族さながらのインド旅行をご体験いただけます。優雅さ、歴史、冒険が融合した本物のインドを巡る特別な旅を求める方に最適です。真のマハラジャのように旅する贅沢をぜひご体感ください。"
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "packages": [
       "el-panorama-de-la-india-maharajas-express",
       "el-patrimonio-de-la-india-maharajas-express",
@@ -1355,7 +1355,7 @@ export const destinationCategories = [
       "en": "Discover luxury on rails with the Deccan Odyssey, an exclusive luxury train that invites you to travel through India like a true maharaja. Live an unforgettable experience with this trip to India that journeys past palaces, fortresses, beaches, and temples in an atmosphere of utmost elegance. If you dream of a different kind of journey, now is the time to travel to India aboard the country's most sophisticated train.",
       "ja": "真のマハラジャのようにインドを巡る極上の豪華列車「デカン・オデッセイ」で、鉄道の旅のラグジュアリーをご堪能ください。宮殿や城塞、ビーチ、寺院を巡りながら、最高級の優雅な雰囲気の中で忘れられないインド旅行を体験していただけます。ひと味違う旅を夢見ているなら、今こそインド屈指の洗練された列車に乗ってインドを旅する絶好の機会です。"
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "packages": [
       "cultural-deccan-odyssey",
       "indian-deccan-odyssey"
@@ -1488,7 +1488,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に明記されていないその他一切のサービス。"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "bhutan",
     "parents": [
       "viaje-a-bhutan",
       "viaje-india-con-familia-y-nino",
@@ -1673,7 +1673,7 @@ export const destinationPackages = {
         "記載のない追加費用やオプショナルアクティビティ。"
       ]
     },
-    "photoKey": "varanasi",
+    "photoKey": "pushkar",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-oeste-india",
@@ -1822,7 +1822,7 @@ export const destinationPackages = {
         "行程表に明記されていない限り、ツアー前後の宿泊および延泊手配は含まれません。"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "parents": [
       "viaje-lujo-de-la-india",
       "viaje-en-tren-deccan-odyssey"
@@ -1954,7 +1954,7 @@ export const destinationPackages = {
         "行程表に明記されていない限り、ツアー前後の宿泊および延泊手配は含まれません。"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "parents": [
       "viaje-en-tren-maharaja-express"
     ]
@@ -2085,7 +2085,7 @@ export const destinationPackages = {
         "旅程の一部として明記されていない限り、ツアー前後の宿泊および延長手配は含まれません。"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "parents": [
       "viaje-en-tren-maharaja-express"
     ]
@@ -2216,7 +2216,7 @@ export const destinationPackages = {
         "延長ツアー（旅程に記載のないもの）"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "parents": [
       "viaje-en-tren-maharaja-express"
     ]
@@ -2353,7 +2353,7 @@ export const destinationPackages = {
         "上記に記載のないサービスまたは観光。"
       ]
     },
-    "photoKey": "dholavira",
+    "photoKey": "gujarat",
     "parents": [
       "viaje-a-oeste-india",
       "viaje-india-con-familia-y-nino",
@@ -2476,7 +2476,7 @@ export const destinationPackages = {
         "国際線航空券。"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "nepal",
     "parents": [
       "viaje-a-nepal"
     ]
@@ -2617,7 +2617,7 @@ export const destinationPackages = {
         "記載のない食事および飲料"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "bhutan",
     "parents": [
       "viaje-a-bhutan",
       "paquete-de-luna-de-miel",
@@ -2754,7 +2754,7 @@ export const destinationPackages = {
         "ツアー前後の宿泊および延泊・延長手配（旅程の一部として明記されている場合を除く）"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "parents": [
       "viaje-a-rajasthan",
       "viajes-a-maharashtra",
@@ -2891,7 +2891,7 @@ export const destinationPackages = {
         "行程表に記載されたオプショナルツアー"
       ]
     },
-    "photoKey": "jaipur",
+    "photoKey": "kerala",
     "parents": [
       "viajes-a-kerala",
       "paquete-de-luna-de-miel",
@@ -3009,7 +3009,7 @@ export const destinationPackages = {
         "行程表に記載されていないその他のサービス"
       ]
     },
-    "photoKey": "dholavira",
+    "photoKey": "ahmedabad",
     "parents": [
       "viaje-a-oeste-india",
       "viaje-a-india-aventura",
@@ -3380,7 +3380,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に明記されていないその他のサービス"
       ]
     },
-    "photoKey": "agra",
+    "photoKey": "udaipur",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-oeste-india",
@@ -3555,7 +3555,7 @@ export const destinationPackages = {
         "ハウスボート滞在中の食事および毎日の朝食以外の食事（別途記載がある場合を除く）"
       ]
     },
-    "photoKey": "kerala",
+    "photoKey": "madurai",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -3710,7 +3710,7 @@ export const destinationPackages = {
         "ハウスボート滞在以外での明記されていない食事"
       ]
     },
-    "photoKey": "jaipur",
+    "photoKey": "madurai",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -3854,7 +3854,7 @@ export const destinationPackages = {
         "旅程に明記されていないツアー前後の宿泊および延長手配"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "parents": [
       "viaje-india-con-familia-y-nino",
       "viaje-en-tren-palace-on-wheels"
@@ -4036,7 +4036,7 @@ export const destinationPackages = {
         "チップ、個人的費用、日程に明記のないお食事"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "nepal",
     "parents": [
       "viaje-a-nepal",
       "paquete-de-luna-de-miel",
@@ -4227,7 +4227,7 @@ export const destinationPackages = {
         "寺院や遺跡でのカメラ持ち込み料"
       ]
     },
-    "photoKey": "jaipur",
+    "photoKey": "chettinad",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -4732,7 +4732,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に明記されていないその他すべてのサービス"
       ]
     },
-    "photoKey": "agra",
+    "photoKey": "jaisalmer",
     "parents": [
       "triangulo-dorado",
       "viaje-a-rajasthan",
@@ -4897,7 +4897,7 @@ export const destinationPackages = {
         "プロ仕様のカメラ・ビデオ撮影料"
       ]
     },
-    "photoKey": "rishikesh",
+    "photoKey": "bodh-gaya",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-uttar-pradesh",
@@ -5125,7 +5125,7 @@ export const destinationPackages = {
         "明記されていないアクティビティ"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "tiger",
     "parents": [
       "viaje-a-agra"
     ]
@@ -5228,7 +5228,7 @@ export const destinationPackages = {
         "ツアー前後の宿泊および延泊・延長プラン（旅程に明記されている場合を除く）"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "parents": [
       "viaje-en-tren-maharaja-express"
     ]
@@ -5415,7 +5415,7 @@ export const destinationPackages = {
         "一部史跡でのカメラ持ち込み料"
       ]
     },
-    "photoKey": "jaipur",
+    "photoKey": "hampi",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -5707,7 +5707,7 @@ export const destinationPackages = {
         "史跡でのカメラ・ビデオ撮影料"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "amritsar",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -5877,7 +5877,7 @@ export const destinationPackages = {
         "その他「含まれるもの」に明記されていないすべてのサービス"
       ]
     },
-    "photoKey": "agra",
+    "photoKey": "holi",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-oeste-india",
@@ -6062,7 +6062,7 @@ export const destinationPackages = {
         "旅程に記載のない追加アクティビティ"
       ]
     },
-    "photoKey": "rishikesh",
+    "photoKey": "holi",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -6239,7 +6239,7 @@ export const destinationPackages = {
         "含まれるものとして記載のないすべてのサービス"
       ]
     },
-    "photoKey": "kerala",
+    "photoKey": "andaman",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-sur-india",
@@ -6411,7 +6411,7 @@ export const destinationPackages = {
         "「含まれるもの」欄に明記されていない追加サービス"
       ]
     },
-    "photoKey": "varanasi",
+    "photoKey": "khajuraho",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-este-india",
@@ -6799,7 +6799,7 @@ export const destinationPackages = {
         "記載のないオプショナルアクティビティ。"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "tiger",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -7306,7 +7306,7 @@ export const destinationPackages = {
         "含まれるものに記載のないその他すべてのサービス"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "bhutan",
     "parents": [
       "viaje-a-bhutan",
       "viaje-india-con-familia-y-nino",
@@ -7441,7 +7441,7 @@ export const destinationPackages = {
         "海外旅行保険およびインドビザ"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "himachal",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-himachal-pradesh",
@@ -7603,7 +7603,7 @@ export const destinationPackages = {
         "追加サファリやマッサージなどのオプショナルアクティビティ"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "tiger",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-india-central",
@@ -7807,7 +7807,7 @@ export const destinationPackages = {
         "「含まれるもの」に明記されていないその他すべてのサービス"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "luxury-train",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-este-india",
@@ -7928,7 +7928,7 @@ export const destinationPackages = {
         "プログラムに明記されていないサービス。"
       ]
     },
-    "photoKey": "kerala",
+    "photoKey": "andaman",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -8074,7 +8074,7 @@ export const destinationPackages = {
         "日程表に記載されていないアクティビティ。"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "nepal",
     "parents": [
       "viaje-a-nepal",
       "paquete-de-luna-de-miel",
@@ -8412,7 +8412,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載されていないその他の費用。"
       ]
     },
-    "photoKey": "kerala",
+    "photoKey": "munnar",
     "parents": [
       "viajes-a-kerala",
       "viaje-a-andaman-y-nicobar",
@@ -8602,7 +8602,7 @@ export const destinationPackages = {
         "予期せぬ事態（医療搬送、遅延、旅程変更など）による費用。"
       ]
     },
-    "photoKey": "hampi",
+    "photoKey": "mysore",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -8773,7 +8773,7 @@ export const destinationPackages = {
         "明記されていないサービス全般"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "nepal",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -9126,7 +9126,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に明記されていないサービス。"
       ]
     },
-    "photoKey": "majuli",
+    "photoKey": "darjeeling",
     "parents": [
       "viaje-a-este-india",
       "paquete-de-luna-de-miel",
@@ -9412,7 +9412,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないサービス。"
       ]
     },
-    "photoKey": "majuli",
+    "photoKey": "darjeeling",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-noreste-india",
@@ -9567,7 +9567,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないサービス。"
       ]
     },
-    "photoKey": "majuli",
+    "photoKey": "kolkata",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-west-bangal",
@@ -9696,7 +9696,7 @@ export const destinationPackages = {
         "自然災害、政治的情勢、その他主催者の管理を超える不測の事態により生じた諸費用。"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "nepal",
     "parents": [
       "viaje-a-nepal",
       "paquete-de-luna-de-miel",
@@ -9847,7 +9847,7 @@ export const destinationPackages = {
         "チップおよびその他の追加費用"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "nepal",
     "parents": [
       "viaje-a-nepal",
       "paquete-de-luna-de-miel",
@@ -9996,7 +9996,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に明記されていないオプショナルツアーやサービス"
       ]
     },
-    "photoKey": "majuli",
+    "photoKey": "odisha",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-madhya-pradesh",
@@ -10221,7 +10221,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に明記されていないその他すべてのサービス"
       ]
     },
-    "photoKey": "varanasi",
+    "photoKey": "jaipur",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-oeste-india",
@@ -10462,7 +10462,7 @@ export const destinationPackages = {
         "日程表に記載のないすべてのサービス"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "tiger",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-este-india",
@@ -10595,7 +10595,7 @@ export const destinationPackages = {
         "遺跡・施設でのカメラ持ち込み料"
       ]
     },
-    "photoKey": "majuli",
+    "photoKey": "nagaland",
     "parents": [
       "viaje-a-noreste-india",
       "viaje-india-con-familia-y-nino",
@@ -10712,7 +10712,7 @@ export const destinationPackages = {
         "個人的な諸費用、または不測の事態により生じた費用"
       ]
     },
-    "photoKey": "delhi",
+    "photoKey": "amritsar",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -10852,7 +10852,7 @@ export const destinationPackages = {
         "チップおよび記載のないサービス"
       ]
     },
-    "photoKey": "dholavira",
+    "photoKey": "kutch",
     "parents": [
       "viaje-a-oeste-india",
       "viaje-a-india-aventura",
@@ -11031,7 +11031,7 @@ export const destinationPackages = {
         "カメラ・動画撮影料または追加のサファリ費用"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "tiger",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-oeste-india",
@@ -11219,7 +11219,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないサービス"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "bhutan",
     "parents": [
       "viaje-a-bhutan",
       "paquete-de-luna-de-miel",
@@ -11417,7 +11417,7 @@ export const destinationPackages = {
         "カメラ・ビデオ持ち込み料およびオプショナルツアー"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "tiger",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-india-central",
@@ -11613,7 +11613,7 @@ export const destinationPackages = {
         "オプショナルアクティビティまたは天候による行程変更に伴う費用"
       ]
     },
-    "photoKey": "rishikesh",
+    "photoKey": "kedarnath",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-uttar-pradesh",
@@ -11776,7 +11776,7 @@ export const destinationPackages = {
         "明記されていないその他のサービス"
       ]
     },
-    "photoKey": "ziro-valley",
+    "photoKey": "himachal",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-himachal-pradesh",
@@ -12323,7 +12323,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないその他のサービス"
       ]
     },
-    "photoKey": "majuli",
+    "photoKey": "odisha",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-madhya-pradesh",
@@ -12515,7 +12515,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」の項目に記載のないその他のサービス"
       ]
     },
-    "photoKey": "varanasi",
+    "photoKey": "mumbai",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -12852,7 +12852,7 @@ export const destinationPackages = {
         "行程に記載のないアクティビティ"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "mysore",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -13057,7 +13057,7 @@ export const destinationPackages = {
         "行程に明記されていないサービス"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "tiger",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-india-central",

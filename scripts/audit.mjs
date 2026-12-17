@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict';
 import { content, locales } from '../src/content.js';
 import { catalog } from '../src/catalog.js';
-import { renderPage, renderDestination, renderPackage, renderReferencePackage, renderArticle, routes } from '../src/site.js';
+import { renderPage, renderDestination, renderDestinationCategory, renderDestinationPackage, renderPackage, renderReferencePackage, renderArticle, routes } from '../src/site.js';
 import { referencePackageRows } from '../src/reference-packages.js';
+import { grandparentGroups, destinationCategories, destinationPackages } from '../src/destination-tree.js';
 
 const expected=new Set();
 const basePath=process.env.SITE_BASE_PATH||'';
 for(const locale of locales){
   for(const slug of Object.values(routes))expected.add(`/${locale}/${slug?slug+'/':''}`);
   for(const [slug] of catalog[locale].destinations)expected.add(`/${locale}/destinations/${slug}/`);
+  for(const cat of destinationCategories)expected.add(`/${locale}/destinations/${cat.slug}/`);
+  for(const pkgSlug of Object.keys(destinationPackages))expected.add(`/${locale}/destinations/packages/${pkgSlug}/`);
   for(const [slug] of catalog[locale].packages)expected.add(`/${locale}/${routes.tours}/${slug}/`);
   for(const {slug} of referencePackageRows)expected.add(`/${locale}/${routes.packages}/${slug}/`);
   for(const [slug] of catalog[locale].articles)expected.add(`/${locale}/${routes.guide}/${slug}/`);
@@ -38,6 +41,8 @@ for(const locale of locales){
   }
   for(const [slug] of catalog[locale].destinations){const html=renderDestination(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);assert.equal(html.split('class="destination-highlight-photo"').length-1,3,`${locale} ${slug} has an image in each of three highlights`);assert.equal(html.split('class="destination-highlight-copy"').length-1,3,`${locale} ${slug} has three readable highlight cards`);}
   for(const [slug] of catalog[locale].destinations){if(['agra','varanasi'].includes(slug)){const html=renderDestination(locale,slug);assert.equal(html.split('destination-detail-photo').length-1,3,`${locale} ${slug} has three related gallery images`);}}
+  for(const cat of destinationCategories){const html=renderDestinationCategory(locale,cat.slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${cat.slug} uses cinematic theme`);}
+  for(const pkgSlug of Object.keys(destinationPackages)){const html=renderDestinationPackage(locale,pkgSlug);inspect(html,locale);assert.ok(html.includes('class="itinerary"'),`${locale} ${pkgSlug} has itinerary`);assert.ok(html.includes('class="package-checklist"'),`${locale} ${pkgSlug} has inclusions/exclusions`);}
   const tours=renderPage(locale,'tours');
   for(const [slug,, , , , stops] of catalog[locale].packages){const href=`/${locale}/${routes.tours}/${slug}/`,html=renderPackage(locale,slug);inspect(html,locale);assert.equal(stops.length,3,`${locale} ${slug} has three photo stops`);assert.ok(tours.includes(href),`${locale} package card links to its own details`);assert.equal(html.split('class="package-stop"').length-1,3,`${locale} ${slug} displays three stop photos`);for(const id of stops)assert.ok(html.includes(`/${locale}/destinations/${id}/`),`${locale} ${slug} links to ${id}`);}
   for(const [slug] of catalog[locale].articles){const html=renderArticle(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);}
@@ -45,5 +50,8 @@ for(const locale of locales){
   for(const row of referencePackageRows){const html=renderReferencePackage(locale,row.slug);inspect(html,locale);assert.ok(!html.includes(row.sourceUrl),`${locale} ${row.slug} has no third-party referral URL`);assert.ok(!html.includes('Third-party reference listing')&&!html.includes('third-party reference'),`${locale} ${row.slug} has no reference disclaimer`);assert.ok(html.includes('disabled aria-disabled="true"'),`${locale} ${row.slug} keeps checkout inactive pending merchant credentials`);assert.ok(html.includes(content[locale].packages.priceNote),`${locale} ${row.slug} marks approved Topindiatours pricing`);const escapedTitle=row.title[locale].replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#39;');assert.ok(html.includes(escapedTitle),`${locale} ${row.slug} title translated`);}
 }
 for(const key of Object.keys(routes)){assert.ok(content.ja.seo[key]&&content.en.seo[key],`localized metadata for ${key}`);}
+assert.equal(grandparentGroups.length,6,'6 grandparent destination groups');
+assert.equal(destinationCategories.length,48,'48 parent destination categories');
+assert.equal(Object.keys(destinationPackages).length,72,'72 destination packages');
 assert.equal(referencePackageRows.length,43,'reference catalog contains all 43 source archive listings');
-console.log(`PASS: ${checked} localized page renderings, internal route links, metadata/hreflang/OG tags, 16 destinations per locale, 43 source listings and all inquiry fields.`);
+console.log(`PASS: ${checked} localized page renderings, internal route links, metadata/hreflang/OG tags, 6 grandparents, 48 parent destinations, 72 packages, 16 place guides, 43 source listings and all inquiry fields.`);

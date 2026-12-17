@@ -49,6 +49,13 @@ let destinationInterest='all';
 function filterDestinations(){const region=document.querySelector('[data-region-filter]')?.value||'all';document.querySelectorAll('[data-destination-tag]').forEach(card=>{const matchesInterest=destinationInterest==='all'||card.dataset.destinationTag===destinationInterest;const matchesRegion=region==='all'||card.querySelector('.destination-number')?.textContent.includes(region);card.hidden=!(matchesInterest&&matchesRegion);});}
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{destinationInterest=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(item=>item.classList.toggle('active',item===button));filterDestinations();}));
 document.querySelector('[data-region-filter]')?.addEventListener('change',filterDestinations);
+document.querySelectorAll('[data-gp-filter]').forEach(button=>button.addEventListener('click',()=>{
+  const selected=button.dataset.gpFilter;
+  document.querySelectorAll('[data-gp-filter]').forEach(item=>item.classList.toggle('active',item===button));
+  document.querySelectorAll('[data-gp-section]').forEach(section=>{
+    section.hidden=selected!=='all'&&section.dataset.gpSection!==selected;
+  });
+}));
 const refDuration=document.querySelector('[data-ref-duration]'),refInterest=document.querySelector('[data-ref-interest]'),refRegion=document.querySelector('[data-ref-region]');
 function filterReferencePackages(){
   if(!refDuration)return;

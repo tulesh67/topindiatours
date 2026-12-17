@@ -26,4 +26,18 @@
 .assistant-addon{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);background:var(--white);font-size:14px;cursor:pointer}
 .assistant-addon input{width:19px;height:19px;accent-color:var(--green)}
 @media(prefers-reduced-motion:reduce){.cinema-slides{transition:transform .85s cubic-bezier(.22,.61,.36,1)!important}}
+.gp-section{padding-top:42px;border-top:1px solid var(--line);margin-top:34px}
+.gp-section:first-of-type{margin-top:14px}
+.gp-section[hidden]{display:none!important}
+.gp-header{margin-bottom:26px}
+.package-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.package-overview{max-width:900px;margin:0 auto 40px;padding:28px;background:var(--white);border:1px solid var(--line)}
+.package-overview h2,.itinerary-heading{font-family:var(--serif);font-size:clamp(26px,3vw,36px);font-weight:400;margin:0 0 14px}
+.package-overview p{color:var(--muted);margin:0 0 12px}
+.package-overview p:last-child{margin-bottom:0}
+.itinerary-heading{margin-top:24px}
+.package-inclusions-grid article{padding:24px;background:var(--white);border:1px solid var(--line)}
+.package-checklist{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+.package-checklist li{margin:8px 0}
+.day-row h3{font:400 23px var(--serif);margin:0 0 8px}
 

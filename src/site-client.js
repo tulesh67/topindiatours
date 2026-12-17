@@ -6,6 +6,32 @@ document.querySelectorAll('[data-menu]').forEach(button => button.addEventListen
   const expanded = button.getAttribute('aria-expanded') === 'true';
   button.setAttribute('aria-expanded', String(!expanded)); document.body.classList.toggle('nav-open', !expanded);
 }));
+document.querySelectorAll('[data-home-slider]').forEach(slides=>{
+  const count=slides.querySelectorAll('.cinema-slide').length;
+  if(count<2)return;
+  const hero=slides.closest('.cinema-hero');
+  const pauseButton=hero.querySelector('[data-slide-toggle]');
+  const step=100/count;
+  let active=0,paused=false,timer;
+  const show=index=>{
+    active=(index+count)%count;
+    slides.style.transform=`translateX(-${active*step}%)`;
+  };
+  const restart=()=>{clearInterval(timer);if(!paused)timer=setInterval(()=>show(active+1),5200);};
+  hero.querySelector('[data-slide-prev]')?.addEventListener('click',()=>{show(active-1);restart();});
+  hero.querySelector('[data-slide-next]')?.addEventListener('click',()=>{show(active+1);restart();});
+  pauseButton?.addEventListener('click',()=>{
+    if(paused){
+      paused=false;pauseButton.textContent='Ⅱ';
+      pauseButton.setAttribute('aria-label',document.documentElement.lang==='ja'?'スライドを一時停止':'Pause slideshow');
+    }else{
+      paused=true;clearInterval(timer);pauseButton.textContent='▶';
+      pauseButton.setAttribute('aria-label',document.documentElement.lang==='ja'?'スライドを再開':'Resume slideshow');
+    }
+    restart();
+  });
+  restart();
+});
 document.querySelectorAll('[data-currency]').forEach(select => {
   const config=window.TOPINDIA_CURRENCY||{defaultCurrency:'INR',inrToJpyRate:null,rateUpdatedAt:null};
   select.value=config.defaultCurrency||'INR';
@@ -50,7 +76,7 @@ document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener(
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.setAttribute('aria-invalid','true');email.focus();return show(m.email);}
   if(!message.value.trim()){message.setAttribute('aria-invalid','true');message.focus();return show(m.message);}
   if(form.hasAttribute('data-whatsapp-inquiry')){
-    const labels=lang==='ja'?{name:'お名前',email:'メール',travelDates:'旅行日程',travellers:'旅行人数',destinations:'希望する旅先',budget:'予算',interests:'興味',requirements:'特別なご希望',preferredLanguage:'希望言語',message:'メッセージ'}:{name:'Name',email:'Email',travelDates:'Travel dates',travellers:'Travellers',destinations:'Preferred destinations',budget:'Budget',interests:'Interests',requirements:'Special requirements',preferredLanguage:'Preferred language',message:'Message'};
+    const labels=lang==='ja'?{journey:'ご希望のツアー',assistantAddon:'日本語アシスタント',name:'お名前',email:'メール',travelDates:'旅行日程',travellers:'旅行人数',destinations:'希望する旅先',budget:'予算',interests:'興味',requirements:'特別なご希望',preferredLanguage:'希望言語',message:'メッセージ'}:{journey:'Selected journey',assistantAddon:'Japanese-language assistant',name:'Name',email:'Email',travelDates:'Travel dates',travellers:'Travellers',destinations:'Preferred destinations',budget:'Budget',interests:'Interests',requirements:'Special requirements',preferredLanguage:'Preferred language',message:'Message'};
     const values=Object.fromEntries(new FormData(form));
     const messageText=Object.entries(labels).map(([key,label])=>`${label}: ${values[key]||'—'}`).join('\n');
     window.location.href=`https://wa.me/919953444582?text=${encodeURIComponent(messageText)}`;
@@ -61,3 +87,5 @@ document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener(
   catch{status.textContent=m.error;} finally{button.disabled=false;}
   function show(text){form.querySelector('.form-status').textContent=text;}
 }));
+
+

@@ -148,9 +148,11 @@ export const destinationHighlightPhotos = {
   ]
 };
 
-export const packagePhotos = [destinationPhotos.jaipur,destinationPhotos.kerala,destinationPhotos['bodh-gaya'],destinationPhotos.meghalaya];
+export const packagePhotos = [destinationPhotos.jaipur,destinationPhotos.kerala,destinationPhotos['bodh-gaya'],destinationPhotos.meghalaya,destinationPhotos.hampi,destinationPhotos.varanasi,destinationPhotos.chettinad];
 export const experiencePhotos = [destinationPhotos.varanasi,unsplash('photo-1603894584373-5ac82b2ae398','Regional Indian cuisine served as a meal','食卓に並ぶインドの郷土料理'),destinationPhotos.jaipur,destinationPhotos['bodh-gaya'],destinationPhotos.meghalaya,destinationPhotos.kerala,destinationPhotos.chettinad];
 export const experienceAlt = {
   en: ['Ganga riverfront and ghats in Varanasi','Regional Indian cuisine','Hawa Mahal in Jaipur','Mahabodhi Temple in Bodh Gaya','Waterfall in Meghalaya','Kerala backwaters','Chettinad Palace'],
   ja: ['バラナシのガンガー川沿いに続くガート','インドの郷土料理','ジャイプールのハワー・マハル','ブッダガヤのマハーボディ寺院','メーガーラヤ州の滝','ケーララ州の水辺','チェッティナード宮殿']
 };
+
+

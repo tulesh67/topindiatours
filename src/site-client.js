@@ -6,6 +6,30 @@ document.querySelectorAll('[data-menu]').forEach(button => button.addEventListen
   const expanded = button.getAttribute('aria-expanded') === 'true';
   button.setAttribute('aria-expanded', String(!expanded)); document.body.classList.toggle('nav-open', !expanded);
 }));
+const navDropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
+const closeNavDropdowns = (except = null) => {
+  navDropdowns.forEach(drop => {
+    if (drop === except) return;
+    drop.classList.remove('is-open');
+    drop.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded', 'false');
+  });
+};
+navDropdowns.forEach(drop => {
+  const btn = drop.querySelector('.nav-drop-btn');
+  btn?.addEventListener('click', event => {
+    event.stopPropagation();
+    const opening = !drop.classList.contains('is-open');
+    closeNavDropdowns(opening ? drop : null);
+    drop.classList.toggle('is-open', opening);
+    btn.setAttribute('aria-expanded', String(opening));
+  });
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('[data-nav-dropdown]')) closeNavDropdowns();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeNavDropdowns();
+});
 document.querySelectorAll('[data-home-slider]').forEach(slides=>{
   const count=slides.querySelectorAll('.cinema-slide').length;
   if(count<2)return;

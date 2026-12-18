@@ -12,7 +12,13 @@ const link = (locale, route) => rootPath(`/${locale}/${route ? route + '/' : ''}
 const approval = (t, copy) => `<aside class="approval"><span>${esc(t.common.approval)}</span><p>${esc(copy || t.common.pending)}</p></aside>`;
 const photoCredit = (media,t) => media.credit ? `<small class="photo-credit">${esc(t.destinations.photoCredit)}: <a href="${esc(media.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.credit)}</a> · <a href="${esc(media.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.license)}</a></small>` : '';
 const card = (title, body, href, label) => `<article class="card"><span class="card-mark" aria-hidden="true"></span><h3>${esc(title)}</h3><p>${esc(body)}</p>${href ? `<a class="text-link" href="${href}">${esc(label)} <span aria-hidden="true">↗</span></a>`:''}</article>`;
-const navKeys=['home','about','destinations','tours','packages','experiences','custom','guide','faqs','contact']; // shared localized navigation
+const navDropdownGroups = {
+  regions: { label: { en: 'Regions', ja: '地域から探す' } },
+  'asian-countries': { label: { en: 'Asian Countries', ja: 'アジア周辺国' } },
+  'tours-by-interest': { label: { en: 'Tour of Interest', ja: 'テーマ別ツアー' } },
+  'weekend-trips': { label: { en: 'Weekend Trips', ja: '都市別ショート' } },
+};
+const navItems = ['home', 'about', 'destinations', 'regions', 'asian-countries', 'tours-by-interest', 'weekend-trips', 'custom', 'faqs', 'contact'];
 const experienceDestinations=['varanasi','chettinad','jaipur','bodh-gaya','meghalaya','kerala','chettinad'];
 
 function referencePackageMedia(row) {
@@ -39,7 +45,17 @@ function cinematicHero(locale,key,t,copy={}) {
 
 function siteHeader(locale,t,key,alternate) {
   const prev=locale==='ja'?'en':'ja';
-  const nav=`<nav class="main-nav" id="site-nav" aria-label="${esc(locale==='ja'?'メインナビゲーション':'Main navigation')}">${navKeys.map(k=>`<a href="${link(locale,routes[k])}" ${k===key?'aria-current="page"':''}>${esc(t.nav[k])}</a>`).join('')}</nav>`;
+  const caret='<svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const navMarkup=navItems.map(k=>{
+    if(navDropdownGroups[k]){
+      const gp=grandparentGroups.find(g=>g.slug===k);
+      const label=navDropdownGroups[k].label[locale];
+      const items=(gp?.parents||[]).map(ps=>destinationCategories.find(c=>c.slug===ps)).filter(Boolean).map(cat=>`<li><a href="${rootPath(`/${locale}/${routes.destinations}/${cat.slug}/`)}">${esc(cat.title[locale])}</a></li>`).join('');
+      return `<div class="nav-dropdown" data-nav-dropdown><button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true"><span>${esc(label)}</span>${caret}</button><ul class="nav-drop-menu">${items}</ul></div>`;
+    }
+    return `<a href="${link(locale,routes[k])}" ${k===key?'aria-current="page"':''}>${esc(t.nav[k])}</a>`;
+  }).join('');
+  const nav=`<nav class="main-nav" id="site-nav" aria-label="${esc(locale==='ja'?'メインナビゲーション':'Main navigation')}">${navMarkup}</nav>`;
   return `<header class="site-header"><a class="wordmark" href="${link(locale,'')}" aria-label="TOPINDIATOURS — ${esc(t.common.home)}">${esc(t.brand)}<small>JOURNEYS IN INDIA</small></a><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-menu aria-label="${esc(t.common.menu)}"><span></span><span></span></button>${nav}<div class="header-tools"><a class="language-switch" href="${alternate}" hreflang="${prev}" lang="${prev}" aria-label="${esc(t.common.langSwitch)}">${esc(t.common.langSwitch)} <span aria-hidden="true">↗</span></a></div></header>`;
 }
 

@@ -34,6 +34,19 @@ function inspect(html,locale){
 }
 for(const locale of locales){
   assert.equal(catalog[locale].destinations.length,16,`${locale} destination count`);
+  const homeHtml=renderPage(locale,'home');
+  const navMatch=homeHtml.match(/<nav class="main-nav"[\s\S]*?<\/nav>/);
+  assert.ok(navMatch,'main navigation exists');
+  const navMarkup=navMatch[0];
+  for(const oldRoute of [`/${locale}/${routes.tours}/`,`/${locale}/${routes.packages}/`,`/${locale}/${routes.experiences}/`,`/${locale}/${routes.guide}/`]){
+    assert.ok(!navMarkup.includes(`href="${oldRoute}"`),`${locale} header nav removes ${oldRoute}`);
+  }
+  for(const gpSlug of ['regions','asian-countries','tours-by-interest','weekend-trips']){
+    const gp=grandparentGroups.find(g=>g.slug===gpSlug);
+    for(const parentSlug of gp.parents){
+      assert.ok(navMarkup.includes(`/${locale}/destinations/${parentSlug}/`),`${locale} header dropdown links to ${parentSlug}`);
+    }
+  }
   for(const key of Object.keys(routes)){
     const html=renderPage(locale,key);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${key} uses the reference cinematic theme`);
     if(key==='custom'||key==='contact'||key==='details'){

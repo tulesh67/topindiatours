@@ -76,14 +76,15 @@ function form(locale, t, page, journey='') {
     <label>${esc(fields.interests)}<input name="interests"></label>
     <label class="span-all">${esc(fields.requirements)}<textarea name="requirements" rows="3"></textarea></label>
     <label>${esc(fields.language)}<select name="preferredLanguage"><option value="${locale}">${locale==='ja'?'日本語':'English'}</option><option value="${locale==='ja'?'en':'ja'}">${locale==='ja'?'English':'日本語'}</option></select></label>`;
-  const assistantAddon=page==='details'?`<label class="assistant-addon span-all"><input type="checkbox" name="assistantAddon" value="Requested"><span>${locale==='ja'?'日本語アシスタントを追加で希望する':'Add a Japanese-language assistant'}</span></label>`:'';
+  const assistantAddon=page==='details'?`<label class="assistant-addon"><input type="checkbox" name="assistantAddon" value="Requested"><span>${locale==='ja'?'日本語アシスタント希望':'Add a Japanese-language assistant'}</span></label>`:'';
+  const submitLabel=page==='details'?(locale==='ja'?'今すぐ予約':'Book now'):fields.submit;
   return `<form class="inquiry-form" ${isCustom||page==='details'?'data-whatsapp-inquiry':''} data-inquiry novalidate><div class="form-grid">
     <label>${esc(fields.name)} <i>${esc(fields.required)}</i><input name="name" autocomplete="name" required></label>
     <label>${esc(fields.email)} <i>${esc(fields.required)}</i><input name="email" type="email" autocomplete="email" required></label>
     ${common}${topic}${assistantAddon}
-    <label class="span-all">${esc(fields.message)} <i>${esc(fields.required)}</i><textarea name="message" rows="4" required></textarea></label>
+    <label class="span-all">${esc(fields.message)} <i>${esc(fields.required)}</i><textarea name="message" rows="3" required></textarea></label>
     <label class="form-trap" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
-  </div><input type="hidden" name="journey" value="${esc(journey)}"><input type="hidden" name="formType" value="${isCustom?'custom-trip':page==='details'?'tour-package':'contact'}"><button class="button button-dark" type="submit">${esc(fields.submit)} <span aria-hidden="true">→</span></button>${isCustom||page==='details'?`<p class="form-note">${esc(fields.whatsappNote)} <a href="https://wa.me/919953444582" target="_blank" rel="noopener noreferrer">+91 99534 44582</a></p>`:''}<p class="form-status" role="status" aria-live="polite"></p></form>`;
+  </div><input type="hidden" name="journey" value="${esc(journey)}"><input type="hidden" name="formType" value="${isCustom?'custom-trip':page==='details'?'tour-package':'contact'}"><button class="button button-dark" type="submit">${esc(submitLabel)} <span aria-hidden="true">→</span></button>${isCustom?`<p class="form-note">${esc(fields.whatsappNote)} <a href="https://wa.me/919953444582" target="_blank" rel="noopener noreferrer">+91 99534 44582</a></p>`:''}<p class="form-status" role="status" aria-live="polite"></p></form>`;
 }
 
 function renderReferencePackageIndex(locale,t,p) {
@@ -261,7 +262,7 @@ export function renderDestinationPackage(locale, slug) {
   const stripDayPrefix = raw => String(raw || '').replace(/^(?:Day\s*\d+|\d+\s*日目)\s*[:：\-–—]*\s*/i, '').trim() || raw;
   const daysHtml = pkg.itinerary[locale].map((day, i) => {
     const dayBadge = locale === 'ja' ? `${i + 1}${t.common.day}` : `${t.common.day} ${String(i + 1).padStart(2, '0')}`;
-    return `<details class="day-accordion"><summary><span class="day-num">${esc(dayBadge)}</span><span class="day-title">${esc(stripDayPrefix(day.title))}</span><span class="day-toggle" aria-hidden="true">+</span></summary><div class="day-body"><p>${esc(day.description)}</p></div></details>`;
+    return `<details class="day-accordion"><summary><span class="day-num">${esc(dayBadge)}</span><span class="day-title">${esc(stripDayPrefix(day.title))}</span><svg class="day-toggle" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2 6 7.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="day-body"><p>${esc(day.description)}</p></div></details>`;
   }).join('');
   const includesHtml = pkg.includes[locale].map(item => `<li>${esc(item)}</li>`).join('');
   const excludesHtml = pkg.doesNotInclude[locale].map(item => `<li>${esc(item)}</li>`).join('');

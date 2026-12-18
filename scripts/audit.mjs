@@ -24,6 +24,9 @@ function inspect(html,locale){
   assert.ok(html.includes('hreflang="ja"')&&html.includes('hreflang="en"'),'language alternates');
   assert.ok(html.includes('property="og:title"')&&html.includes('property="og:description"'),'Open Graph title and description');
   assert.ok(!html.includes('undefined'),'no missing translation values');
+  assert.ok(!html.includes('CLIENT APPROVAL'),'no client approval notice');
+  assert.ok(!html.includes('email delivery is awaiting'),'no pending email delivery notice');
+  assert.ok(!html.includes('お客様のご確認が必要です'),'no ja client approval notice');
   for(const match of html.matchAll(/href="(\/[^"#?]*)"/g)){
     let href=match[1];
     if(basePath&&href.startsWith(`${basePath}/`))href=href.slice(basePath.length);

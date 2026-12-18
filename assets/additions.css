@@ -37,9 +37,60 @@
 .package-overview p:last-child{margin-bottom:0}
 .itinerary-heading{margin-top:24px}
 .package-inclusions-grid article{padding:24px;background:var(--white);border:1px solid var(--line)}
-.package-checklist{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
-.package-checklist li{margin:8px 0}
+.package-checklist{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.6}
+.package-checklist li{margin:6px 0}
 .day-row h3{font:400 23px var(--serif);margin:0 0 8px}
+.package-compact-shell{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(40px,6vw,72px)}
+.package-compact-header{margin-bottom:20px}
+.package-compact-header h1{font-family:var(--serif);font-size:clamp(30px,4vw,46px);font-weight:400;line-height:1.15;margin:8px 0 0}
+.package-compact-header .package-pills{margin-bottom:10px}
+.package-top-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch;margin-bottom:28px}
+.package-media-panel{margin:0;display:flex;flex-direction:column}
+.package-media-panel img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--sand)}
+.package-media-panel .photo-credit{margin-top:6px;display:block}
+.package-overview-panel{background:var(--white);border:1px solid var(--line);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.package-meta-badges{display:flex;flex-wrap:wrap;gap:8px}
+.package-badge{font-size:11px;font-weight:700;padding:5px 12px;background:var(--green);color:#fff;letter-spacing:.04em}
+.package-badge.badge-accent{background:var(--orange)}
+.package-route-line{margin:0;font-size:13px;color:var(--ink);line-height:1.5;border-bottom:1px solid var(--line);padding-bottom:10px}
+.package-overview-box{overflow-y:auto;max-height:285px;padding-right:4px}
+.package-overview-box h2{font:400 20px/1.3 var(--serif);margin:0 0 8px}
+.package-overview-box p{margin:0 0 9px;font-size:13.5px;line-height:1.62;color:var(--muted)}
+.package-overview-box p:last-child{margin-bottom:0}
+.package-main-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.95fr);gap:24px;align-items:start}
+.package-left-col{min-width:0}
+.package-itinerary-box{max-width:none;margin:0 0 24px}
+.package-itinerary-box .itinerary-title{padding:0 0 12px;margin-bottom:10px}
+.package-itinerary-box .itinerary-heading{margin:0;font-size:clamp(24px,2.8vw,32px)}
+.day-accordion-list{border-top:1px solid var(--line)}
+.day-accordion{border-bottom:1px solid var(--line);background:var(--white)}
+.day-accordion summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:82px 1fr 22px;align-items:center;gap:12px;padding:13px 16px;font-size:14px;font-weight:600;color:var(--ink)}
+.day-accordion summary::-webkit-details-marker{display:none}
+.day-accordion summary:hover{background:var(--paper)}
+.day-accordion .day-num{font-size:11px;color:var(--orange);font-weight:700;letter-spacing:.04em}
+.day-accordion .day-title{font-family:var(--serif);font-size:17px;font-weight:400;line-height:1.35}
+.day-accordion .day-toggle{font-size:19px;font-weight:400;color:var(--green);text-align:center;transition:transform .2s}
+.day-accordion[open] summary{background:var(--paper);border-bottom:1px solid rgba(32,48,43,.08)}
+.day-accordion[open] .day-toggle{transform:rotate(45deg)}
+.day-accordion .day-body{padding:14px 16px 16px 110px}
+.day-accordion .day-body p{margin:0;font-size:13.5px;line-height:1.68;color:var(--muted)}
+.package-inc-exc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.package-inc-exc-grid article{padding:18px 20px;background:var(--white);border:1px solid var(--line)}
+.package-inc-exc-grid h2{font:400 20px/1.3 var(--serif);margin:0 0 8px}
+.package-right-col{position:sticky;top:18px}
+.package-booking-card{background:var(--white);border:1px solid var(--line);padding:18px 20px}
+.package-booking-card .eyebrow{margin:0 0 6px}
+.package-booking-card h2{font:400 24px/1.25 var(--serif);margin:0 0 6px}
+.package-booking-note{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.package-booking-card .inquiry-form{padding:0;background:transparent}
+.package-booking-card .form-grid{gap:10px}
+.package-booking-card .inquiry-form label{font-size:11px;gap:4px}
+.package-booking-card .inquiry-form input,.package-booking-card .inquiry-form textarea,.package-booking-card .inquiry-form select{padding:8px 10px;font-size:13px}
+.package-booking-card .inquiry-form textarea{min-height:58px}
+.package-booking-card .assistant-addon{padding:10px 12px;font-size:12px}
+.package-booking-card .inquiry-form .button{width:100%;margin-top:12px;min-height:42px}
+@media(max-width:960px){.package-top-grid,.package-main-grid{grid-template-columns:1fr}.package-overview-box{max-height:none}.package-right-col{position:static}}
+@media(max-width:600px){.package-inc-exc-grid{grid-template-columns:1fr}.day-accordion summary{grid-template-columns:68px 1fr 20px;padding:12px}.day-accordion .day-body{padding:12px 14px 14px}}
 .main-nav{gap:clamp(10px,1.35vw,22px)}
 .nav-dropdown{position:relative;display:flex;align-items:center}
 .nav-drop-btn{background:none;border:0;padding:10px 0;font-size:12px;color:#45524c;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}

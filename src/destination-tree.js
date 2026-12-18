@@ -1822,7 +1822,7 @@ export const destinationPackages = {
         "行程表に明記されていない限り、ツアー前後の宿泊および延泊手配は含まれません。"
       ]
     },
-    "photoKey": "luxury-train",
+    "photoKey": "deccan-odyssey",
     "parents": [
       "viaje-lujo-de-la-india",
       "viaje-en-tren-deccan-odyssey"
@@ -1954,7 +1954,7 @@ export const destinationPackages = {
         "行程表に明記されていない限り、ツアー前後の宿泊および延泊手配は含まれません。"
       ]
     },
-    "photoKey": "luxury-train",
+    "photoKey": "udaipur",
     "parents": [
       "viaje-en-tren-maharaja-express"
     ]
@@ -2085,7 +2085,7 @@ export const destinationPackages = {
         "旅程の一部として明記されていない限り、ツアー前後の宿泊および延長手配は含まれません。"
       ]
     },
-    "photoKey": "luxury-train",
+    "photoKey": "orchha-mahal",
     "parents": [
       "viaje-en-tren-maharaja-express"
     ]
@@ -2216,7 +2216,7 @@ export const destinationPackages = {
         "延長ツアー（旅程に記載のないもの）"
       ]
     },
-    "photoKey": "luxury-train",
+    "photoKey": "jaisalmer",
     "parents": [
       "viaje-en-tren-maharaja-express"
     ]
@@ -2617,7 +2617,7 @@ export const destinationPackages = {
         "記載のない食事および飲料"
       ]
     },
-    "photoKey": "bhutan",
+    "photoKey": "gangtey",
     "parents": [
       "viaje-a-bhutan",
       "paquete-de-luna-de-miel",
@@ -2754,7 +2754,7 @@ export const destinationPackages = {
         "ツアー前後の宿泊および延泊・延長手配（旅程の一部として明記されている場合を除く）"
       ]
     },
-    "photoKey": "luxury-train",
+    "photoKey": "ajanta-caves",
     "parents": [
       "viaje-a-rajasthan",
       "viajes-a-maharashtra",
@@ -2891,7 +2891,7 @@ export const destinationPackages = {
         "行程表に記載されたオプショナルツアー"
       ]
     },
-    "photoKey": "kerala",
+    "photoKey": "kovalam",
     "parents": [
       "viajes-a-kerala",
       "paquete-de-luna-de-miel",
@@ -3009,7 +3009,7 @@ export const destinationPackages = {
         "行程表に記載されていないその他のサービス"
       ]
     },
-    "photoKey": "ahmedabad",
+    "photoKey": "statue-unity",
     "parents": [
       "viaje-a-oeste-india",
       "viaje-a-india-aventura",
@@ -3181,7 +3181,7 @@ export const destinationPackages = {
         "日程表に記載されていないすべてのサービス"
       ]
     },
-    "photoKey": "chettinad",
+    "photoKey": "swamimalai",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -3380,7 +3380,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に明記されていないその他のサービス"
       ]
     },
-    "photoKey": "udaipur",
+    "photoKey": "amber-fort",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-oeste-india",
@@ -3555,7 +3555,7 @@ export const destinationPackages = {
         "ハウスボート滞在中の食事および毎日の朝食以外の食事（別途記載がある場合を除く）"
       ]
     },
-    "photoKey": "madurai",
+    "photoKey": "thanjavur",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -4036,7 +4036,7 @@ export const destinationPackages = {
         "チップ、個人的費用、日程に明記のないお食事"
       ]
     },
-    "photoKey": "nepal",
+    "photoKey": "pokhara",
     "parents": [
       "viaje-a-nepal",
       "paquete-de-luna-de-miel",
@@ -4227,7 +4227,7 @@ export const destinationPackages = {
         "寺院や遺跡でのカメラ持ち込み料"
       ]
     },
-    "photoKey": "chettinad",
+    "photoKey": "mahabalipuram",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -4355,7 +4355,7 @@ export const destinationPackages = {
         "個人用装備（防寒着、トレッキングシューズ、保温水筒など）"
       ]
     },
-    "photoKey": "ladakh",
+    "photoKey": "hemis",
     "parents": [
       "viaje-a-leh-y-ladakh",
       "paquete-de-luna-de-miel",
@@ -4516,7 +4516,7 @@ export const destinationPackages = {
         "海外旅行保険"
       ]
     },
-    "photoKey": "kaziranga",
+    "photoKey": "sundarbans",
     "parents": [
       "viaje-a-este-india",
       "viaje-india-con-familia-y-nino",
@@ -4732,7 +4732,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に明記されていないその他すべてのサービス"
       ]
     },
-    "photoKey": "jaisalmer",
+    "photoKey": "mandawa",
     "parents": [
       "triangulo-dorado",
       "viaje-a-rajasthan",
@@ -4897,7 +4897,7 @@ export const destinationPackages = {
         "プロ仕様のカメラ・ビデオ撮影料"
       ]
     },
-    "photoKey": "bodh-gaya",
+    "photoKey": "lumbini",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-uttar-pradesh",
@@ -5125,7 +5125,7 @@ export const destinationPackages = {
         "明記されていないアクティビティ"
       ]
     },
-    "photoKey": "tiger",
+    "photoKey": "birdwatching",
     "parents": [
       "viaje-a-agra"
     ]
@@ -5228,7 +5228,7 @@ export const destinationPackages = {
         "ツアー前後の宿泊および延泊・延長プラン（旅程に明記されている場合を除く）"
       ]
     },
-    "photoKey": "luxury-train",
+    "photoKey": "agra-fort",
     "parents": [
       "viaje-en-tren-maharaja-express"
     ]
@@ -5415,7 +5415,7 @@ export const destinationPackages = {
         "一部史跡でのカメラ持ち込み料"
       ]
     },
-    "photoKey": "hampi",
+    "photoKey": "hampi-chariot",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -6062,7 +6062,7 @@ export const destinationPackages = {
         "旅程に記載のない追加アクティビティ"
       ]
     },
-    "photoKey": "holi",
+    "photoKey": "haridwar",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -6799,7 +6799,7 @@ export const destinationPackages = {
         "記載のないオプショナルアクティビティ。"
       ]
     },
-    "photoKey": "tiger",
+    "photoKey": "ranthambore",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -7160,7 +7160,7 @@ export const destinationPackages = {
         "海外旅行保険。"
       ]
     },
-    "photoKey": "varanasi",
+    "photoKey": "sarnath",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -7306,7 +7306,7 @@ export const destinationPackages = {
         "含まれるものに記載のないその他すべてのサービス"
       ]
     },
-    "photoKey": "bhutan",
+    "photoKey": "punakha",
     "parents": [
       "viaje-a-bhutan",
       "viaje-india-con-familia-y-nino",
@@ -7603,7 +7603,7 @@ export const destinationPackages = {
         "追加サファリやマッサージなどのオプショナルアクティビティ"
       ]
     },
-    "photoKey": "tiger",
+    "photoKey": "orchha",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-india-central",
@@ -7807,7 +7807,7 @@ export const destinationPackages = {
         "「含まれるもの」に明記されていないその他すべてのサービス"
       ]
     },
-    "photoKey": "luxury-train",
+    "photoKey": "jantar-mantar",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-este-india",
@@ -7928,7 +7928,7 @@ export const destinationPackages = {
         "プログラムに明記されていないサービス。"
       ]
     },
-    "photoKey": "andaman",
+    "photoKey": "lakshadweep",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -8074,7 +8074,7 @@ export const destinationPackages = {
         "日程表に記載されていないアクティビティ。"
       ]
     },
-    "photoKey": "nepal",
+    "photoKey": "chitwan",
     "parents": [
       "viaje-a-nepal",
       "paquete-de-luna-de-miel",
@@ -8602,7 +8602,7 @@ export const destinationPackages = {
         "予期せぬ事態（医療搬送、遅延、旅程変更など）による費用。"
       ]
     },
-    "photoKey": "mysore",
+    "photoKey": "hampi",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -8773,7 +8773,7 @@ export const destinationPackages = {
         "明記されていないサービス全般"
       ]
     },
-    "photoKey": "nepal",
+    "photoKey": "fatehpur",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -9412,7 +9412,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないサービス。"
       ]
     },
-    "photoKey": "darjeeling",
+    "photoKey": "meghalaya-bridge",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-noreste-india",
@@ -9567,7 +9567,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないサービス。"
       ]
     },
-    "photoKey": "kolkata",
+    "photoKey": "dzukou",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-west-bangal",
@@ -9696,7 +9696,7 @@ export const destinationPackages = {
         "自然災害、政治的情勢、その他主催者の管理を超える不測の事態により生じた諸費用。"
       ]
     },
-    "photoKey": "nepal",
+    "photoKey": "kushinagar",
     "parents": [
       "viaje-a-nepal",
       "paquete-de-luna-de-miel",
@@ -9847,7 +9847,7 @@ export const destinationPackages = {
         "チップおよびその他の追加費用"
       ]
     },
-    "photoKey": "nepal",
+    "photoKey": "poonhill",
     "parents": [
       "viaje-a-nepal",
       "paquete-de-luna-de-miel",
@@ -10462,7 +10462,7 @@ export const destinationPackages = {
         "日程表に記載のないすべてのサービス"
       ]
     },
-    "photoKey": "tiger",
+    "photoKey": "kaziranga",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-este-india",
@@ -10712,7 +10712,7 @@ export const destinationPackages = {
         "個人的な諸費用、または不測の事態により生じた費用"
       ]
     },
-    "photoKey": "amritsar",
+    "photoKey": "chandigarh",
     "parents": [
       "viajes-a-norte-india",
       "triangulo-dorado",
@@ -11219,7 +11219,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないサービス"
       ]
     },
-    "photoKey": "bhutan",
+    "photoKey": "thimphu",
     "parents": [
       "viaje-a-bhutan",
       "paquete-de-luna-de-miel",
@@ -11417,7 +11417,7 @@ export const destinationPackages = {
         "カメラ・ビデオ持ち込み料およびオプショナルツアー"
       ]
     },
-    "photoKey": "tiger",
+    "photoKey": "orchha-raja",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-india-central",
@@ -11776,7 +11776,7 @@ export const destinationPackages = {
         "明記されていないその他のサービス"
       ]
     },
-    "photoKey": "himachal",
+    "photoKey": "shimla",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-himachal-pradesh",
@@ -11986,7 +11986,7 @@ export const destinationPackages = {
         "その他、明記されていないサービス全般"
       ]
     },
-    "photoKey": "hampi",
+    "photoKey": "belur",
     "parents": [
       "viaje-a-sur-india",
       "viajes-a-kerala",
@@ -12323,7 +12323,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないその他のサービス"
       ]
     },
-    "photoKey": "odisha",
+    "photoKey": "puri",
     "parents": [
       "viaje-a-este-india",
       "viaje-a-madhya-pradesh",
@@ -12687,7 +12687,7 @@ export const destinationPackages = {
         "「旅行代金に含まれるもの」に記載のないサービス"
       ]
     },
-    "photoKey": "orchha",
+    "photoKey": "maheshwar",
     "parents": [
       "viaje-a-india-central",
       "viaje-a-uttar-pradesh",
@@ -13057,7 +13057,7 @@ export const destinationPackages = {
         "行程に明記されていないサービス"
       ]
     },
-    "photoKey": "tiger",
+    "photoKey": "corbett",
     "parents": [
       "viajes-a-norte-india",
       "viaje-a-india-central",
@@ -13191,7 +13191,7 @@ export const destinationPackages = {
         "記載のないアクティビティ"
       ]
     },
-    "photoKey": "rishikesh",
+    "photoKey": "varkala",
     "parents": [
       "viaje-a-himachal-pradesh",
       "paquete-de-luna-de-miel",

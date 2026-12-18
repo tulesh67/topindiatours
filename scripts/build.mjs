@@ -13,7 +13,7 @@ const out = path.resolve(root, env.SITE_OUTPUT_DIR || 'dist');
 // Keep unrelated existing dist files intact; overwrite only generated site paths.
 await mkdir(out, { recursive: true });
 await mkdir(path.join(out,'assets'),{recursive:true});
-await writeFile(path.join(out,'assets','site.css'),`${await readFile(path.join(root,'assets','site.css'),'utf8')}\n${await readFile(path.join(root,'assets','additions.css'),'utf8')}\n${await readFile(path.join(root,'assets','design-reference.css'),'utf8')}`);
+await writeFile(path.join(out,'assets','site.css'),`${await readFile(path.join(root,'assets','site.css'),'utf8')}\n${await readFile(path.join(root,'assets','design-reference.css'),'utf8')}\n${await readFile(path.join(root,'assets','additions.css'),'utf8')}`);
 await writeFile(path.join(out, 'assets', 'site.js'), await readFile(path.join(root, 'src', 'site-client.js')));
 const settings=JSON.parse(await readFile(path.join(root,'config','site-settings.json'),'utf8'));
 const origin=env.SITE_URL?.replace(/\/$/,'');

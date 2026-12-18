@@ -3581,8 +3581,8 @@ export const destinationPackages = {
       "ja": "チェンナイ – マハーバリプラム – カーンチープラム – ポンディシェリ – クンバコナム – タンジョール – トリチー – マドゥライ – ムンナール"
     },
     "price": {
-      "en": "€ 970 PP / $ 900",
-      "ja": "お一人様 € 970 / $ 900"
+      "en": "Contact for Price",
+      "ja": "料金はお問い合わせください"
     },
     "overview": {
       "en": [
@@ -10251,8 +10251,8 @@ export const destinationPackages = {
       "ja": "デリー – サリスカ – ジャイプール – ランタンボール – バラトプル – アーグラ – カジュラホ – バンダヴガル – カーナ – ナグプール"
     },
     "price": {
-      "en": "€ 970 PP / $ 900",
-      "ja": "お一人様 €970 / $900"
+      "en": "Contact for Price",
+      "ja": "料金はお問い合わせください"
     },
     "overview": {
       "en": [

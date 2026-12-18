@@ -142,10 +142,141 @@ function renderDestinationsHub(locale, t, p) {
   return `<section class="page-intro"><p class="eyebrow">INDIA &amp; ASIA / DESTINATIONS</p><h1>${esc(p.title)}</h1><p class="lead">${esc(p.intro)}</p><p>${esc(p.text)}</p></section><section class="section">${chips}${gpSections}<section class="gp-section classic-places"><header class="section-head gp-header"><div><p class="eyebrow">HERITAGE / PLACES</p><h2>${esc(classicHeading)}</h2></div><p>${esc(classicSub)}</p></header><div class="destination-grid">${classicCards}</div></section>${approval(t, p.note)}</section>`;
 }
 
+function renderHomeSectionsAfterIntro(locale, t, p) {
+  const isJa = locale === 'ja';
+  const featuredSlugs = [
+    'triangulo-dorado',
+    'triangulo-dorado-con-varanasi',
+    'mejores-de-rajasthan-con-taj-mahal',
+    'viaje-a-kerala',
+    'viaje-a-leh-y-ladakh',
+    'paquete-completo-de-viaje-a-nepal',
+  ];
+  const featuredCards = featuredSlugs.map(slug => {
+    const pkg = destinationPackages[slug];
+    if (!pkg) return '';
+    const media = categoryMedia(pkg.photoKey);
+    const photo = media.gallery?.[0] || media;
+    const href = rootPath(`/${locale}/${routes.destinations}/packages/${pkg.slug}/`);
+    const daysCount = pkg.itinerary[locale].length;
+    const metaTag = `${pkg.duration[locale]} · ${isJa ? `${daysCount}日間の詳細日程` : `${daysCount}-day itinerary`}`;
+    return `<article class="home-pkg-card"><a class="home-pkg-media" href="${href}"><img src="${photo.src}" alt="${esc(photo.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><span class="home-pkg-badge">${esc(pkg.duration[locale])}</span></a>${photoCredit(photo, t)}<div class="home-pkg-body"><span class="home-pkg-meta">${esc(metaTag)}</span><h3><a href="${href}">${esc(pkg.title[locale])}</a></h3><p class="home-pkg-route">${esc(pkg.route[locale])}</p><p class="home-pkg-desc">${esc(excerpt(pkg.overview[locale][0] || pkg.route[locale], 115))}</p><a class="text-link" href="${href}">${esc(isJa ? '日程・詳細を見る' : 'View itinerary')} →</a></div></article>`;
+  }).join('');
+
+  const gpCards = grandparentGroups.map((gp, idx) => {
+    const sampleParent = gp.parents.map(ps => destinationCategories.find(c => c.slug === ps)).find(Boolean);
+    const media = categoryMedia(sampleParent?.photoKey || 'jaipur');
+    const photo = media.gallery?.[0] || media;
+    const topParents = gp.parents.slice(0, 3).map(ps => destinationCategories.find(c => c.slug === ps)).filter(Boolean);
+    const parentPills = topParents.map(cat => `<a class="home-mini-pill" href="${rootPath(`/${locale}/${routes.destinations}/${cat.slug}/`)}">${esc(cat.title[locale])}</a>`).join('');
+    const gpHref = rootPath(`/${locale}/${routes.destinations}/${sampleParent?.slug || ''}${sampleParent ? '/' : ''}`);
+    return `<article class="home-gp-card"><a class="home-gp-thumb" href="${gpHref}"><img src="${photo.src}" alt="${esc(photo.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><span class="home-gp-num">${String(idx + 1).padStart(2, '0')}</span></a><div class="home-gp-body"><span class="eyebrow">${esc(gp.eyebrow[locale])}</span><h3><a href="${gpHref}">${esc(gp.label[locale])}</a></h3><p>${esc(gp.summary[locale])}</p><div class="home-gp-pills">${parentPills}</div><a class="text-link" href="${rootPath(`/${locale}/${routes.destinations}/`)}">${esc(isJa ? `全${gp.parents.length}エリアを見る` : `All ${gp.parents.length} categories`)} ↗</a></div></article>`;
+  }).join('');
+
+  const spotlightPlaces = [
+    { slug: 'viaje-a-rajasthan', photoKey: 'udaipur', tag: isJa ? '王宮と砂漠' : 'Palaces & Desert', title: isJa ? 'ラージャスターン' : 'Rajasthan', desc: isJa ? 'ジャイプール、ウダイプール、ジャイサルメールを巡る王道の宮殿旅。' : 'Pink City palaces, lakeside Udaipur and golden desert forts.' },
+    { slug: 'viajes-a-kerala', photoKey: 'kerala', tag: isJa ? '水辺と癒し' : 'Backwaters & Spice', title: isJa ? 'ケーララ' : 'Kerala', desc: isJa ? 'ハウスボートで巡る運河、ムンナールの茶畑、本場のアーユルヴェーダ。' : 'Houseboat lagoons, misty tea hills and coastal serenity.' },
+    { slug: 'viaje-a-bhutan', photoKey: 'bhutan', tag: isJa ? 'ヒマラヤの王国' : 'Himalayan Kingdom', title: isJa ? 'ブータン' : 'Bhutan', desc: isJa ? 'タクツァン僧院と祈りの谷を巡る、心静かなヒマラヤの旅。' : 'Cliffside monasteries, alpine passes and living Buddhist culture.' },
+    { slug: 'hampi', photoKey: 'hampi', tag: isJa ? '世界遺産・秘境' : 'Quiet Heritage', title: isJa ? 'ハンピ' : 'Hampi', desc: isJa ? '巨岩とトゥンガバドラ川のほとりに広がるヴィジャヤナガル王国の遺跡群。' : 'Monumental granite boulders and Vijayanagara temple ruins.' },
+  ];
+  const spotlightCards = spotlightPlaces.map(item => {
+    const media = categoryMedia(item.photoKey);
+    const photo = media.gallery?.[0] || media;
+    const href = rootPath(`/${locale}/${routes.destinations}/${item.slug}/`);
+    return `<article class="home-spot-card"><a class="home-spot-link" href="${href}"><img src="${photo.src}" alt="${esc(photo.alt[locale])}" width="900" height="650" loading="lazy" decoding="async"><span class="home-spot-shade"></span><div class="home-spot-copy"><span>${esc(item.tag)}</span><h3>${esc(item.title)}</h3><p>${esc(item.desc)}</p><b>${esc(isJa ? '旅先を見る' : 'Explore')} ↗</b></div></a></article>`;
+  }).join('');
+
+  const themeChips = [
+    { slug: 'viaje-en-tren-maharaja-express', en: 'Maharajas’ Express', ja: 'マハラジャズ・エクスプレス' },
+    { slug: 'viaje-en-tren-palace-on-wheels', en: 'Palace on Wheels', ja: 'パレス・オン・ホイールズ' },
+    { slug: 'safari-para-ver-tigres', en: 'Tiger Safaris', ja: 'タイガーサファリ' },
+    { slug: 'tratamiento-ayurvedico', en: 'Ayurveda & Wellness', ja: 'アーユルヴェーダ' },
+    { slug: 'viaje-con-yoga-y-meditacion', en: 'Yoga & Rishikesh', ja: 'ヨガ・リシケシュ' },
+    { slug: 'ruta-de-budista-y-jainista', en: 'Buddhist Trail', ja: '仏教遺産ルート' },
+    { slug: 'paquete-de-luna-de-miel', en: 'Honeymoon Escapes', ja: 'ハネムーン' },
+  ].map(ch => `<a class="home-dark-chip" href="${rootPath(`/${locale}/${routes.destinations}/${ch.slug}/`)}">${esc(ch[locale])} ↗</a>`).join('');
+
+  const pillars = isJa
+    ? [
+        ['01', '完全プライベート手配', '専属ドライバーと厳選ホテルで、安心・快適なペースでご案内します。'],
+        ['02', '日本語・英語サポート', '主要都市での日本語ガイド手配や24時間現地サポートに対応。'],
+        ['03', '柔軟なオーダーメイド', '日程、興味、ご予算に合わせて既存の旅程を自由にアレンジ可能。'],
+        ['04', 'インド＆周辺アジア網羅', '北・南インドからネパール、ブータン、豪華列車まで72プラン掲載。'],
+      ]
+    : [
+        ['01', 'Private Car & Verified Stays', 'Comfortable air-conditioned transport with experienced drivers and handpicked hotels.'],
+        ['02', 'Japanese & English Support', 'Bilingual planning support and experienced local guides on request across major cities.'],
+        ['03', 'Tailored to Your Pace', 'Customize any of our 72 routes around your preferred dates, interests and budget.'],
+        ['04', 'India, Himalayas & Luxury Rail', 'From the Golden Triangle and Kerala to Nepal, Bhutan and iconic heritage trains.'],
+      ];
+  const pillarCards = pillars.map(([num, title, copy]) => `<div class="home-pillar"><span>${num}</span><h3>${esc(title)}</h3><p>${esc(copy)}</p></div>`).join('');
+
+  return `
+    <section class="section home-section-tinted">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">01 / ${esc(isJa ? 'おすすめの定番旅程' : 'SIGNATURE JOURNEYS')}</p>
+          <h2>${esc(isJa ? '厳選インド＆ヒマラヤ周遊ツアー' : 'Curated India & Himalayan Circuits')}</h2>
+        </div>
+        <p>${esc(isJa ? '王道のゴールデン・トライアングルからラージャスターン、ケーララ、ラダック、ネパールまで、詳細日程つきの人気プラン。' : 'Explore our most requested itineraries—each complete with day-by-day plans, inclusions and transparent details.')}</p>
+      </header>
+      <div class="home-packages-grid">${featuredCards}</div>
+      <div class="home-section-cta"><a class="button button-dark" href="${link(locale, routes.destinations)}">${esc(isJa ? '全72ツアー・48エリアを見る' : 'Explore all 72 itineraries')} →</a></div>
+    </section>
+
+    <section class="section">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">02 / ${esc(isJa ? '6つのカテゴリーから探す' : 'DISCOVER BY CATEGORY')}</p>
+          <h2>${esc(isJa ? '旅のスタイルから見つけるインドとアジア' : 'Six Ways to Experience India & Asia')}</h2>
+        </div>
+        <p>${esc(isJa ? '地域別・州別・アジア周辺国・テーマ別・都市別ショート・豪華列車の6つの入口からお選びいただけます。' : 'Browse by region, state circuit, neighbouring Asian country, travel interest, weekend city base or luxury train.')}</p>
+      </header>
+      <div class="home-gp-grid">${gpCards}</div>
+    </section>
+
+    <section class="section home-section-tinted">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">03 / ${esc(isJa ? '憧れの都市と隠れた名所' : 'ICONIC & QUIET CORNERS')}</p>
+          <h2>${esc(isJa ? '王宮の都から、静かな手仕事の町へ' : 'From Royal Palaces to Living Traditions')}</h2>
+        </div>
+        <p>${esc(isJa ? '名高い歴史都市と、まだ知られていない静かな風景をバランスよく組み合わせて旅を組み立てられます。' : 'Pair celebrated landmarks with calmer river valleys, backwaters and timeless temple towns.')}</p>
+      </header>
+      <div class="home-showcase-grid">${spotlightCards}</div>
+    </section>
+
+    <section class="home-dark-band">
+      <div class="home-dark-inner">
+        <div class="home-dark-intro">
+          <p class="eyebrow">04 / ${esc(isJa ? '特別なテーマ・豪華列車' : 'LUXURY RAIL & CURATED THEMES')}</p>
+          <h2>${esc(isJa ? '旅の目的やこだわりから、理想の一本を。' : 'Tailored around how you want to travel.')}</h2>
+          <p>${esc(isJa ? '豪華寝台列車、野生のトラに出会うサファリ、アーユルヴェーダやヨガ、仏教聖地巡礼まで、ご希望に合わせてご提案します。' : 'Whether stepping aboard a royal train, tracking Bengal tigers, or retreating to the Himalayas, every detail is shaped with care.')}</p>
+          <div class="home-dark-chips">${themeChips}</div>
+          <a class="button button-cinema" href="${link(locale, routes.custom)}">${esc(t.cta.plan)} →</a>
+        </div>
+        <div class="home-pillars-grid">${pillarCards}</div>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <div>
+        <p class="eyebrow">05 / TOPINDIATOURS</p>
+        <h2>${esc(isJa ? 'あなただけのインド旅行を、一緒に形にしませんか？' : 'Ready to shape your private journey?')}</h2>
+        <p>${esc(isJa ? 'ご希望の時期、日数、訪れたい場所をお知らせください。経験豊富なチームが最適な旅程をご案内します。' : 'Share your preferred travel dates, pace and interests—our team will craft a personalized route for you.')}</p>
+      </div>
+      <div class="home-strip-actions">
+        <a class="button button-dark" href="${link(locale, routes.custom)}">${esc(t.cta.plan)} →</a>
+        <a class="button button-outline" href="${link(locale, routes.faqs)}">${esc(isJa ? 'よくある質問' : 'Read FAQs')}</a>
+      </div>
+    </section>
+  `;
+}
+
 function body(locale, key, t) {
   const p=t[key];
   switch(key) {
-    case 'home': return `<section class="hero"><div class="hero-copy"><p class="eyebrow">${esc(t.eyebrow)}</p><h1>${esc(p.title)}</h1><p class="lead">${esc(p.intro)}</p><p>${esc(p.sub)}</p><div class="actions"><a class="button button-light" href="${link(locale,routes.destinations)}">${esc(t.cta.explore)} <span>→</span></a><a class="button button-outline" href="${link(locale,routes.custom)}">${esc(t.cta.plan)}</a></div></div><div class="hero-art" role="img" aria-label="${esc(t.common.image)}"><span class="art-sun"></span><span class="art-ridge ridge-one"></span><span class="art-ridge ridge-two"></span><span class="art-caption">INDIA · ${locale.toUpperCase()}</span></div></section><section class="section intro-band"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(p.panel)}</h2><p class="section-lead">${esc(p.panelText)}</p></section><section class="section"><header class="section-head"><div><p class="eyebrow">01 / ${esc(t.nav.tours)}</p><h2>${esc(p.featured)}</h2></div><p>${esc(p.featuredText)}</p></header><div class="card-grid">${card(t.destinations.regions[0][0],t.destinations.regions[0][1],link(locale,routes.destinations),t.cta.details)}${card(t.tours.themes[0][0],t.tours.themes[0][1],link(locale,routes.tours),t.cta.details)}${card(t.experiences.items[0][0],t.experiences.items[0][1],link(locale,routes.experiences),t.cta.details)}</div><p class="small-note">${esc(p.note)}</p></section><section class="feature-strip"><div><p class="eyebrow">02 / TOPINDIATOURS</p><h2>${esc(p.inspiration)}</h2><p>${esc(p.inspirationText)}</p></div><a class="button button-dark" href="${link(locale,routes.custom)}">${esc(t.cta.plan)} →</a></section><section class="section"><div class="split-callout"><div><p class="eyebrow">${esc(t.nav.about)}</p><h2>${esc(p.trust)}</h2></div><p>${esc(p.trustText)}</p>${approval(t,p.note)}</div></section>`;
+    case 'home': return `<section class="hero"><div class="hero-copy"><p class="eyebrow">${esc(t.eyebrow)}</p><h1>${esc(p.title)}</h1><p class="lead">${esc(p.intro)}</p><p>${esc(p.sub)}</p><div class="actions"><a class="button button-light" href="${link(locale,routes.destinations)}">${esc(t.cta.explore)} <span>→</span></a><a class="button button-outline" href="${link(locale,routes.custom)}">${esc(t.cta.plan)}</a></div></div><div class="hero-art" role="img" aria-label="${esc(t.common.image)}"><span class="art-sun"></span><span class="art-ridge ridge-one"></span><span class="art-ridge ridge-two"></span><span class="art-caption">INDIA · ${locale.toUpperCase()}</span></div></section><section class="section intro-band"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(p.panel)}</h2><p class="section-lead">${esc(p.panelText)}</p></section>${renderHomeSectionsAfterIntro(locale, t, p)}`;
     case 'about': {
       const story=(p.storyParagraphs||[p.storyText]).map(copy=>`<p>${esc(copy)}</p>`).join('');
       const services=p.services.map(([title,copy],i)=>`<article class="card" id="about-service-${i}"><span class="card-mark" aria-hidden="true"></span><h3>${esc(title)}</h3><p>${esc(copy)}</p></article>`).join('');
@@ -172,7 +303,6 @@ export function renderPage(locale,key) {
   else mainContent=hero+mainContent.replace(/<section class="page-intro">[\s\S]*?<\/section>/,'');
   const currencySwitch=`<div class="currency-control"><label for="currency-list">${esc(t.common.currency)}</label><select id="currency-list" data-currency><option value="INR">INR · ${esc(t.common.rupee)}</option><option value="JPY">JPY · ${esc(t.common.yen)}</option></select><small data-currency-note>${esc(t.common.pending)}</small></div>`;
   if(safeKey==='tours')mainContent=mainContent.replace('<div class="card-grid package-grid">',`${currencySwitch}<div class="card-grid package-grid">`);
-  if(safeKey==='home') mainContent+=`<section class="section"><header class="section-head"><div><p class="eyebrow">03 / ${locale==='ja'?'まだ知られていないインド':'BEYOND THE USUAL ROUTE'}</p><h2>${locale==='ja'?'次の旅先を見つける':'A few quieter corners'}</h2></div><p>${esc(t.destinations.note)}</p></header><div class="card-grid">${catalog[locale].destinations.filter(x=>['orchha','maheshwar','bundi','chettinad','ziro-valley','dholavira','majuli','araku-valley'].includes(x[0])).slice(0,3).map(x=>card(x[1],x[4],`/${locale}/destinations/${x[0]}/`,t.cta.details)).join('')}</div></section>`;
   if(safeKey==='contact') mainContent+=`<section class="section"><div class="map-placeholder" role="img" aria-label="${esc(t.contact.mapText)}"><span>${esc(t.contact.map)}</span><p>${esc(t.contact.mapText)}</p></div></section>`;
   const origin=env.SITE_URL?.replace(/\/$/,''); const abs=url=>origin?origin+url:url;
   return `<!doctype html><html lang="${locale}"><head>

@@ -123,8 +123,10 @@
   .main-nav>a,.nav-drop-btn{font-size:15px;color:var(--ink)!important;min-height:48px;padding:12px 4px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;white-space:normal}
   .main-nav>a:hover,.main-nav>a[aria-current=page],.nav-drop-btn:hover{color:var(--orange)!important}
   .nav-dropdown{display:block;width:100%}
-  .nav-dropdown.is-open .nav-drop-menu{display:block;position:static;box-shadow:none;border:0;border-bottom:1px solid var(--line);background:var(--white);max-height:none;padding:4px 0 8px 12px}
-  .nav-drop-menu a{padding:11px 12px;font-size:14px;min-height:44px;display:flex;align-items:center;white-space:normal}
+  .nav-dropdown.is-open .nav-drop-menu{display:block;position:static;box-shadow:none;border:0;border-bottom:1px solid var(--line);background:var(--white);max-height:none;padding:4px 0 6px}
+  .main-nav .nav-drop-menu a{padding:11px 16px;font-size:14px;min-height:44px;display:flex;align-items:center;white-space:normal;color:var(--ink)!important;border-bottom:1px solid rgba(32,48,43,.08)}
+  .main-nav .nav-drop-menu li:last-child a{border-bottom:0}
+  .main-nav .nav-drop-menu a:hover,.main-nav .nav-drop-menu a:focus-visible,.main-nav .nav-drop-menu a[aria-current=page]{color:var(--orange)!important;background:var(--paper)}
 }
 @media(max-width:420px){
   .site-header{padding:0 12px;gap:8px}

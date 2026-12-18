@@ -13,10 +13,10 @@ const approval = (t, copy) => `<aside class="approval"><span>${esc(t.common.appr
 const photoCredit = (media,t) => media.credit ? `<small class="photo-credit">${esc(t.destinations.photoCredit)}: <a href="${esc(media.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.credit)}</a> · <a href="${esc(media.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.license)}</a></small>` : '';
 const card = (title, body, href, label) => `<article class="card"><span class="card-mark" aria-hidden="true"></span><h3>${esc(title)}</h3><p>${esc(body)}</p>${href ? `<a class="text-link" href="${href}">${esc(label)} <span aria-hidden="true">↗</span></a>`:''}</article>`;
 const navDropdownGroups = {
-  regions: { label: { en: 'Regions', ja: '地域から探す' } },
+  regions: { label: { en: 'Regions', ja: '地域別' } },
   'asian-countries': { label: { en: 'Asian Countries', ja: 'アジア周辺国' } },
-  'tours-by-interest': { label: { en: 'Tour of Interest', ja: 'テーマ別ツアー' } },
-  'weekend-trips': { label: { en: 'Weekend Trips', ja: '都市別ショート' } },
+  'tours-by-interest': { label: { en: 'Tour of Interest', ja: 'テーマ別' } },
+  'weekend-trips': { label: { en: 'Weekend Trips', ja: '都市別' } },
 };
 const navItems = ['home', 'about', 'destinations', 'regions', 'asian-countries', 'tours-by-interest', 'weekend-trips', 'custom', 'faqs', 'contact'];
 const experienceDestinations=['varanasi','chettinad','jaipur','bodh-gaya','meghalaya','kerala','chettinad'];

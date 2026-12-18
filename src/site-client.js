@@ -2,10 +2,16 @@ const messages = {
   en: { name:'Please enter your name.', email:'Please enter a valid email address.', message:'Please enter a message.', sending:'Sending your inquiry…', success:'Thank you. Your inquiry has been sent.', error:'We could not send your inquiry. Please try again later.', setup:'Email delivery is not configured yet. Please contact the agency for contact details.', rate:'Too many attempts. Please wait a minute and try again.' },
   ja: { name:'お名前をご入力ください。', email:'有効なメールアドレスをご入力ください。', message:'メッセージをご入力ください。', sending:'お問い合わせを送信しています…', success:'お問い合わせを送信しました。ありがとうございます。', error:'送信できませんでした。時間をおいて、もう一度お試しください。', setup:'メール送信の設定が完了していません。旅行会社の連絡先をご確認ください。', rate:'送信回数が上限に達しました。1分ほどお待ちください。' }
 };
-document.querySelectorAll('[data-menu]').forEach(button => button.addEventListener('click', () => {
-  const expanded = button.getAttribute('aria-expanded') === 'true';
-  button.setAttribute('aria-expanded', String(!expanded)); document.body.classList.toggle('nav-open', !expanded);
-}));
+const menuButton = document.querySelector('[data-menu]');
+const closeMobileMenu = () => {
+  document.body.classList.remove('nav-open');
+  menuButton?.setAttribute('aria-expanded', 'false');
+};
+menuButton?.addEventListener('click', () => {
+  const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!expanded));
+  document.body.classList.toggle('nav-open', !expanded);
+});
 const navDropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
 const closeNavDropdowns = (except = null) => {
   navDropdowns.forEach(drop => {
@@ -28,7 +34,13 @@ document.addEventListener('click', event => {
   if (!event.target.closest('[data-nav-dropdown]')) closeNavDropdowns();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeNavDropdowns();
+  if (event.key === 'Escape') {
+    closeNavDropdowns();
+    closeMobileMenu();
+  }
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1140) closeMobileMenu();
 });
 document.querySelectorAll('[data-home-slider]').forEach(slides=>{
   const count=slides.querySelectorAll('.cinema-slide').length;

@@ -137,9 +137,18 @@ function copyInquiry(form,body,channel){
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(body).then(()=>report(true)).catch(()=>report(fallback()));
   else report(fallback());
 }
-document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach(link=>link.addEventListener('click',()=>{
+document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach(link=>link.addEventListener('click',event=>{
   const form=link.closest('form')||document.querySelector('[data-contact-form]');
-  if(!form)return;
+  if(!form){
+    const contactUrl=link.closest('[data-contact-form-url]')?.dataset.contactFormUrl;
+    event.preventDefault();
+    if(contactUrl)window.location.href=contactUrl;
+    return;
+  }
+  if(!form.reportValidity()){
+    event.preventDefault();
+    return;
+  }
   const channel=link.hasAttribute('data-line-inquiry')?'line':link.dataset.contactChannel;
   const body=inquiryText(form);
   copyInquiry(form,body,channel);

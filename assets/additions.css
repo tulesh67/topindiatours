@@ -89,7 +89,8 @@
 .package-booking-card .inquiry-form input,.package-booking-card .inquiry-form textarea,.package-booking-card .inquiry-form select{padding:8px 10px;font-size:13px}
 .package-booking-card .inquiry-form textarea{min-height:58px}
 .package-booking-card .assistant-addon{padding:10px 12px;font-size:12px}
-.package-booking-card .inquiry-form .button{width:100%;margin-top:12px;min-height:42px}
+.package-booking-card .inquiry-form .form-actions{margin-top:12px;gap:10px}
+.package-booking-card .inquiry-form .form-actions .button{width:100%;margin-top:0;min-height:44px}
 @media(max-width:960px){.package-top-grid,.package-main-grid{grid-template-columns:1fr}.package-overview-box{max-height:none}.package-right-col{position:static}}
 @media(max-width:600px){.package-inc-exc-grid{grid-template-columns:1fr}.day-accordion summary{grid-template-columns:68px 1fr 20px;padding:12px}.day-accordion .day-body{padding:12px 14px 14px}}
 .site-header{height:auto;min-height:76px;padding:10px max(24px,calc((100vw - 1340px)/2));gap:clamp(16px,2vw,28px);z-index:50}

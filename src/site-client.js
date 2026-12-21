@@ -113,9 +113,20 @@ document.querySelectorAll('[data-package-filter]').forEach(button=>button.addEve
 }));
 function inquiryText(form){
   const ja=document.documentElement.lang==='ja';
-  const labels=ja?{journey:'ご希望のツアー',name:'お名前',email:'メール',travelDates:'旅行日程',travellers:'旅行人数',destinations:'希望する旅先',budget:'予算',interests:'興味',requirements:'特別なご希望',preferredLanguage:'希望言語',topic:'お問い合わせ内容',assistantAddon:'日本語アシスタント',message:'メッセージ'}:{journey:'Selected journey',name:'Name',email:'Email',travelDates:'Travel dates',travellers:'Travellers',destinations:'Preferred destinations',budget:'Budget',interests:'Interests',requirements:'Special requirements',preferredLanguage:'Preferred language',topic:'Topic',assistantAddon:'Japanese-language assistant',message:'Message'};
+  const labels=ja?{journey:'ご希望のツアー',assistantAddon:'日本語アシスタント',name:'お名前',email:'メール',travelDates:'旅行日程',travellers:'旅行人数',destinations:'希望する旅先',budget:'予算',interests:'興味',requirements:'特別なご希望',preferredLanguage:'希望言語',topic:'お問い合わせ内容',message:'メッセージ'}:{journey:'Package',assistantAddon:'Japanese-language assistant',name:'Name',email:'Email',travelDates:'Travel dates',travellers:'Travellers',destinations:'Preferred destinations',budget:'Budget',interests:'Interests',requirements:'Special requirements',preferredLanguage:'Preferred language',topic:'Topic',message:'Message'};
   const values=Object.fromEntries(new FormData(form));
   return Object.entries(labels).filter(([key])=>String(values[key]||'').trim()).map(([key,label])=>`${label}: ${values[key]}`).join('\n');
+}
+function validateInquiry(form){
+  const lang=document.documentElement.lang==='ja'?'ja':'en'; const m=messages[lang];
+  const status=form.querySelector('.form-status');
+  const show=text=>{if(status)status.textContent=text;};
+  const name=form.elements.namedItem('name'),email=form.elements.namedItem('email'),message=form.elements.namedItem('message');
+  for(const field of [name,email,message])field.removeAttribute('aria-invalid');
+  if(!name.value.trim()){name.setAttribute('aria-invalid','true');name.focus();show(m.name);return null;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.setAttribute('aria-invalid','true');email.focus();show(m.email);return null;}
+  if(!message.value.trim()){message.setAttribute('aria-invalid','true');message.focus();show(m.message);return null;}
+  return { lang, m, status, show, messageText: inquiryText(form) };
 }
 function copyInquiry(form,body,channel){
   if(!body)return;
@@ -137,12 +148,21 @@ function copyInquiry(form,body,channel){
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(body).then(()=>report(true)).catch(()=>report(fallback()));
   else report(fallback());
 }
-document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach(link=>link.addEventListener('click',event=>{
+document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach(link=>link.addEventListener('click',async event=>{
   const form=link.closest('form')||document.querySelector('[data-contact-form]');
   if(!form){
     const contactUrl=link.closest('[data-contact-form-url]')?.dataset.contactFormUrl;
     event.preventDefault();
     if(contactUrl)window.location.href=contactUrl;
+    return;
+  }
+  if(link.tagName==='BUTTON'){
+    const result=validateInquiry(form);
+    if(!result)return;
+    const targetUrl=link.dataset.lineUrl||'https://line.me/ti/p/ES6K8Mdcek';
+    if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(result.messageText).catch(()=>{});
+    copyInquiry(form,result.messageText,'line');
+    window.location.href=targetUrl;
     return;
   }
   if(!form.reportValidity()){
@@ -158,21 +178,15 @@ document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach
 document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener('submit',async event=>{
   event.preventDefault();
   if(form.hasAttribute('data-contact-form'))return;
-  const lang=document.documentElement.lang==='ja'?'ja':'en'; const m=messages[lang];
-  const name=form.elements.namedItem('name'),email=form.elements.namedItem('email'),message=form.elements.namedItem('message');
-  for(const field of [name,email,message])field.removeAttribute('aria-invalid');
-  if(!name.value.trim()){name.setAttribute('aria-invalid','true');name.focus();return show(m.name);}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.setAttribute('aria-invalid','true');email.focus();return show(m.email);}
-  if(!message.value.trim()){message.setAttribute('aria-invalid','true');message.focus();return show(m.message);}
+  const result=validateInquiry(form);
+  if(!result)return;
+  const { lang, m, status, messageText }=result;
   if(form.hasAttribute('data-whatsapp-inquiry')){
-    const labels=lang==='ja'?{journey:'ご希望のツアー',assistantAddon:'日本語アシスタント',name:'お名前',email:'メール',travelDates:'旅行日程',travellers:'旅行人数',destinations:'希望する旅先',budget:'予算',interests:'興味',requirements:'特別なご希望',preferredLanguage:'希望言語',message:'メッセージ'}:{journey:'Selected journey',assistantAddon:'Japanese-language assistant',name:'Name',email:'Email',travelDates:'Travel dates',travellers:'Travellers',destinations:'Preferred destinations',budget:'Budget',interests:'Interests',requirements:'Special requirements',preferredLanguage:'Preferred language',message:'Message'};
-    const values=Object.fromEntries(new FormData(form));
-    const messageText=Object.entries(labels).map(([key,label])=>`${label}: ${values[key]||'—'}`).join('\n');
     copyInquiry(form,messageText,'whatsapp');
     window.location.href=`https://wa.me/919953444582?text=${encodeURIComponent(messageText)}`;
     return;
   }
-  const status=form.querySelector('.form-status'),button=form.querySelector('button[type=submit]'); status.textContent=m.sending;button.disabled=true;
+  const button=form.querySelector('button[type=submit]'); status.textContent=m.sending;button.disabled=true;
   const openMailFallback=()=>{
     const values=Object.fromEntries(new FormData(form));
     const subject=encodeURIComponent(lang==='ja'?`TOPINDIATOURS お問い合わせ (${values.name||''})`:`TOPINDIATOURS Inquiry (${values.name||''})`);

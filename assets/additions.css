@@ -242,3 +242,11 @@
 .button-line{background:var(--green);color:#fff;border-color:var(--green)}
 .button-line:hover,.button-line:focus-visible{background:var(--orange);border-color:var(--orange);color:#fff}
 
+
+/* Contact options */
+.contact-channels{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px;color:#111}
+.contact-channels-title{font-weight:700;color:#111}
+.contact-channels a{display:inline-flex;align-items:center;gap:8px;color:#111;font-size:14px;font-weight:600}
+.contact-channels a:hover span,.contact-channels a:focus-visible span{text-decoration:underline}
+.contact-icon,.footer-line-link .contact-icon{display:block;width:32px;height:32px;flex-shrink:0}
+.footer-line-link .contact-icon{border-radius:7px}

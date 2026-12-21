@@ -252,3 +252,15 @@
 .contact-channels a:hover span,.contact-channels a:focus-visible span{text-decoration:underline}
 .contact-icon,.footer-line-link .contact-icon{display:block;width:32px;height:32px;flex-shrink:0}
 .footer-line-link .contact-icon{border-radius:7px}
+
+/* Keep messaging links together in the footer at every screen width. */
+.site-footer .footer-contact > .footer-contact-item:first-child {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+.site-footer .footer-contact > .footer-contact-item:first-child .footer-line-link {
+  margin-top: 0;
+  white-space: nowrap;
+}

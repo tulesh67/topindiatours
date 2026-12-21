@@ -27,6 +27,8 @@ function inspect(html,locale){
   assert.ok(!html.includes('CLIENT APPROVAL'),'no client approval notice');
   assert.ok(!html.includes('email delivery is awaiting'),'no pending email delivery notice');
   assert.ok(!html.includes('お客様のご確認が必要です'),'no ja client approval notice');
+  assert.ok(html.includes('mailto:info@topindiatours.com'),'footer includes info@topindiatours.com mail link');
+  assert.ok(html.includes('/assets/iata-logo.png')&&html.includes('/assets/incredible-india-logo.png'),'footer includes IATA and Incredible India logos');
   for(const match of html.matchAll(/href="(\/[^"#?]*)"/g)){
     let href=match[1];
     if(basePath&&href.startsWith(`${basePath}/`))href=href.slice(basePath.length);

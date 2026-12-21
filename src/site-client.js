@@ -1,6 +1,6 @@
 const messages = {
-  en: { name:'Please enter your name.', email:'Please enter a valid email address.', message:'Please enter a message.', sending:'Sending your inquiry…', success:'Thank you. Your inquiry has been sent.', error:'We could not send your inquiry. Please try again later.', setup:'Email delivery is not configured yet. Please contact the agency for contact details.', rate:'Too many attempts. Please wait a minute and try again.' },
-  ja: { name:'お名前をご入力ください。', email:'有効なメールアドレスをご入力ください。', message:'メッセージをご入力ください。', sending:'お問い合わせを送信しています…', success:'お問い合わせを送信しました。ありがとうございます。', error:'送信できませんでした。時間をおいて、もう一度お試しください。', setup:'メール送信の設定が完了していません。旅行会社の連絡先をご確認ください。', rate:'送信回数が上限に達しました。1分ほどお待ちください。' }
+  en: { name:'Please enter your name.', email:'Please enter a valid email address.', message:'Please enter a message.', sending:'Preparing your inquiry…', success:'Thank you. Your inquiry has been sent.', error:'Please write directly to info@topindiatours.com.', setup:'Opening your email app addressed to info@topindiatours.com…', rate:'Too many attempts. Please wait a minute and try again.' },
+  ja: { name:'お名前をご入力ください。', email:'有効なメールアドレスをご入力ください。', message:'メッセージをご入力ください。', sending:'お問い合わせ内容を準備しています…', success:'お問い合わせを送信しました。ありがとうございます。', error:'info@topindiatours.com 宛てに直接お送りください。', setup:'info@topindiatours.com 宛てのメール作成画面を開いています…', rate:'送信回数が上限に達しました。1分ほどお待ちください。' }
 };
 const menuButton = document.querySelector('[data-menu]');
 const closeMobileMenu = () => {
@@ -73,11 +73,11 @@ document.querySelectorAll('[data-currency]').forEach(select => {
   select.value=config.defaultCurrency||'INR';
   const language=document.documentElement.lang;
   const note=document.querySelector('[data-currency-note]');
-  if(note)note.textContent=config.inrToJpyRate&&config.rateUpdatedAt?(language==='ja'?`参考換算レート：1 INR = ${config.inrToJpyRate} JPY（更新日：${config.rateUpdatedAt}）`:`Indicative rate: 1 INR = ${config.inrToJpyRate} JPY (updated ${config.rateUpdatedAt})`):(language==='ja'?'料金と換算レートはお客様の確認待ちです。':'Package prices and the conversion rate are pending client approval.');
+  if(note)note.textContent=config.inrToJpyRate&&config.rateUpdatedAt?(language==='ja'?`参考換算レート：1 INR = ${config.inrToJpyRate} JPY（更新日：${config.rateUpdatedAt}）`:`Indicative rate: 1 INR = ${config.inrToJpyRate} JPY (updated ${config.rateUpdatedAt})`):(language==='ja'?'料金は日程・人数・宿泊クラスに応じてご案内します。':'Custom quotes are tailored to your travel dates, group size and hotel tier.');
   document.querySelectorAll('[data-amount-inr]').forEach(el=>{const inr=Number(el.dataset.amountInr);if(Number.isFinite(inr))el.textContent=new Intl.NumberFormat(language==='ja'?'ja-JP':'en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(inr);});
   select.addEventListener('change',()=>{
     const note=document.querySelector('[data-currency-note]'); const lang=document.documentElement.lang;
-    if(note) note.textContent=config.inrToJpyRate&&config.rateUpdatedAt?(lang==='ja'?`参考換算レート：1 INR = ${config.inrToJpyRate} JPY（更新日：${config.rateUpdatedAt}）`:`Indicative rate: 1 INR = ${config.inrToJpyRate} JPY (updated ${config.rateUpdatedAt})`):(lang==='ja'?'料金と換算レートはお客様の確認待ちです。':'Package prices and the conversion rate are pending client approval.');
+    if(note) note.textContent=config.inrToJpyRate&&config.rateUpdatedAt?(lang==='ja'?`参考換算レート：1 INR = ${config.inrToJpyRate} JPY（更新日：${config.rateUpdatedAt}）`:`Indicative rate: 1 INR = ${config.inrToJpyRate} JPY (updated ${config.rateUpdatedAt})`):(lang==='ja'?'料金は日程・人数・宿泊クラスに応じてご案内します。':'Custom quotes are tailored to your travel dates, group size and hotel tier.');
     document.querySelectorAll('[data-amount-inr]').forEach(el=>{const inr=Number(el.dataset.amountInr);if(!Number.isFinite(inr))return;const currency=select.value;const amount=currency==='JPY'&&Number.isFinite(Number(config.inrToJpyRate))?inr*Number(config.inrToJpyRate):inr;el.textContent=new Intl.NumberFormat(lang==='ja'?'ja-JP':'en-IN',{style:'currency',currency,maximumFractionDigits:0}).format(amount);});
   });
 });
@@ -126,8 +126,15 @@ document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener(
     return;
   }
   const status=form.querySelector('.form-status'),button=form.querySelector('button[type=submit]'); status.textContent=m.sending;button.disabled=true;
-  try{const response=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(!response.headers.get('content-type')?.includes('application/json')){status.textContent=m.setup;return;}const data=await response.json();if(response.ok&&data.ok){status.textContent=m.success;form.reset();}else status.textContent=data.error==='not_configured'?m.setup:data.error==='rate_limit'?m.rate:m.error;}
-  catch{status.textContent=m.error;} finally{button.disabled=false;}
+  const openMailFallback=()=>{
+    const values=Object.fromEntries(new FormData(form));
+    const subject=encodeURIComponent(lang==='ja'?`TOPINDIATOURS お問い合わせ (${values.name||''})`:`TOPINDIATOURS Inquiry (${values.name||''})`);
+    const body=encodeURIComponent(Object.entries(values).filter(([k,v])=>k!=='website'&&v).map(([k,v])=>`${k}: ${v}`).join('\n'));
+    status.textContent=m.setup;
+    window.location.href=`mailto:info@topindiatours.com?subject=${subject}&body=${body}`;
+  };
+  try{const response=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(!response.headers.get('content-type')?.includes('application/json')){openMailFallback();return;}const data=await response.json();if(response.ok&&data.ok){status.textContent=m.success;form.reset();}else status.textContent=data.error==='not_configured'?m.setup:data.error==='rate_limit'?m.rate:m.error;}
+  catch{openMailFallback();} finally{button.disabled=false;}
   function show(text){form.querySelector('.form-status').textContent=text;}
 }));
 

@@ -15,7 +15,7 @@ await mkdir(out, { recursive: true });
 await mkdir(path.join(out,'assets'),{recursive:true});
 await writeFile(path.join(out,'assets','site.css'),`${await readFile(path.join(root,'assets','site.css'),'utf8')}\n${await readFile(path.join(root,'assets','design-reference.css'),'utf8')}\n${await readFile(path.join(root,'assets','additions.css'),'utf8')}`);
 await writeFile(path.join(out, 'assets', 'site.js'), await readFile(path.join(root, 'src', 'site-client.js')));
-for (const assetName of ['iata-logo.png', 'incredible-india-logo.png']) {
+for (const assetName of ['iata-logo.png', 'incredible-india-logo.png', 'line-logo.png']) {
   await copyFile(path.join(root, 'assets', assetName), path.join(out, 'assets', assetName));
 }
 const settings=JSON.parse(await readFile(path.join(root,'config','site-settings.json'),'utf8'));

@@ -79,13 +79,14 @@ function form(locale, t, page, journey='') {
     <label>${esc(fields.language)}<select name="preferredLanguage"><option value="${locale}">${locale==='ja'?'日本語':'English'}</option><option value="${locale==='ja'?'en':'ja'}">${locale==='ja'?'English':'日本語'}</option></select></label>`;
   const assistantAddon=page==='details'?`<label class="assistant-addon"><input type="checkbox" name="assistantAddon" value="Requested"><span>${locale==='ja'?'日本語アシスタント希望':'Add a Japanese-language assistant'}</span></label>`:'';
   const submitLabel=page==='details'?(locale==='ja'?'今すぐ予約':'Book now'):fields.submit;
+  const lineButton=isCustom?`<a class="button button-line" href="https://line.me/ti/p/ES6K8Mdcek" target="_blank" rel="noopener noreferrer" data-line-inquiry>${esc(fields.lineSubmit)} <span aria-hidden="true">→</span></a>`:'';
   return `<form class="inquiry-form" ${isCustom||page==='details'?'data-whatsapp-inquiry':''} data-inquiry novalidate><div class="form-grid">
     <label>${esc(fields.name)} <i>${esc(fields.required)}</i><input name="name" autocomplete="name" required></label>
     <label>${esc(fields.email)} <i>${esc(fields.required)}</i><input name="email" type="email" autocomplete="email" required></label>
     ${common}${topic}${assistantAddon}
     <label class="span-all">${esc(fields.message)} <i>${esc(fields.required)}</i><textarea name="message" rows="3" required></textarea></label>
     <label class="form-trap" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
-  </div><input type="hidden" name="journey" value="${esc(journey)}"><input type="hidden" name="formType" value="${isCustom?'custom-trip':page==='details'?'tour-package':'contact'}"><button class="button button-dark" type="submit">${esc(submitLabel)} <span aria-hidden="true">→</span></button>${isCustom?`<p class="form-note">${esc(fields.whatsappNote)} <a href="https://wa.me/919953444582" target="_blank" rel="noopener noreferrer">+91 99534 44582</a></p>`:''}<p class="form-status" role="status" aria-live="polite"></p></form>`;
+  </div><input type="hidden" name="journey" value="${esc(journey)}"><input type="hidden" name="formType" value="${isCustom?'custom-trip':page==='details'?'tour-package':'contact'}"><div class="form-actions"><button class="button button-dark" type="submit">${esc(submitLabel)} <span aria-hidden="true">→</span></button>${lineButton}</div>${isCustom?`<p class="form-note">${esc(fields.whatsappNote)} <a href="https://wa.me/919953444582" target="_blank" rel="noopener noreferrer">+91 99534 44582</a></p>`:''}<p class="form-status" role="status" aria-live="polite"></p></form>`;
 }
 
 function renderReferencePackageIndex(locale,t,p) {

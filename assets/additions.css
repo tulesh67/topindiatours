@@ -236,4 +236,8 @@
   .footer-social-partners{gap:18px 22px}
   .footer-partner-logo{height:44px}
 }
+.inquiry-form .form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.inquiry-form .form-actions .button{margin-top:0}
+.button-line{background:#06c755;color:#fff;border:1px solid #06c755}
+.button-line:hover,.button-line:focus-visible{background:#05b04b;border-color:#05b04b;color:#fff}
 

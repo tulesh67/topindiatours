@@ -58,6 +58,9 @@ for(const locale of locales){
     if(key==='custom'||key==='contact'||key==='details'){
       for(const field of ['name','email','travelDates','travellers','destinations','budget','interests','requirements','preferredLanguage','message','website','formType'])assert.ok(html.includes(`name="${field}"`),`${locale} ${key} form includes ${field}`);
     }
+    if(key==='custom'){
+      assert.ok(html.includes('data-line-inquiry')&&html.includes('https://line.me/ti/p/ES6K8Mdcek'),`${locale} custom form includes Continue in LINE button`);
+    }
   }
   for(const [slug] of catalog[locale].destinations){const html=renderDestination(locale,slug);inspect(html,locale);assert.ok(html.includes('class="cinema-hero'),`${locale} ${slug} uses the reference theme`);assert.equal(html.split('class="destination-highlight-photo"').length-1,3,`${locale} ${slug} has an image in each of three highlights`);assert.equal(html.split('class="destination-highlight-copy"').length-1,3,`${locale} ${slug} has three readable highlight cards`);}
   for(const [slug] of catalog[locale].destinations){if(['agra','varanasi'].includes(slug)){const html=renderDestination(locale,slug);assert.equal(html.split('destination-detail-photo').length-1,3,`${locale} ${slug} has three related gallery images`);}}

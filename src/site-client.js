@@ -111,6 +111,19 @@ document.querySelectorAll('[data-package-filter]').forEach(button=>button.addEve
   const filter=button.dataset.packageFilter;
   document.querySelectorAll('[data-package]').forEach(card=>{const text=card.dataset.package.toLowerCase();card.hidden=filter==='all'||(filter==='duration'?/day|日間|pending|確認中/.test(text):filter==='interest'?/heritage|culture|nature|food|buddhist|歴史|文化|自然|食|仏教/i.test(text):/india|インド/.test(text));});
 }));
+document.querySelectorAll('[data-line-inquiry]').forEach(link=>link.addEventListener('click',()=>{
+  const form=link.closest('form');
+  if(!form)return;
+  const lang=document.documentElement.lang==='ja'?'ja':'en';
+  const labels=lang==='ja'?{journey:'ご希望のツアー',name:'お名前',email:'メール',travelDates:'旅行日程',travellers:'旅行人数',destinations:'希望する旅先',budget:'予算',interests:'興味',requirements:'特別なご希望',preferredLanguage:'希望言語',message:'メッセージ'}:{journey:'Selected journey',name:'Name',email:'Email',travelDates:'Travel dates',travellers:'Travellers',destinations:'Preferred destinations',budget:'Budget',interests:'Interests',requirements:'Special requirements',preferredLanguage:'Preferred language',message:'Message'};
+  const values=Object.fromEntries(new FormData(form));
+  const filled=Object.entries(labels).filter(([key])=>String(values[key]||'').trim()).map(([key,label])=>`${label}: ${values[key]}`).join('\n');
+  if(filled&&navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(filled).catch(()=>{});
+    const status=form.querySelector('.form-status');
+    if(status)status.textContent=lang==='ja'?'入力内容をコピーしました。LINEが開いたら貼り付けて送信してください。':'Trip details copied — paste them in LINE to send.';
+  }
+}));
 document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener('submit',async event=>{
   event.preventDefault(); const lang=document.documentElement.lang==='ja'?'ja':'en'; const m=messages[lang];
   const name=form.elements.namedItem('name'),email=form.elements.namedItem('email'),message=form.elements.namedItem('message');

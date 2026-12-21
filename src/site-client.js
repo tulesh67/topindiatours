@@ -124,8 +124,18 @@ document.querySelectorAll('[data-line-inquiry]').forEach(link=>link.addEventList
     if(status)status.textContent=lang==='ja'?'入力内容をコピーしました。LINEが開いたら貼り付けて送信してください。':'Trip details copied — paste them in LINE to send.';
   }
 }));
+document.querySelectorAll('[data-contact-channel]').forEach(link=>link.addEventListener('click',()=>{
+  const form=link.closest('form');
+  if(!form)return;
+  const values=Object.fromEntries(new FormData(form));
+  const body=Object.entries(values).filter(([key,value])=>key!=='website'&&String(value).trim()).map(([key,value])=>`${key}: ${value}`).join('\n');
+  if(link.dataset.contactChannel==='whatsapp')link.href='https://wa.me/919953444582'+(body?'?text='+encodeURIComponent(body):'');
+  else link.href='mailto:info@topindiatours.com?subject='+encodeURIComponent('TOPINDIATOURS Inquiry')+'&body='+encodeURIComponent(body);
+}));
 document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener('submit',async event=>{
-  event.preventDefault(); const lang=document.documentElement.lang==='ja'?'ja':'en'; const m=messages[lang];
+  event.preventDefault();
+  if(form.hasAttribute('data-contact-form'))return;
+  const lang=document.documentElement.lang==='ja'?'ja':'en'; const m=messages[lang];
   const name=form.elements.namedItem('name'),email=form.elements.namedItem('email'),message=form.elements.namedItem('message');
   for(const field of [name,email,message])field.removeAttribute('aria-invalid');
   if(!name.value.trim()){name.setAttribute('aria-invalid','true');name.focus();return show(m.name);}

@@ -81,7 +81,7 @@ function siteHeader(locale,t,key,alternate) {
 
 const whatsappIcon = `<svg class="contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#25d366"/><path d="M8 24l1.3-4.4a9.7 9.7 0 1 1 3.7 3.2L8 24Z" fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.2 11.1c.4-.4.9-.3 1.2.2l1.1 2c.2.4.1.8-.3 1.2l-.6.6c.8 1.6 2 2.8 3.7 3.5l.7-.9c.3-.4.7-.5 1.1-.3l2 1c.5.2.6.7.3 1.2-.6 1.2-1.7 1.6-3 1.2-4-1.1-7.3-4.2-8.3-7.5-.3-.9.8-1.9 2.1-2.2Z" fill="white"/></svg>`;
 function packagePriceActions(locale) {
-  return `<a class="package-price-link" href="${link(locale,routes.contact)}">${locale==='ja'?'料金を確認する':'Check price'}</a>`;
+  return `<a class="package-price-link" href="${link(locale,routes.contact)}#contact-inquiry">${locale==='ja'?'料金を確認する':'Check price'}</a>`;
 }
 
 const emailIcon = `<svg class="contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#31564b"/><rect x="6" y="9" width="20" height="14" rx="2" fill="none" stroke="white" stroke-width="1.8"/><path d="m7 11 9 7 9-7" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>`;

@@ -117,6 +117,11 @@ function inquiryText(form){
   const values=Object.fromEntries(new FormData(form));
   return Object.entries(labels).filter(([key])=>String(values[key]||'').trim()).map(([key,label])=>`${label}: ${values[key]}`).join('\n');
 }
+function packageInquiryText(form){
+  const ja=document.documentElement.lang==='ja';
+  const pageUrl=new URL(window.location.href);pageUrl.hash='';pageUrl.search='';
+  return [ja?'このツアーの料金と空き状況を教えてください。':'Please share pricing and availability for this package.',inquiryText(form),pageUrl.href].filter(Boolean).join('\n');
+}
 function validateInquiry(form){
   const lang=document.documentElement.lang==='ja'?'ja':'en'; const m=messages[lang];
   const status=form.querySelector('.form-status');
@@ -157,6 +162,11 @@ document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach
     return;
   }
   if(link.tagName==='BUTTON'){
+    if(form.hasAttribute('data-package-inquiry')){
+      const body=packageInquiryText(form);
+      window.location.href='https://line.me/R/share?text='+encodeURIComponent(body);
+      return;
+    }
     const result=validateInquiry(form);
     if(!result)return;
     const targetUrl=link.dataset.lineUrl||'https://line.me/ti/p/ES6K8Mdcek';
@@ -187,6 +197,12 @@ document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach
 document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener('submit',async event=>{
   event.preventDefault();
   if(form.hasAttribute('data-contact-form'))return;
+  if(form.hasAttribute('data-package-inquiry')){
+    const body=packageInquiryText(form);
+    copyInquiry(form,body,'whatsapp');
+    window.location.href='https://wa.me/919953444582?text='+encodeURIComponent(body);
+    return;
+  }
   const result=validateInquiry(form);
   if(!result)return;
   const { lang, m, status, messageText }=result;

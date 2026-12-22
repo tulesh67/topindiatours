@@ -9,6 +9,26 @@ import { env } from 'node:process';
 const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rootPath = path => `${env.SITE_BASE_PATH || ''}${path}`;
 const link = (locale, route) => rootPath(`/${locale}/${route ? route + '/' : ''}`);
+function packageDuration(duration,locale) {
+  const original=duration?.[locale]||'';
+  const source=duration?.en||'';
+  const daysMatch=source.match(/^(\d+)\s*days?\b/i);
+  const compact=source.match(/^(\d+)N\s*\/\s*(\d+)D\b/i);
+  const nightsRange=source.match(/^(\d+)\s*[–-]\s*(\d+)\s*nights?\b/i);
+  const format=(days,nights)=>locale==='ja'?`${days}日間・${nights}泊`:`${days} ${days===1?'day':'days'} / ${nights} ${nights===1?'night':'nights'}`;
+  if(daysMatch||compact){
+    const days=Number(daysMatch?daysMatch[1]:compact[2]);
+    if(days<1)return original;
+    const label=format(days,days-1);
+    if(/\(as titled\)/i.test(source))return label+(locale==='ja'?'（掲載タイトルの表記）':' (as titled)');
+    return label;
+  }
+  if(nightsRange){
+    const min=Number(nightsRange[1]),max=Number(nightsRange[2]);
+    return locale==='ja'?`${min+1}〜${max+1}日間・${min}〜${max}泊（4コース）`:`${min+1}–${max+1} days / ${min}–${max} nights (four course options)`;
+  }
+  return original;
+}
 const approval = () => '';
 const photoCredit = (media,t) => media.credit ? `<small class="photo-credit">${esc(t.destinations.photoCredit)}: <a href="${esc(media.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.credit)}</a> · <a href="${esc(media.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.license)}</a></small>` : '';
 const card = (title, body, href, label) => `<article class="card"><span class="card-mark" aria-hidden="true"></span><h3>${esc(title)}</h3><p>${esc(body)}</p>${href ? `<a class="text-link" href="${href}">${esc(label)} <span aria-hidden="true">↗</span></a>`:''}</article>`;
@@ -102,7 +122,7 @@ function renderReferencePackageIndex(locale,t,p) {
     const href=rootPath(`/${locale}/${routes.packages}/${row.slug}/`);
     const media=referencePackageMedia(row);
     const price=row.prices[0]||p.noPrice;
-    return `<article class="reference-package-card" data-ref-card data-duration="${row.durationClass}" data-interest="${esc(row.category)}" data-region="${esc(row.region)}"><a class="reference-package-title" href="${href}">${media?`<img src="${media.src}" alt="${esc(media.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async">`:row.slug==='agastya-online-appraisal'?`<div class="package-service-art" role="img" aria-label="${esc(p.onlineServiceArt)}"><span aria-hidden="true">◌</span></div>`:''}<div><span>${esc(categories[row.category]||p.otherServices)} · ${esc(regions[row.region]||p.allRegions)}</span><h2>${esc(row.title[locale])}</h2><p>${esc(row.duration[locale])}</p><p class="reference-price">${esc(price)}</p><b>${esc(p.details)} ↗</b></div></a>${media?photoCredit(media,t):''}${paymentPending(p.payWithRazorpay,p.paymentSetupPending)}</article>`;
+    return `<article class="reference-package-card" data-ref-card data-duration="${row.durationClass}" data-interest="${esc(row.category)}" data-region="${esc(row.region)}"><a class="reference-package-title" href="${href}">${media?`<img src="${media.src}" alt="${esc(media.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async">`:row.slug==='agastya-online-appraisal'?`<div class="package-service-art" role="img" aria-label="${esc(p.onlineServiceArt)}"><span aria-hidden="true">◌</span></div>`:''}<div><span>${esc(categories[row.category]||p.otherServices)} · ${esc(regions[row.region]||p.allRegions)}</span><h2>${esc(row.title[locale])}</h2><p>${esc(packageDuration(row.duration,locale))}</p><p class="reference-price">${esc(price)}</p><b>${esc(p.details)} ↗</b></div></a>${media?photoCredit(media,t):''}${paymentPending(p.payWithRazorpay,p.paymentSetupPending)}</article>`;
   }).join('');
   return `<section class="section reference-catalog"><div class="reference-catalog-heading"><p class="reference-disclosure">${esc(p.text)}</p><p class="small-note">${esc(p.checked)}</p></div>${filters}<p class="reference-results" role="status" aria-live="polite" data-ref-results>${referencePackageRows.length} ${esc(p.results)}</p><div class="reference-package-grid">${cards}</div></section>`;
 }
@@ -117,7 +137,7 @@ export function renderReferencePackage(locale,slug) {
   const note=row.note?`<p class="small-note">${esc(row.note)}</p>`:'';
   const alternate=`/${prev}/${routes.packages}/${slug}/`;
   const image=media?`<figure class="reference-package-hero"><img src="${media.src}" alt="${esc(media.alt[locale])}" width="1400" height="850" fetchpriority="high" decoding="async"><figcaption>${esc(media.alt[locale])}</figcaption>${photoCredit(media,t)}</figure>`:row.slug==='agastya-online-appraisal'?`<figure class="reference-package-hero package-service-art" role="img" aria-label="${esc(p.onlineServiceArt)}"><span aria-hidden="true">◌</span><figcaption>${esc(p.onlineServiceArt)}</figcaption></figure>`:'';
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | TOPINDIATOURS</title><meta name="description" content="${esc(desc)}"><meta property="og:type" content="article"><meta property="og:title" content="${esc(title)} | TOPINDIATOURS"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(url)}"><link rel="canonical" href="${abs(url)}"><link rel="alternate" hreflang="ja" href="${abs(`/ja/${routes.packages}/${slug}/`)}"><link rel="alternate" hreflang="en" href="${abs(`/en/${routes.packages}/${slug}/`)}"><link rel="alternate" hreflang="x-default" href="${abs(`/ja/${routes.packages}/${slug}/`)}"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head><body><a class="skip-link" href="#main">${esc(locale==='ja'?'本文へ移動':'Skip to content')}</a>${siteHeader(locale,t,'packages',alternate)}<main id="main">${cinematicHero(locale,'packages',t,{title,lead:row.duration[locale],note:''})}<section class="section reference-package-detail">${image}<div class="reference-detail-columns"><article><h2>${esc(p.duration)}</h2><p>${esc(row.duration[locale])}</p></article><article><h2>${esc(p.region)}</h2><p>${esc(packageRegions[locale][row.region]||p.allRegions)}</p></article><article class="reference-price-panel"><h2>${esc(p.price)}</h2>${priceList}<p>${esc(p.priceNote)}</p>${paymentPending(p.payWithRazorpay,p.paymentSetupPending)}</article></div>${note}<section class="reference-source"><h2>${esc(p.source)}</h2><p>${esc(p.sourceDetails)}</p></section><nav class="destination-detail-actions"><a class="button button-outline" href="${link(locale,routes.packages)}">${esc(t.cta.back)}</a><a class="button button-dark" href="${link(locale,routes.custom)}">${esc(t.cta.plan)} →</a></nav></section></main>${siteFooter(locale,t,'packages')}<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'TouristTrip','name':title,'description':desc,'url':abs(url),'inLanguage':locale})}</script></body></html>`;
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | TOPINDIATOURS</title><meta name="description" content="${esc(desc)}"><meta property="og:type" content="article"><meta property="og:title" content="${esc(title)} | TOPINDIATOURS"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(url)}"><link rel="canonical" href="${abs(url)}"><link rel="alternate" hreflang="ja" href="${abs(`/ja/${routes.packages}/${slug}/`)}"><link rel="alternate" hreflang="en" href="${abs(`/en/${routes.packages}/${slug}/`)}"><link rel="alternate" hreflang="x-default" href="${abs(`/ja/${routes.packages}/${slug}/`)}"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head><body><a class="skip-link" href="#main">${esc(locale==='ja'?'本文へ移動':'Skip to content')}</a>${siteHeader(locale,t,'packages',alternate)}<main id="main">${cinematicHero(locale,'packages',t,{title,lead:packageDuration(row.duration,locale),note:''})}<section class="section reference-package-detail">${image}<div class="reference-detail-columns"><article><h2>${esc(p.duration)}</h2><p>${esc(packageDuration(row.duration,locale))}</p></article><article><h2>${esc(p.region)}</h2><p>${esc(packageRegions[locale][row.region]||p.allRegions)}</p></article><article class="reference-price-panel"><h2>${esc(p.price)}</h2>${priceList}<p>${esc(p.priceNote)}</p>${paymentPending(p.payWithRazorpay,p.paymentSetupPending)}</article></div>${note}<section class="reference-source"><h2>${esc(p.source)}</h2><p>${esc(p.sourceDetails)}</p></section><nav class="destination-detail-actions"><a class="button button-outline" href="${link(locale,routes.packages)}">${esc(t.cta.back)}</a><a class="button button-dark" href="${link(locale,routes.custom)}">${esc(t.cta.plan)} →</a></nav></section></main>${siteFooter(locale,t,'packages')}<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'TouristTrip','name':title,'description':desc,'url':abs(url),'inLanguage':locale})}</script></body></html>`;
 }
 
 const excerpt = (txt='', max=165) => txt.length > max ? `${txt.slice(0, max).trimEnd()}…` : txt;
@@ -166,8 +186,8 @@ function renderHomeSectionsAfterIntro(locale, t, p) {
     const photo = media.gallery?.[0] || media;
     const href = rootPath(`/${locale}/${routes.destinations}/packages/${pkg.slug}/`);
     const daysCount = pkg.itinerary[locale].length;
-    const metaTag = `${pkg.duration[locale]} · ${isJa ? `${daysCount}日間の詳細日程` : `${daysCount}-day itinerary`}`;
-    return `<article class="home-pkg-card"><a class="home-pkg-media" href="${href}"><img src="${photo.src}" alt="${esc(photo.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><span class="home-pkg-badge">${esc(pkg.duration[locale])}</span></a>${photoCredit(photo, t)}<div class="home-pkg-body"><span class="home-pkg-meta">${esc(metaTag)}</span><h3><a href="${href}">${esc(pkg.title[locale])}</a></h3><p class="home-pkg-route">${esc(pkg.route[locale])}</p><p class="home-pkg-desc">${esc(excerpt(pkg.overview[locale][0] || pkg.route[locale], 115))}</p><a class="text-link" href="${href}">${esc(isJa ? '日程・詳細を見る' : 'View itinerary')} →</a></div></article>`;
+    const metaTag = `${packageDuration(pkg.duration,locale)} · ${isJa ? `${daysCount}日間の詳細日程` : `${daysCount}-day itinerary`}`;
+    return `<article class="home-pkg-card"><a class="home-pkg-media" href="${href}"><img src="${photo.src}" alt="${esc(photo.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><span class="home-pkg-badge">${esc(packageDuration(pkg.duration,locale))}</span></a>${photoCredit(photo, t)}<div class="home-pkg-body"><span class="home-pkg-meta">${esc(metaTag)}</span><h3><a href="${href}">${esc(pkg.title[locale])}</a></h3><p class="home-pkg-route">${esc(pkg.route[locale])}</p><p class="home-pkg-desc">${esc(excerpt(pkg.overview[locale][0] || pkg.route[locale], 115))}</p><a class="text-link" href="${href}">${esc(isJa ? '日程・詳細を見る' : 'View itinerary')} →</a></div></article>`;
   }).join('');
 
   const gpCards = grandparentGroups.map((gp, idx) => {
@@ -368,7 +388,7 @@ export function renderDestinationCategory(locale, slug) {
         const metaLine = locale === 'ja'
           ? `詳細日程 ${pkg.itinerary[locale].length}日間 · 含まれるもの ${pkg.includes[locale].length}項目 · 含まれないもの ${pkg.doesNotInclude[locale].length}項目`
           : `${pkg.itinerary[locale].length}-day itinerary · ${pkg.includes[locale].length} includes · ${pkg.doesNotInclude[locale].length} excludes`;
-        return `<article class="reference-package-card"><a class="reference-package-title" href="${pHref}"><img src="${pPhoto.src}" alt="${esc(pPhoto.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><div><span>${esc(pkg.duration[locale])} · ${esc(gpLabel)}</span><h2>${esc(pkg.title[locale])}</h2><p>${esc(pkg.route[locale])}</p><p>${esc(ov)}</p><p class="reference-price">${esc(metaLine)}</p><b>${esc(viewLabel)} ↗</b></div></a>${photoCredit(pPhoto, t)}</article>`;
+        return `<article class="reference-package-card"><a class="reference-package-title" href="${pHref}"><img src="${pPhoto.src}" alt="${esc(pPhoto.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><div><span>${esc(packageDuration(pkg.duration,locale))} · ${esc(gpLabel)}</span><h2>${esc(pkg.title[locale])}</h2><p>${esc(pkg.route[locale])}</p><p>${esc(ov)}</p><p class="reference-price">${esc(metaLine)}</p><b>${esc(viewLabel)} ↗</b></div></a>${photoCredit(pPhoto, t)}</article>`;
       }).join('')}</div>`
     : `<article class="reference-source"><h2>${esc(emptyHeading)}</h2><p>${esc(emptyBody)}</p><a class="button button-dark" href="${link(locale, routes.custom)}">${esc(t.cta.plan)} →</a></article>`;
   const other = `/${locale === 'ja' ? 'en' : 'ja'}/${routes.destinations}/${slug}/`;
@@ -387,7 +407,7 @@ export function renderDestinationPackage(locale, slug) {
   const mainPhoto = media.gallery?.[0] || media;
   const title = pkg.title[locale];
   const routeText = pkg.route[locale];
-  const durationText = pkg.duration[locale];
+  const durationText = packageDuration(pkg.duration,locale);
   const priceText = pkg.price[locale];
   const overviewHtml = pkg.overview[locale].map(para => `<p>${esc(para)}</p>`).join('');
   const parentLinks = pkg.parents.map(ps => {

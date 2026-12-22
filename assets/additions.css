@@ -289,3 +289,7 @@
 .reference-package-title .package-price-options img{width:32px;height:32px;aspect-ratio:1;object-fit:contain}
 .reference-package-title .package-price-options span{font-size:12px;text-transform:none;letter-spacing:normal;color:var(--ink)}
 .package-card-image{display:block;line-height:0}
+
+.package-price-jump{display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.package-price-jump:hover,.package-price-jump:focus-visible{text-decoration:underline;filter:brightness(.95)}
+#package-inquiry{scroll-margin-top:24px}

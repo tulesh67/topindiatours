@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPage, renderDestination, renderDestinationCategory, renderDestinationPackage, renderPackage, renderReferencePackage, renderArticle, routes } from '../src/site.js';
+import { renderPage, renderLuxuryTrains, renderDestination, renderDestinationCategory, renderDestinationPackage, renderPackage, renderReferencePackage, renderArticle, routes } from '../src/site.js';
 import { locales } from '../src/content.js';
 import { catalog } from '../src/catalog.js';
 import { referencePackageRows } from '../src/reference-packages.js';
@@ -23,6 +23,9 @@ const origin=env.SITE_URL?.replace(/\/$/,'');
 const basePath=(env.SITE_BASE_PATH||'').replace(/\/$/,'');
 const withBasePath=html=>basePath?html.replace(origin?new RegExp(`${origin.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?=/(?:ja|en)/)`,'g'):/\b__never_match__\b/g,`${origin||''}${basePath}`).replace(/\b(href|src)="\/(?!\/|topindiatours\/)/g,`$1="${basePath}/`):html;
 for (const locale of locales) {
+  const luxuryFolder=path.join(out,locale,routes.destinations,'luxury-trains');
+  await mkdir(luxuryFolder,{recursive:true});
+  await writeFile(path.join(luxuryFolder,'index.html'),withBasePath(renderLuxuryTrains(locale)),'utf8');
   for (const key of Object.keys(routes)) {
     const folder = path.join(out, locale, routes[key]);
     await mkdir(folder, { recursive: true });
@@ -61,7 +64,7 @@ await writeFile(path.join(out,'packages','index.html'),`<!doctype html><html lan
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin||'https://[APPROVED-DOMAIN]'}${basePath}/sitemap.xml\n`);
 {
   const sitemapOrigin=(origin||'https://[APPROVED-DOMAIN]')+basePath;
-  const routesForLocale=locale=>[...Object.values(routes).map(slug=>`${locale}/${slug?slug+'/':''}`),...catalog[locale].destinations.map(([slug])=>`${locale}/${routes.destinations}/${slug}/`),...destinationCategories.map(cat=>`${locale}/${routes.destinations}/${cat.slug}/`),...Object.keys(destinationPackages).map(slug=>`${locale}/${routes.destinations}/packages/${slug}/`),...catalog[locale].packages.map(([slug])=>`${locale}/${routes.tours}/${slug}/`),...referencePackageRows.map(({slug})=>`${locale}/${routes.packages}/${slug}/`),...catalog[locale].articles.map(([slug])=>`${locale}/${routes.guide}/${slug}/`)];
+  const routesForLocale=locale=>[`${locale}/${routes.destinations}/luxury-trains/`,...Object.values(routes).map(slug=>`${locale}/${slug?slug+'/':''}`),...catalog[locale].destinations.map(([slug])=>`${locale}/${routes.destinations}/${slug}/`),...destinationCategories.map(cat=>`${locale}/${routes.destinations}/${cat.slug}/`),...Object.keys(destinationPackages).map(slug=>`${locale}/${routes.destinations}/packages/${slug}/`),...catalog[locale].packages.map(([slug])=>`${locale}/${routes.tours}/${slug}/`),...referencePackageRows.map(({slug})=>`${locale}/${routes.packages}/${slug}/`),...catalog[locale].articles.map(([slug])=>`${locale}/${routes.guide}/${slug}/`)];
   const ja=routesForLocale('ja'), en=routesForLocale('en');
   const urls=ja.map((url,i)=>`<url><loc>${sitemapOrigin}/${url}</loc><xhtml:link rel="alternate" hreflang="ja" href="${sitemapOrigin}/${url}"/><xhtml:link rel="alternate" hreflang="en" href="${sitemapOrigin}/${en[i]}"/><xhtml:link rel="alternate" hreflang="x-default" href="${sitemapOrigin}/${url}"/></url>`).join('');
   await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`);

@@ -111,6 +111,44 @@ document.querySelectorAll('[data-package-filter]').forEach(button=>button.addEve
   const filter=button.dataset.packageFilter;
   document.querySelectorAll('[data-package]').forEach(card=>{const text=card.dataset.package.toLowerCase();card.hidden=filter==='all'||(filter==='duration'?/day|日間|pending|確認中/.test(text):filter==='interest'?/heritage|culture|nature|food|buddhist|歴史|文化|自然|食|仏教/i.test(text):/india|インド/.test(text));});
 }));
+const packageStorageKey='topindia:selected-package';
+document.querySelectorAll('[data-select-package]').forEach(link=>link.addEventListener('click',event=>{
+  const selection=link.dataset.selectPackage;
+  try{sessionStorage.setItem(packageStorageKey,selection);}
+  catch{
+    event.preventDefault();
+    const target=new URL(link.href);target.searchParams.set('selection',selection);
+    window.location.href=target.href;
+  }
+}));
+const contactInquiry=document.querySelector('[data-contact-form]');
+if(contactInquiry){
+  const url=new URL(window.location.href);
+  if(url.searchParams.get('package')==='1'){
+    let raw=url.searchParams.get('selection');
+    if(!raw){try{raw=sessionStorage.getItem(packageStorageKey);}catch{}}
+    let selected;
+    try{selected=raw?JSON.parse(raw):null;}catch{}
+    if(selected?.title&&selected?.href){
+      const ja=document.documentElement.lang==='ja';
+      const packageUrl=new URL(selected.href,window.location.origin).href;
+      contactInquiry.elements.namedItem('journey').value=[selected.title,selected.duration,selected.route,packageUrl].filter(Boolean).join(' · ');
+      contactInquiry.setAttribute('data-package-selected','');
+      const note=document.createElement('div');note.className='selected-package-note';
+      const label=document.createElement('p');label.textContent=(ja?'選択したツアー：':'Selected package: ')+[selected.title,selected.duration].filter(Boolean).join(' · ');
+      const hint=document.createElement('small');hint.textContent=ja?'アプリでの相談にこのツアーの情報が含まれます。':'Your app enquiry will include this package.';
+      const clear=document.createElement('button');clear.type='button';clear.className='text-link';clear.textContent=ja?'選択を解除':'Clear selection';
+      clear.addEventListener('click',()=>{
+        contactInquiry.elements.namedItem('journey').value='';
+        contactInquiry.removeAttribute('data-package-selected');note.remove();
+        try{sessionStorage.removeItem(packageStorageKey);}catch{}
+        url.searchParams.delete('package');url.searchParams.delete('selection');
+        history.replaceState(null,'',url.href);
+      });
+      note.append(label,hint,clear);contactInquiry.prepend(note);
+    }
+  }
+}
 function inquiryText(form){
   const ja=document.documentElement.lang==='ja';
   const labels=ja?{journey:'ご希望のツアー',assistantAddon:'日本語アシスタント',name:'お名前',email:'メール',travelDates:'旅行日程',travellers:'旅行人数',destinations:'希望する旅先',budget:'予算',interests:'興味',requirements:'特別なご希望',preferredLanguage:'希望言語',topic:'お問い合わせ内容',message:'メッセージ'}:{journey:'Package',assistantAddon:'Japanese-language assistant',name:'Name',email:'Email',travelDates:'Travel dates',travellers:'Travellers',destinations:'Preferred destinations',budget:'Budget',interests:'Interests',requirements:'Special requirements',preferredLanguage:'Preferred language',topic:'Topic',message:'Message'};
@@ -178,7 +216,7 @@ document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach
   const channel=link.hasAttribute('data-line-inquiry')?'line':link.dataset.contactChannel;
   const contactForm=form.hasAttribute('data-contact-form');
   if(contactForm){
-    const entered=[...new FormData(form)].some(([key,value])=>!['preferredLanguage','website','formType','journey'].includes(key)&&String(value).trim());
+    const entered=form.hasAttribute('data-package-selected')||[...new FormData(form)].some(([key,value])=>!['preferredLanguage','website','formType','journey'].includes(key)&&String(value).trim());
     if(!entered){
       if(channel==='whatsapp')link.href='https://wa.me/919953444582';
       if(channel==='email')link.href='mailto:info@topindiatours.com';
@@ -189,7 +227,13 @@ document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach
     event.preventDefault();
     return;
   }
-  const body=inquiryText(form);
+  const selected=form.hasAttribute('data-package-selected');
+  const ja=document.documentElement.lang==='ja';
+  const body=selected?[ja?'このツアーの料金と空き状況を教えてください。':'Please share pricing and availability for this package.',inquiryText(form)].join('\n'):inquiryText(form);
+  if(channel==='line'&&selected){
+    link.href='https://line.me/R/share?text='+encodeURIComponent(body);
+    return;
+  }
   copyInquiry(form,body,channel);
   if(channel==='whatsapp')link.href='https://wa.me/919953444582'+(body?'?text='+encodeURIComponent(body):'');
   if(channel==='email')link.href='mailto:info@topindiatours.com?subject='+encodeURIComponent('TOPINDIATOURS Inquiry')+'&body='+encodeURIComponent(body);

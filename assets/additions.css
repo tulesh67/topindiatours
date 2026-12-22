@@ -279,18 +279,13 @@
 .package-price-options small{flex-basis:100%;color:var(--muted);font-size:11px;line-height:1.4}
 .home-pkg-body .package-price-actions{margin:12px 0 0 auto}
 
-/* Place the price links at the top right of each package card. */
-.reference-package-card,.home-pkg-card{position:relative}
-.reference-package-card .package-price-actions,.home-pkg-card .package-price-actions{
-  position:absolute;
-  top:12px;
-  right:12px;
-  margin:0;
-}
-.package-price-actions summary{
-  display:block;
-  padding:6px 10px;
-  background:var(--white);
-  color:var(--ink);
-}
+
+/* Align Check price with the duration and region below the image. */
+.package-card-meta{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;width:100%}
+.package-card-meta>span{flex:1;min-width:0}
+.package-card-meta .package-price-actions{position:relative;margin:0 0 0 auto;flex-shrink:0}
+.package-price-actions summary{white-space:nowrap;background:transparent;padding:0;color:var(--green)}
 .package-price-options{top:100%;bottom:auto}
+.reference-package-title .package-price-options img{width:32px;height:32px;aspect-ratio:1;object-fit:contain}
+.reference-package-title .package-price-options span{font-size:12px;text-transform:none;letter-spacing:normal;color:var(--ink)}
+.package-card-image{display:block;line-height:0}

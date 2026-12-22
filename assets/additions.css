@@ -278,3 +278,19 @@
 .package-price-options img,.package-price-options .contact-icon{display:block;width:32px;height:32px;flex-shrink:0}
 .package-price-options small{flex-basis:100%;color:var(--muted);font-size:11px;line-height:1.4}
 .home-pkg-body .package-price-actions{margin:12px 0 0 auto}
+
+/* Place the price links at the top right of each package card. */
+.reference-package-card,.home-pkg-card{position:relative}
+.reference-package-card .package-price-actions,.home-pkg-card .package-price-actions{
+  position:absolute;
+  top:12px;
+  right:12px;
+  margin:0;
+}
+.package-price-actions summary{
+  display:block;
+  padding:6px 10px;
+  background:var(--white);
+  color:var(--ink);
+}
+.package-price-options{top:100%;bottom:auto}

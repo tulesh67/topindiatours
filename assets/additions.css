@@ -264,3 +264,17 @@
   margin-top: 0;
   white-space: nowrap;
 }
+
+/* Package price links */
+.reference-package-card{display:flex;flex-direction:column}
+.reference-package-title{height:auto;flex:1}
+.package-price-actions{position:relative;align-self:flex-end;margin:0 22px 18px;z-index:1}
+.package-price-actions[open]{z-index:5}
+.package-price-actions summary{list-style:none;cursor:pointer;color:var(--green);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.package-price-actions summary::-webkit-details-marker{display:none}
+.package-price-options{position:absolute;right:0;bottom:100%;display:flex;flex-wrap:wrap;gap:10px 14px;width:200px;padding:14px;background:var(--white);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.package-price-options a{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink)}
+.package-price-options a:hover span,.package-price-options a:focus-visible span{text-decoration:underline}
+.package-price-options img,.package-price-options .contact-icon{display:block;width:32px;height:32px;flex-shrink:0}
+.package-price-options small{flex-basis:100%;color:var(--muted);font-size:11px;line-height:1.4}
+.home-pkg-body .package-price-actions{margin:12px 0 0 auto}

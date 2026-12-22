@@ -80,6 +80,14 @@ function siteHeader(locale,t,key,alternate) {
 }
 
 const whatsappIcon = `<svg class="contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#25d366"/><path d="M8 24l1.3-4.4a9.7 9.7 0 1 1 3.7 3.2L8 24Z" fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.2 11.1c.4-.4.9-.3 1.2.2l1.1 2c.2.4.1.8-.3 1.2l-.6.6c.8 1.6 2 2.8 3.7 3.5l.7-.9c.3-.4.7-.5 1.1-.3l2 1c.5.2.6.7.3 1.2-.6 1.2-1.7 1.6-3 1.2-4-1.1-7.3-4.2-8.3-7.5-.3-.9.8-1.9 2.1-2.2Z" fill="white"/></svg>`;
+function packagePriceActions(locale,title,duration,route,href) {
+  const ja=locale==='ja';
+  const url=new URL(href,env.SITE_URL||'https://tulesh67.github.io').href;
+  const message=[ja?'料金を確認したいです。':'Please share the price for this package.',title,duration,route,url].filter(Boolean).join('\n');
+  const whatsapp='https://wa.me/919953444582?text='+encodeURIComponent(message);
+  return `<details class="package-price-actions"><summary>${ja?'料金を確認':'Check price'}</summary><div class="package-price-options"><a href="${esc(whatsapp)}" target="_blank" rel="noopener noreferrer">${whatsappIcon}<span>WhatsApp</span></a><a href="https://line.me/ti/p/ES6K8Mdcek" target="_blank" rel="noopener noreferrer" data-package-line="${esc(encodeURIComponent(message))}"><img src="/assets/line-logo.png" alt="" width="32" height="32"><span>LINE</span></a><small role="status" aria-live="polite">${ja?'LINEでは内容を貼り付けてください。':'For LINE, paste the copied details.'}</small></div></details>`;
+}
+
 const emailIcon = `<svg class="contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#31564b"/><rect x="6" y="9" width="20" height="14" rx="2" fill="none" stroke="white" stroke-width="1.8"/><path d="m7 11 9 7 9-7" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 
 function siteFooter(locale,t,key) {
@@ -122,7 +130,7 @@ function renderReferencePackageIndex(locale,t,p) {
     const href=rootPath(`/${locale}/${routes.packages}/${row.slug}/`);
     const media=referencePackageMedia(row);
     const price=row.prices[0]||p.noPrice;
-    return `<article class="reference-package-card" data-ref-card data-duration="${row.durationClass}" data-interest="${esc(row.category)}" data-region="${esc(row.region)}"><a class="reference-package-title" href="${href}">${media?`<img src="${media.src}" alt="${esc(media.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async">`:row.slug==='agastya-online-appraisal'?`<div class="package-service-art" role="img" aria-label="${esc(p.onlineServiceArt)}"><span aria-hidden="true">◌</span></div>`:''}<div><span>${esc(categories[row.category]||p.otherServices)} · ${esc(regions[row.region]||p.allRegions)}</span><h2>${esc(row.title[locale])}</h2><p>${esc(packageDuration(row.duration,locale))}</p><p class="reference-price">${esc(price)}</p><b>${esc(p.details)} ↗</b></div></a>${media?photoCredit(media,t):''}${paymentPending(p.payWithRazorpay,p.paymentSetupPending)}</article>`;
+    return `<article class="reference-package-card" data-ref-card data-duration="${row.durationClass}" data-interest="${esc(row.category)}" data-region="${esc(row.region)}"><a class="reference-package-title" href="${href}">${media?`<img src="${media.src}" alt="${esc(media.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async">`:row.slug==='agastya-online-appraisal'?`<div class="package-service-art" role="img" aria-label="${esc(p.onlineServiceArt)}"><span aria-hidden="true">◌</span></div>`:''}<div><span>${esc(categories[row.category]||p.otherServices)} · ${esc(regions[row.region]||p.allRegions)}</span><h2>${esc(row.title[locale])}</h2><p>${esc(packageDuration(row.duration,locale))}</p><p class="reference-price">${esc(price)}</p><b>${esc(p.details)} ↗</b></div></a>${packagePriceActions(locale,row.title[locale],packageDuration(row.duration,locale),'',href)}${paymentPending(p.payWithRazorpay,p.paymentSetupPending)}</article>`;
   }).join('');
   return `<section class="section reference-catalog"><div class="reference-catalog-heading"><p class="reference-disclosure">${esc(p.text)}</p><p class="small-note">${esc(p.checked)}</p></div>${filters}<p class="reference-results" role="status" aria-live="polite" data-ref-results>${referencePackageRows.length} ${esc(p.results)}</p><div class="reference-package-grid">${cards}</div></section>`;
 }
@@ -187,7 +195,7 @@ function renderHomeSectionsAfterIntro(locale, t, p) {
     const href = rootPath(`/${locale}/${routes.destinations}/packages/${pkg.slug}/`);
     const daysCount = pkg.itinerary[locale].length;
     const metaTag = `${packageDuration(pkg.duration,locale)} · ${isJa ? `${daysCount}日間の詳細日程` : `${daysCount}-day itinerary`}`;
-    return `<article class="home-pkg-card"><a class="home-pkg-media" href="${href}"><img src="${photo.src}" alt="${esc(photo.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><span class="home-pkg-badge">${esc(packageDuration(pkg.duration,locale))}</span></a>${photoCredit(photo, t)}<div class="home-pkg-body"><span class="home-pkg-meta">${esc(metaTag)}</span><h3><a href="${href}">${esc(pkg.title[locale])}</a></h3><p class="home-pkg-route">${esc(pkg.route[locale])}</p><p class="home-pkg-desc">${esc(excerpt(pkg.overview[locale][0] || pkg.route[locale], 115))}</p><a class="text-link" href="${href}">${esc(isJa ? '日程・詳細を見る' : 'View itinerary')} →</a></div></article>`;
+    return `<article class="home-pkg-card"><a class="home-pkg-media" href="${href}"><img src="${photo.src}" alt="${esc(photo.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><span class="home-pkg-badge">${esc(packageDuration(pkg.duration,locale))}</span></a><div class="home-pkg-body"><span class="home-pkg-meta">${esc(metaTag)}</span><h3><a href="${href}">${esc(pkg.title[locale])}</a></h3><p class="home-pkg-route">${esc(pkg.route[locale])}</p><p class="home-pkg-desc">${esc(excerpt(pkg.overview[locale][0] || pkg.route[locale], 115))}</p><a class="text-link" href="${href}">${esc(isJa ? '日程・詳細を見る' : 'View itinerary')} →</a>${packagePriceActions(locale,pkg.title[locale],packageDuration(pkg.duration,locale),pkg.route[locale],href)}</div></article>`;
   }).join('');
 
   const gpCards = grandparentGroups.map((gp, idx) => {
@@ -388,7 +396,7 @@ export function renderDestinationCategory(locale, slug) {
         const metaLine = locale === 'ja'
           ? `詳細日程 ${pkg.itinerary[locale].length}日間 · 含まれるもの ${pkg.includes[locale].length}項目 · 含まれないもの ${pkg.doesNotInclude[locale].length}項目`
           : `${pkg.itinerary[locale].length}-day itinerary · ${pkg.includes[locale].length} includes · ${pkg.doesNotInclude[locale].length} excludes`;
-        return `<article class="reference-package-card"><a class="reference-package-title" href="${pHref}"><img src="${pPhoto.src}" alt="${esc(pPhoto.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><div><span>${esc(packageDuration(pkg.duration,locale))} · ${esc(gpLabel)}</span><h2>${esc(pkg.title[locale])}</h2><p>${esc(pkg.route[locale])}</p><p>${esc(ov)}</p><p class="reference-price">${esc(metaLine)}</p><b>${esc(viewLabel)} ↗</b></div></a>${photoCredit(pPhoto, t)}</article>`;
+        return `<article class="reference-package-card"><a class="reference-package-title" href="${pHref}"><img src="${pPhoto.src}" alt="${esc(pPhoto.alt[locale])}" width="1000" height="650" loading="lazy" decoding="async"><div><span>${esc(packageDuration(pkg.duration,locale))} · ${esc(gpLabel)}</span><h2>${esc(pkg.title[locale])}</h2><p>${esc(pkg.route[locale])}</p><p>${esc(ov)}</p><p class="reference-price">${esc(metaLine)}</p><b>${esc(viewLabel)} ↗</b></div></a>${packagePriceActions(locale,pkg.title[locale],packageDuration(pkg.duration,locale),pkg.route[locale],pHref)}</article>`;
       }).join('')}</div>`
     : `<article class="reference-source"><h2>${esc(emptyHeading)}</h2><p>${esc(emptyBody)}</p><a class="button button-dark" href="${link(locale, routes.custom)}">${esc(t.cta.plan)} →</a></article>`;
   const other = `/${locale === 'ja' ? 'en' : 'ja'}/${routes.destinations}/${slug}/`;

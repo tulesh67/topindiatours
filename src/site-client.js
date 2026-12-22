@@ -225,7 +225,7 @@ document.querySelectorAll('[data-package-line]').forEach(link=>link.addEventList
   const message=decodeURIComponent(link.dataset.packageLine);
   const status=link.closest('.package-price-options')?.querySelector('[role="status"]');
   const ja=document.documentElement.lang==='ja';
-  const report=ok=>{if(status)status.textContent=ok?(ja?'コピーしました。LINEに貼り付けてください。':'Copied. Paste into LINE.'):(ja?'内容を手動でコピーしてください。':'Copy unavailable. Please use the package link.');};
+  const report=ok=>{if(status)status.textContent=ok?(ja?'コピーしました。ラインに貼り付けてください。':'Copied. Paste into LINE.'):(ja?'内容を手動でコピーしてください。':'Copy unavailable. Please use the package link.');};
   const fallback=()=>{
     const field=document.createElement('textarea');
     field.value=message;field.style.position='fixed';field.style.opacity='0';

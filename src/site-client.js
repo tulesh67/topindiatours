@@ -201,3 +201,39 @@ document.querySelectorAll('[data-inquiry]').forEach(form=>form.addEventListener(
 }));
 
 
+
+document.querySelectorAll('.package-price-actions').forEach(control=>{
+  const summary=control.querySelector('summary');
+  let pinned=false;
+  const close=()=>{pinned=false;control.open=false;};
+  control.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')control.open=true;});
+  control.addEventListener('pointerleave',event=>{
+    if(event.pointerType==='mouse'&&!pinned&&!control.contains(document.activeElement))control.open=false;
+  });
+  summary.addEventListener('click',event=>{
+    event.preventDefault();
+    if(pinned)close();
+    else {pinned=true;control.open=true;}
+  });
+  control.addEventListener('focusout',event=>{if(!control.contains(event.relatedTarget))close();});
+  control.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){close();summary.focus();}
+  });
+  document.addEventListener('click',event=>{if(!control.contains(event.target))close();});
+});
+document.querySelectorAll('[data-package-line]').forEach(link=>link.addEventListener('click',()=>{
+  const message=decodeURIComponent(link.dataset.packageLine);
+  const status=link.closest('.package-price-options')?.querySelector('[role="status"]');
+  const ja=document.documentElement.lang==='ja';
+  const report=ok=>{if(status)status.textContent=ok?(ja?'コピーしました。LINEに貼り付けてください。':'Copied. Paste into LINE.'):(ja?'内容を手動でコピーしてください。':'Copy unavailable. Please use the package link.');};
+  const fallback=()=>{
+    const field=document.createElement('textarea');
+    field.value=message;field.style.position='fixed';field.style.opacity='0';
+    document.body.appendChild(field);field.select();
+    let copied=false;
+    try{copied=document.execCommand('copy');}catch{}
+    field.remove();report(copied);
+  };
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(message).then(()=>report(true)).catch(fallback);
+  else fallback();
+}));

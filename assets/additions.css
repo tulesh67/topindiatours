@@ -293,3 +293,6 @@
 .package-price-jump{display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .package-price-jump:hover,.package-price-jump:focus-visible{text-decoration:underline;filter:brightness(.95)}
 #package-inquiry{scroll-margin-top:24px}
+
+.package-price-link{margin-left:auto;white-space:nowrap;font-size:13px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.package-price-link:hover,.package-price-link:focus-visible{color:var(--orange)}

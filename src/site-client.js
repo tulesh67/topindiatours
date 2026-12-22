@@ -165,11 +165,20 @@ document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach
     window.location.href=targetUrl;
     return;
   }
-  if(!form.reportValidity()){
+  const channel=link.hasAttribute('data-line-inquiry')?'line':link.dataset.contactChannel;
+  const contactForm=form.hasAttribute('data-contact-form');
+  if(contactForm){
+    const entered=[...new FormData(form)].some(([key,value])=>!['preferredLanguage','website','formType','journey'].includes(key)&&String(value).trim());
+    if(!entered){
+      if(channel==='whatsapp')link.href='https://wa.me/919953444582';
+      if(channel==='email')link.href='mailto:info@topindiatours.com';
+      if(channel==='line')link.href='https://line.me/ti/p/ES6K8Mdcek';
+      return;
+    }
+  } else if(!form.reportValidity()){
     event.preventDefault();
     return;
   }
-  const channel=link.hasAttribute('data-line-inquiry')?'line':link.dataset.contactChannel;
   const body=inquiryText(form);
   copyInquiry(form,body,channel);
   if(channel==='whatsapp')link.href='https://wa.me/919953444582'+(body?'?text='+encodeURIComponent(body):'');

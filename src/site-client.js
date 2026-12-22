@@ -160,6 +160,35 @@ function packageInquiryText(form){
   const pageUrl=new URL(window.location.href);pageUrl.hash='';pageUrl.search='';
   return [ja?'このツアーの料金と空き状況を教えてください。':'Please share pricing and availability for this package.',inquiryText(form),pageUrl.href].filter(Boolean).join('\n');
 }
+async function openPackageLine(form,body) {
+  const target='https://line.me/ti/p/ES6K8Mdcek';
+  let copied=false;
+  try {
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(body);copied=true;}
+  } catch {}
+  if(!copied){
+    const field=document.createElement('textarea');
+    field.value=body;field.style.position='fixed';field.style.opacity='0';
+    document.body.appendChild(field);field.select();
+    try{copied=document.execCommand('copy');}catch{}
+    field.remove();
+  }
+  const status=form.querySelector('.form-status');
+  const ja=document.documentElement.lang==='ja';
+  if(copied){
+    if(status)status.textContent=ja?'内容をコピーしました。LINEのチャットに貼り付けてください。':'Details copied. Paste them into the LINE chat and send.';
+    window.location.href=target;
+    return;
+  }
+  if(!status)return;
+  status.replaceChildren();
+  const label=document.createElement('p');
+  label.textContent=ja?'内容をコピーしてからLINEを開き、チャットに貼り付けてください。':'Copy these details, then open LINE and paste them into the chat.';
+  const field=document.createElement('textarea');field.value=body;field.readOnly=true;field.rows=5;
+  field.setAttribute('aria-label',ja?'ツアーの相談内容':'Package enquiry details');
+  const link=document.createElement('a');link.href=target;link.textContent=ja?'LINEを開く':'Open LINE';
+  status.append(label,field,link);field.focus();field.select();
+}
 function validateInquiry(form){
   const lang=document.documentElement.lang==='ja'?'ja':'en'; const m=messages[lang];
   const status=form.querySelector('.form-status');
@@ -201,8 +230,7 @@ document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach
   }
   if(link.tagName==='BUTTON'){
     if(form.hasAttribute('data-package-inquiry')){
-      const body=packageInquiryText(form);
-      window.location.href='https://line.me/R/share?text='+encodeURIComponent(body);
+      await openPackageLine(form,packageInquiryText(form));
       return;
     }
     const result=validateInquiry(form);
@@ -231,7 +259,8 @@ document.querySelectorAll('[data-line-inquiry], [data-contact-channel]').forEach
   const ja=document.documentElement.lang==='ja';
   const body=selected?[ja?'このツアーの料金と空き状況を教えてください。':'Please share pricing and availability for this package.',inquiryText(form)].join('\n'):inquiryText(form);
   if(channel==='line'&&selected){
-    link.href='https://line.me/R/share?text='+encodeURIComponent(body);
+    event.preventDefault();
+    await openPackageLine(form,body);
     return;
   }
   copyInquiry(form,body,channel);

@@ -57,10 +57,14 @@ for (const locale of locales) {
     await writeFile(path.join(folder,'index.html'),withBasePath(renderArticle(locale,slug)),'utf8');
   }
 }
-const redirect = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${basePath}/ja/"><link rel="canonical" href="${origin||''}${basePath}/ja/"><title>TOPINDIATOURS</title></head><body><a href="${basePath}/ja/">日本語</a> · <a href="${basePath}/en/">English</a></body></html>`;
-await writeFile(path.join(out, 'index.html'), redirect, 'utf8');
+const buildRedirectHtml = (subPath, title) => {
+  const jaUrl = `${basePath}/ja/${subPath}`;
+  const enUrl = `${basePath}/en/${subPath}`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title><link rel="alternate" hreflang="ja" href="${origin||''}${jaUrl}"><link rel="alternate" hreflang="en" href="${origin||''}${enUrl}"><script>(function(){var lang='';try{var s=localStorage.getItem('topindia_lang_choice');if(s==='ja'||s==='en')lang=s;}catch(e){}if(!lang){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}if(tz==='Asia/Tokyo'||tz==='Japan')lang='ja';else if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta')lang='en';else{var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||navigator.userLanguage||''];for(var i=0;i<ls.length;i++){var l=String(ls[i]).toLowerCase();if(l==='ja'||l.indexOf('ja-')===0){lang='ja';break;}}if(!lang)lang='en';}}location.replace(lang==='ja'?'${jaUrl}':'${enUrl}');})();</script><noscript><meta http-equiv="refresh" content="0;url=${enUrl}"></noscript></head><body><p><a href="${jaUrl}">日本語</a> · <a href="${enUrl}">English</a></p></body></html>`;
+};
+await writeFile(path.join(out, 'index.html'), buildRedirectHtml('', 'TOPINDIATOURS'), 'utf8');
 await mkdir(path.join(out,'packages'),{recursive:true});
-await writeFile(path.join(out,'packages','index.html'),`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${basePath}/ja/packages/"><link rel="canonical" href="${origin||''}${basePath}/ja/packages/"><title>ツアー・サービス一覧 | TOPINDIATOURS</title></head><body><a href="${basePath}/ja/packages/">日本語</a> · <a href="${basePath}/en/packages/">English</a></body></html>`,'utf8');
+await writeFile(path.join(out,'packages','index.html'), buildRedirectHtml('packages/', 'Packages | TOPINDIATOURS'), 'utf8');
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin||'https://[APPROVED-DOMAIN]'}${basePath}/sitemap.xml\n`);
 {
   const sitemapOrigin=(origin||'https://[APPROVED-DOMAIN]')+basePath;

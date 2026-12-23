@@ -3,6 +3,14 @@ const messages = {
   ja: { name:'お名前をご入力ください。', email:'有効なメールアドレスをご入力ください。', message:'メッセージをご入力ください。', sending:'お問い合わせ内容を準備しています…', success:'お問い合わせを送信しました。ありがとうございます。', error:'info@topindiatours.com 宛てに直接お送りください。', setup:'info@topindiatours.com 宛てのメール作成画面を開いています…', rate:'送信回数が上限に達しました。1分ほどお待ちください。' }
 };
 const menuButton = document.querySelector('[data-menu]');
+document.querySelectorAll('.language-switch, .footer-bottom a[hreflang]').forEach(link => {
+  link.addEventListener('click', () => {
+    const target = link.getAttribute('hreflang');
+    if (target === 'ja' || target === 'en') {
+      try { localStorage.setItem('topindia_lang_choice', target); } catch {}
+    }
+  });
+});
 const closeMobileMenu = () => {
   document.body.classList.remove('nav-open');
   menuButton?.setAttribute('aria-expanded', 'false');

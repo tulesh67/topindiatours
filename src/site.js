@@ -34,7 +34,7 @@ const photoCredit = (media,t) => media.credit ? `<small class="photo-credit">${e
 const card = (title, body, href, label) => `<article class="card"><span class="card-mark" aria-hidden="true"></span><h3>${esc(title)}</h3><p>${esc(body)}</p>${href ? `<a class="text-link" href="${href}">${esc(label)} <span aria-hidden="true">↗</span></a>`:''}</article>`;
 const navDropdownGroups = {
   regions: { label: { en: 'Regions', ja: '地域別' } },
-  'asian-countries': { label: { en: 'Asian Countries', ja: 'アジア周辺国' } },
+  'asian-countries': { label: { en: 'International (Asian)', ja: 'アジアの国際ツアー' } },
   'tours-by-interest': { label: { en: 'Tour of Interest', ja: 'テーマ別' } },
   'weekend-trips': { label: { en: 'Weekend Trips', ja: '都市別' } },
 };
